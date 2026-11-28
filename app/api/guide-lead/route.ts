@@ -62,7 +62,9 @@ export async function POST(request: Request) {
 
   const result = validateLead(body);
   if (!result.ok) return fail(422, result.error, result.field);
-  const { firstName, email, companyName, phone, marketingConsent, language, guideId, tracking } = result.lead;
+  const { firstName, email, companyName, phone, role, marketingConsent, language, guideId, tracking } = result.lead;
+  // The form asks for the full name; emails greet by the first one.
+  const greetName = firstName.split(' ')[0];
   const guide = getEdition(guideId, language).edition;
   // Optional box on some guide forms: also join the LegalOps waitlist.
   const joinWaitlist = body.waitlist === true;
@@ -95,6 +97,7 @@ export async function POST(request: Request) {
           <p><strong>Email:</strong> ${escapeHtml(email)}</p>
           <p><strong>Company:</strong> ${companyName ? escapeHtml(companyName) : '—'}</p>
           <p><strong>Phone:</strong> ${phone ? escapeHtml(phone) : '—'}</p>
+          <p><strong>Role:</strong> ${escapeHtml(role)}</p>
           <p><strong>Language:</strong> ${language === 'pt' ? 'Português' : 'English'}</p>
           <p><strong>Marketing consent:</strong> ${marketingConsent ? 'Yes, opted in' : 'No'}</p>
           <p><strong>LegalOps waitlist:</strong> ${joinWaitlist ? 'Yes' : 'No'}</p>
@@ -118,7 +121,7 @@ export async function POST(request: Request) {
   // (and the download is unlocked) only if at least one of them actually stored it.
   const [savedToSheet, emailed] = await Promise.all([
     sheetEnabled
-      ? appendLeadToSheet({ leadId, firstName, email, companyName, phone, marketingConsent, language: language === 'pt' ? 'PT' : 'EN', guide: CATALOG[guideId].name + (joinWaitlist ? ' + Waitlist LegalOps' : ''), waitlistConsentAt: joinWaitlist ? consentAt : '', newsletterConsentAt: marketingConsent ? consentAt : '', ...tracking })
+      ? appendLeadToSheet({ leadId, firstName, email, companyName, phone, role, marketingConsent, language: language === 'pt' ? 'PT' : 'EN', guide: CATALOG[guideId].name + (joinWaitlist ? ' + Waitlist LegalOps' : ''), waitlistConsentAt: joinWaitlist ? consentAt : '', newsletterConsentAt: marketingConsent ? consentAt : '', ...tracking })
       : Promise.resolve(false),
     sendEmail(),
   ]);
@@ -131,14 +134,14 @@ export async function POST(request: Request) {
   // doesn't block the on-screen download.
   // Waitlist first (waitlist segment only); the newsletter keeps its own flow and welcome email.
   const waitlist = joinWaitlist
-    ? await saveWaitlistContact({ name: firstName, email, phone, office: companyName, role: '', teamSize: '', newsletter: false, tracking })
+    ? await saveWaitlistContact({ name: firstName, email, phone, office: companyName, role, teamSize: '', newsletter: false, tracking })
     : null;
   // With the waitlist box, the waitlist email (A, or B when the newsletter box is ticked too)
   // replaces the newsletter welcome, so nobody gets three emails at once.
-  const newsletter = await subscribeToNewsletter(result.lead, { welcome: !joinWaitlist });
+  const newsletter = await subscribeToNewsletter({ ...result.lead, firstName: greetName }, { welcome: !joinWaitlist });
   const unsubscribeUrl = newsletter?.unsubscribeUrl ?? waitlist?.unsubscribeUrl;
-  const delivered = await sendGuideToLead(email, firstName, language, guideId, leadId, unsubscribeUrl);
-  if (joinWaitlist) await sendWaitlistEmail(email, firstName, marketingConsent, unsubscribeUrl);
+  const delivered = await sendGuideToLead(email, greetName, language, guideId, leadId, unsubscribeUrl);
+  if (joinWaitlist) await sendWaitlistEmail(email, greetName, marketingConsent, unsubscribeUrl);
 
   return NextResponse.json({ ok: true, leadId, download: guide.pdf, emailed: delivered, guide: CATALOG[guideId].name, newsletter: newsletter ? { subscribed: newsletter.subscribed, welcomed: newsletter.welcomed } : null });
 }

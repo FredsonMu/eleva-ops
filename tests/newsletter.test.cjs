@@ -155,7 +155,7 @@ test('guide API delivers the PDF independently and only opted-in requests get ne
   function request(consent, ip) {
     return new Request('https://elevaops.com/api/guide-lead', {
       method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://elevaops.com', Host: 'elevaops.com', 'x-forwarded-for': ip },
-      body: JSON.stringify({ ...lead, marketingConsent: consent, website: '', startedAt: Date.now() - 5000 }),
+      body: JSON.stringify({ ...lead, role: 'Sócio', marketingConsent: consent, website: '', startedAt: Date.now() - 5000 }),
     });
   }
   const optIn = await route.POST(request(true, '192.0.2.1'));
@@ -287,7 +287,7 @@ test('waitlist requires a valid phone number', withSegments(async () => {
   assert.equal(sent.length, 0);
 }));
 
-test('manual: phone required, PDF by email, and the optional waitlist box adds the waitlist segment only', withSegments(async () => {
+test('manual: role required, phone optional, PDF by email, and the optional waitlist box adds the waitlist segment only', withSegments(async () => {
   const { email, newsletter, sent, created } = setup();
   const rows = [], delivered = [];
   const route = load('app/api/guide-lead/route.ts', {
@@ -298,11 +298,14 @@ test('manual: phone required, PDF by email, and the optional waitlist box adds t
   let ip = 10;
   const post = body => route.POST(new Request('https://elevaops.com/api/guide-lead', {
     method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://elevaops.com', Host: 'elevaops.com', 'x-forwarded-for': '203.0.113.' + ++ip },
-    body: JSON.stringify({ firstName: 'Rui', email: 'rui@escritorio.pt', phone: '+351 912 345 678', language: 'pt', guideId: 'gestao-juridica', marketingConsent: false, website: '', startedAt: Date.now() - 5000, ...body }),
+    body: JSON.stringify({ firstName: 'Rui Costa', email: 'rui@escritorio.pt', phone: '+351 912 345 678', role: 'Sócio', language: 'pt', guideId: 'gestao-juridica', marketingConsent: false, website: '', startedAt: Date.now() - 5000, ...body }),
   }));
-  const noPhone = await post({ phone: '' });
-  assert.equal(noPhone.status, 422);
-  assert.equal((await noPhone.json()).field, 'phone');
+  const noRole = await post({ role: '' });
+  assert.equal(noRole.status, 422);
+  assert.equal((await noRole.json()).field, 'role');
+  assert.equal((await post({ role: 'Chefe' })).status, 422);
+  // Phone is optional now; a bad one is still refused.
+  assert.equal((await post({ phone: '+351 12' })).status, 422);
   const ok = await post({ waitlist: true });
   assert.equal(ok.status, 200);
   assert.equal((await ok.json()).download, '/guides/eleva-ops-gestao-juridica-digital.pdf');
@@ -311,6 +314,17 @@ test('manual: phone required, PDF by email, and the optional waitlist box adds t
   assert.ok(sent.some(s => s.message.to === 'rui@escritorio.pt' && s.message.subject === 'Está na waitlist do LegalOps'));
   assert.ok(delivered[0][5].includes('/newsletter/unsubscribe?token='));
   assert.equal(rows[0].guide, 'Gestão Jurídica Digital + Waitlist LegalOps');
+  assert.equal(rows[0].role, 'Sócio');
+  assert.equal(rows[0].firstName, 'Rui Costa');
+  assert.equal(delivered[0][1], 'Rui');
+  assert.ok(sent.some(s => s.message.to === 'contact@elevaops.com' && s.message.html.includes('Role:</strong> Sócio')));
+  const noPhone = await post({ email: 'sem.telefone@escritorio.pt', phone: '' });
+  assert.equal(noPhone.status, 200);
+  // Honeypot filled: refused, nothing stored or sent.
+  const before = rows.length, sentBefore = sent.length;
+  assert.equal((await post({ email: 'bot@spam.test', website: 'http://spam' })).status, 400);
+  assert.equal(rows.length, before);
+  assert.equal(sent.length, sentBefore);
   assert.ok(rows[0].waitlistConsentAt && !rows[0].newsletterConsentAt);
   assert.ok(sent.some(s => s.message.to === 'contact@elevaops.com' && s.message.html.includes('LegalOps waitlist:</strong> Yes')));
   // Both boxes: email B, and no separate newsletter welcome.
