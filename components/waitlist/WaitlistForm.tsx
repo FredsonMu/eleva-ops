@@ -93,7 +93,7 @@ export function WaitlistForm({ id }: { id?: string }) {
     return (
       <Done id={id} headingRef={doneHeading} title={duplicate ? 'Este e-mail já está na lista. Obrigado!' : 'Está na lista. Obrigado!'}>
         {!duplicate && (
-          <p className="mx-auto mt-3 max-w-md text-[16px] leading-relaxed text-black/60 dark:text-white/60">
+          <p className="mx-auto mt-2 max-w-md text-[16px] leading-[24px] tracking-[-0.24px] text-[#182848]/75 dark:text-white/70">
             Enviámos-lhe um e-mail de confirmação. Se não o encontrar, veja na pasta de spam ou promoções.
           </p>
         )}
@@ -103,7 +103,7 @@ export function WaitlistForm({ id }: { id?: string }) {
 
   return (
     <form id={id} onSubmit={submit} noValidate className={formCard}>
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2">
         <Row id={ids.name} label="Nome *" error={errors.name}>
           <input id={ids.name} name="name" type="text" autoComplete="name" maxLength={LIMITS.firstName} className={control} {...invalidProps(ids.name, errors.name)} />
         </Row>
@@ -130,7 +130,7 @@ export function WaitlistForm({ id }: { id?: string }) {
 
       <Honeypot />
 
-      <div className="mt-6 grid gap-4">
+      <div className="mt-5 grid gap-1">
         <Checkbox id={ids.waitlistConsent} name="waitlistConsent" error={errors.waitlistConsent}>
           Quero entrar na waitlist do LegalOps e receber novidades sobre o produto.&nbsp;*
         </Checkbox>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { LanguageProvider } from '@/lib/i18n';
 import { WaitlistLanding } from '@/components/waitlist/WaitlistLanding';
+import { GuideFont } from '@/components/guides/GuideFont';
 
 const title = 'LegalOps: entrar na waitlist';
 const description = 'O LegalOps é uma plataforma de gestão para escritórios de advogados. Processos, tarefas, prazos e documentos num só sítio. Entre na waitlist.';
@@ -16,7 +17,9 @@ export const metadata: Metadata = {
 export default function LegalOpsPage() {
   return (
     <LanguageProvider initialLanguage="pt" scoped>
-      <WaitlistLanding />
+      <GuideFont>
+        <WaitlistLanding />
+      </GuideFont>
     </LanguageProvider>
   );
 }

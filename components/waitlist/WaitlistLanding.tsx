@@ -1,24 +1,24 @@
-'use client';
 import { CalendarCheck, ChevronDown, FileSpreadsheet, FolderOpen, GitBranch, ListChecks, ShieldCheck } from 'lucide-react';
 import { PageShell } from '@/components/PageShell';
-import { Reveal } from '@/components/Reveal';
-import { heroLead, heroTitle, rise } from '@/components/hero/HeroKit';
-import { LegalOpsScene } from './LegalOpsScene';
+import { GuideStickyBar } from '@/components/guides/GuideStickyBar';
+import { type } from '@/components/guides/type';
+import { DemoVideo } from './DemoVideo';
 import { WaitlistForm } from './WaitlistForm';
 
-// /legalops: LegalOps waitlist, inside the site (navbar, background, theme, footer). Hero copy
-// with the LegalOps card on the right (below on phones), then why, what it does, the form and
-// the FAQ. Linked from the "Gestão Jurídica Digital" manual and Instagram ads.
+// /legalops: the LegalOps waitlist. Same language as the guide pages (DM Sans, navy #182848,
+// blue #3355FF, sky #88B8F0): a short hero, the product demo video, the problem in one line,
+// what it does, the form on a navy panel and the FAQ. Phone first (visits come from Instagram).
 
 const FORM_ID = 'waitlist';
+const HERO_CTA_ID = 'waitlist-cta';
 
 const FEATURES = [
-  { icon: GitBranch, title: 'Processos e fases', text: 'veja em que ponto está cada processo e qual é a próxima ação.' },
-  { icon: ListChecks, title: 'Tarefas com responsável', text: 'atribua trabalho e acompanhe o que está por fazer, em curso ou concluído.' },
-  { icon: CalendarCheck, title: 'Prazos com confirmação', text: 'registe os prazos e confirme-os com uma segunda pessoa da equipa.' },
-  { icon: FolderOpen, title: 'Clientes e documentos centralizados', text: 'a informação de cada processo num só lugar.' },
-  { icon: ShieldCheck, title: 'Acessos por função', text: 'sócio, advogado e assistente veem o que precisam para trabalhar.' },
-  { icon: FileSpreadsheet, title: 'Importação de Excel', text: 'traga os dados que já tem, sem começar do zero.' },
+  { icon: GitBranch, title: 'Processos e fases', text: 'Em que ponto está cada processo e qual é a próxima ação.' },
+  { icon: ListChecks, title: 'Tarefas com responsável', text: 'O que está por fazer, em curso ou concluído, e com quem.' },
+  { icon: CalendarCheck, title: 'Prazos com confirmação', text: 'A app conta o prazo; uma segunda pessoa confirma a data.' },
+  { icon: FolderOpen, title: 'Clientes e documentos', text: 'A informação de cada processo num só lugar.' },
+  { icon: ShieldCheck, title: 'Acessos por função', text: 'Sócio, advogado e assistente veem o que precisam.' },
+  { icon: FileSpreadsheet, title: 'Importação de Excel', text: 'Traga os dados que já tem, sem começar do zero.' },
 ];
 
 const FAQ = [
@@ -29,112 +29,110 @@ const FAQ = [
 ];
 
 const wrap = 'mx-auto w-full max-w-6xl px-5 md:px-6';
-const label = 'text-[13px] font-semibold text-black/45 dark:text-white/45';
-const h2 = 'font-sans text-[clamp(1.75rem,3.4vw,2.6rem)] font-semibold leading-[1.15] tracking-tight text-[#1d1d1f] dark:text-white text-balance';
-const muted = 'text-black/60 dark:text-white/60';
+const ink = 'text-[#182848] dark:text-white';
+const muted = 'text-[#182848]/75 dark:text-white/70';
+const accent = 'text-[#3355FF] dark:text-[#88B8F0]';
 
 export function WaitlistLanding() {
   return (
-    <PageShell footerCta={false}>
-      {/* 1. Topo */}
-      <section className="pt-28 pb-16 md:pt-36 md:pb-24">
-        <div className={wrap + ' grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-14'}>
-          <div>
-            <span className="hero-rise inline-flex items-center gap-2 rounded-full border border-black/[0.08] bg-white/70 px-3 py-1 text-[12px] font-semibold tracking-[0.14em] text-black/60 dark:border-white/10 dark:bg-white/[0.04] dark:text-white/65">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#007AFF]"></span>LEGALOPS · EM BREVE
-            </span>
-            <h1 className={'hero-rise mt-5 text-[clamp(2.1rem,4.6vw,3.6rem)] ' + heroTitle} style={rise(80)}>
-              Saiba o que cada pessoa da sua equipa está a fazer — sem ter de perguntar.
-            </h1>
-            <p className={'hero-rise mt-6 max-w-xl ' + heroLead} style={rise(160)}>
-              O LegalOps é uma plataforma de gestão para escritórios de advogados. Processos, tarefas, prazos e documentos num só sítio, para o sócio atribuir o trabalho e acompanhar cada processo.
-            </p>
+    <PageShell footerCta={false} after={<GuideStickyBar heroCtaId={HERO_CTA_ID} formId={FORM_ID} label="Entrar na waitlist" />}>
+      {/* ── Hero ── */}
+      <section className="pt-[104px] pb-8 md:pt-36 md:pb-12">
+        <div className={wrap + ' md:text-center'}>
+          <p className={`${accent} ${type.eyebrow}`}>LegalOps · Em breve</p>
+          <h1 className={`mx-auto mt-3 max-w-4xl text-balance ${ink} ${type.h1} lg:text-[56px] lg:leading-[60px] lg:tracking-[-1.68px]`}>
+            Saiba o que cada pessoa da sua equipa está a fazer — sem ter de perguntar.
+          </h1>
+          <p className={`mx-auto mt-4 max-w-2xl text-pretty ${muted} ${type.lead}`}>
+            A plataforma de gestão para escritórios de advogados: processos, tarefas, prazos e documentos num só sítio.
+          </p>
+          <div className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center">
             <a
+              id={HERO_CTA_ID}
               href={'#' + FORM_ID}
-              className="hero-rise mt-8 inline-flex min-h-14 w-full items-center justify-center rounded-full bg-[#1d1d1f] px-8 text-[16px] font-semibold text-white transition-colors hover:bg-black dark:bg-white dark:text-[#020617] dark:hover:bg-white/90 sm:w-auto"
-              style={rise(240)}
+              className={`inline-flex min-h-[52px] items-center justify-center rounded-full bg-[#182848] px-8 text-white transition-colors hover:bg-[#101d36] dark:bg-white dark:text-[#182848] dark:hover:bg-white/90 ${type.button}`}
             >
               Entrar na waitlist
             </a>
           </div>
-          <div className="hero-rise" style={rise(300)}>
-            <LegalOpsScene />
+          <p className={`mt-3 text-center ${muted} ${type.small}`}>Para escritórios com equipas a partir de 2 pessoas.</p>
+        </div>
+      </section>
+
+      {/* ── Demo video ── */}
+      <section aria-label="Vídeo de apresentação do LegalOps" className="pb-14 md:pb-24">
+        <div className="mx-auto w-full max-w-5xl px-3 sm:px-5 md:px-6">
+          <DemoVideo />
+          <p className={`mt-3 text-center ${muted} ${type.small}`}>O LegalOps em 74 segundos.</p>
+        </div>
+      </section>
+
+      {/* ── The problem, in one line ── */}
+      <section className="border-t border-[#182848]/10 py-14 dark:border-white/10 md:py-20">
+        <div className={wrap + ' grid gap-6 md:grid-cols-[1fr_1.1fr] md:gap-16'}>
+          <p className={`text-[32px] font-semibold leading-[36px] tracking-[-0.96px] md:text-[44px] md:leading-[48px] md:tracking-[-1.32px] ${ink}`}>
+            «Isto está com quem?»
+          </p>
+          <div className={`grid gap-4 ${muted} ${type.lead}`}>
+            <p>Num escritório, a informação vive em e-mails, folhas de Excel, agendas pessoais e conversas de corredor. Quem coordena passa o dia a perguntar em que ponto estão as coisas.</p>
+            <p>O LegalOps põe toda a equipa a trabalhar sobre a mesma informação, e dá ao sócio a visão de conjunto. Estamos a construí-lo com escritórios reais.</p>
           </div>
         </div>
       </section>
 
-      {/* 2. Porque estamos a criar o LegalOps */}
-      <section aria-labelledby="porque" className="pb-16 md:pb-24">
-        <Reveal y={20} className={wrap}>
-          <div className="grid gap-6 border-t border-black/10 pt-12 dark:border-white/15 md:pt-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-            <h2 id="porque" className={h2}>Porque estamos a criar o LegalOps</h2>
-            <div className={'grid gap-4 text-[17px] leading-[1.7] ' + muted}>
-              <p>O LegalOps nasceu de uma pergunta que se ouve em muitos escritórios: <span className="font-semibold text-[#1d1d1f] dark:text-white">«Isto está com quem?»</span></p>
-              <p>A informação do escritório costuma estar espalhada por e-mails, folhas de Excel, agendas pessoais e conversas de corredor. Quem coordena a equipa passa demasiado tempo a perguntar em que ponto estão as coisas.</p>
-              <p>Estamos a criar uma plataforma simples, em que toda a equipa trabalha sobre a mesma informação e o sócio tem a visão de conjunto. Estamos a construí-la com escritórios reais — por isso, a sua opinião conta.</p>
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
-      {/* 3. O que pode fazer */}
-      <section aria-labelledby="funcionalidades" className="pb-16 md:pb-24">
+      {/* ── What it does ── */}
+      <section aria-labelledby="funcionalidades" className="pb-14 md:pb-24">
         <div className={wrap}>
-          <Reveal y={20}>
-            <span className={label}>Funcionalidades</span>
-            <h2 id="funcionalidades" className={h2 + ' mt-3'}>O que pode fazer</h2>
-          </Reveal>
-          <ul className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 md:mt-12">
-            {FEATURES.map(({ icon: Icon, title, text }, i) => (
-              <li key={title}>
-                <Reveal y={16} delay={(i % 3) * 0.06}>
-                  <Icon className="h-6 w-6 text-[#007AFF]" strokeWidth={1.75} aria-hidden="true" />
-                  <h3 className="mt-3 text-[17px] font-semibold tracking-tight text-[#1d1d1f] dark:text-white">{title}</h3>
-                  <p className={'mt-1.5 text-[15px] leading-relaxed ' + muted}>{text.charAt(0).toUpperCase() + text.slice(1)}</p>
-                </Reveal>
+          <h2 id="funcionalidades" className={`${ink} ${type.h2}`}>O que vai poder fazer</h2>
+          <ul className="mt-8 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+            {FEATURES.map(({ icon: Icon, title, text }) => (
+              <li key={title} className="flex gap-4 border-t border-[#182848]/10 pt-5 dark:border-white/10">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#182848] text-white dark:bg-white/10">
+                  <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                </span>
+                <span>
+                  <h3 className={`${ink} ${type.h3}`}>{title}</h3>
+                  <p className={`mt-1 ${muted} ${type.body}`}>{text}</p>
+                </span>
               </li>
             ))}
           </ul>
-          <p className="mt-10 text-[14px] text-black/50 dark:text-white/50">Para escritórios com equipas a partir de 2 pessoas.</p>
         </div>
       </section>
 
-      {/* 4. O que vai receber + formulário */}
-      <section aria-labelledby="entrar" className="pb-16 md:pb-24">
-        <div className="mx-auto w-full max-w-3xl px-5 md:px-6">
-          <h2 id="entrar" className={h2 + ' text-center'}>Entrar na waitlist</h2>
-          <div className="mt-8 grid gap-3 sm:grid-cols-2">
-            <div className="rounded-2xl bg-black/[0.03] p-5 dark:bg-white/[0.04]">
-              <p className="text-[15px] font-semibold text-[#1d1d1f] dark:text-white">Waitlist do LegalOps</p>
-              <p className={'mt-1.5 text-[15px] leading-relaxed ' + muted}>Novidades sobre o desenvolvimento, aviso quando o LegalOps abrir e, de vez em quando, ideias práticas para organizar o escritório.</p>
+      {/* ── Form, on a navy panel ── */}
+      <section aria-labelledby="entrar" className="pb-14 md:pb-24">
+        <div className="mx-auto w-full max-w-6xl px-3 sm:px-5 md:px-6">
+          <div className="grid gap-8 rounded-3xl bg-[#182848] px-5 py-8 text-white ring-1 ring-white/0 dark:ring-white/10 sm:px-8 md:p-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
+            <div>
+              <p className={`text-[#88B8F0] ${type.eyebrow}`}>Waitlist</p>
+              <h2 id="entrar" className={`mt-3 text-white ${type.h2}`}>Seja dos primeiros a experimentar.</h2>
+              <ul className={`mt-6 grid gap-4 text-white/80 ${type.body}`}>
+                <li className="border-t border-white/15 pt-4"><span className="font-semibold text-white">Waitlist do LegalOps.</span> Novidades do desenvolvimento e o aviso quando abrirmos.</li>
+                <li className="border-t border-white/15 pt-4"><span className="font-semibold text-white">Newsletter ElevaOps</span> (opcional). Todas as semanas, ideias práticas de automação para escritórios.</li>
+              </ul>
             </div>
-            <div className="rounded-2xl bg-[#007AFF]/[0.06] p-5 dark:bg-[#007AFF]/10">
-              <p className="text-[15px] font-semibold text-[#1d1d1f] dark:text-white">Newsletter ElevaOps <span className="font-normal text-black/50 dark:text-white/50">(opcional)</span></p>
-              <p className={'mt-1.5 text-[15px] leading-relaxed ' + muted}>Todas as semanas, conteúdos práticos sobre automação e soluções digitais para escritórios e negócios. Sem spam, sem jargão.</p>
-            </div>
-          </div>
-          <div className="mt-6">
             <WaitlistForm id={FORM_ID} />
           </div>
         </div>
       </section>
 
-      {/* 5. Perguntas frequentes */}
+      {/* ── FAQ ── */}
       <section aria-labelledby="faq" className="pb-20 md:pb-28">
         <div className="mx-auto w-full max-w-3xl px-5 md:px-6">
-          <h2 id="faq" className={h2}>Perguntas frequentes</h2>
-          <div className="mt-6 divide-y divide-black/10 border-y border-black/10 dark:divide-white/15 dark:border-white/15">
+          <h2 id="faq" className={`${ink} ${type.h2}`}>Perguntas frequentes</h2>
+          <div className="mt-6 divide-y divide-[#182848]/10 border-y border-[#182848]/10 dark:divide-white/10 dark:border-white/10">
             {FAQ.map(({ q, a }) => (
               <details key={q} className="group">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-[16px] font-semibold text-[#1d1d1f] dark:text-white [&::-webkit-details-marker]:hidden">
+                <summary className={`flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 [&::-webkit-details-marker]:hidden ${ink} ${type.h3}`}>
                   {q}
-                  <ChevronDown className="h-5 w-5 shrink-0 text-black/40 transition-transform duration-200 group-open:rotate-180 dark:text-white/50" aria-hidden="true" />
+                  <ChevronDown className="h-5 w-5 shrink-0 text-[#182848]/50 transition-transform duration-200 group-open:rotate-180 dark:text-white/50" aria-hidden="true" />
                 </summary>
-                <p className={'pb-5 pr-9 text-[16px] leading-relaxed ' + muted}>{a}</p>
+                <p className={`pb-5 pr-9 ${muted} ${type.body}`}>{a}</p>
               </details>
             ))}
           </div>
-          <p className="mt-8 text-[13px] text-black/45 dark:text-white/45">LegalOps é um produto ElevaOps.</p>
+          <p className={`mt-8 ${muted} ${type.small}`}>LegalOps é um produto ElevaOps.</p>
         </div>
       </section>
     </PageShell>

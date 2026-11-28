@@ -2,12 +2,13 @@
 import { useEffect, useState } from 'react';
 import { CONSENT_EVENT, getConsent, OPEN_CONSENT_EVENT } from '@/lib/consent';
 import { GUIDE_FORM_DONE } from './GuideForm';
+import { LEAD_EVENT } from '../guide/GuideLeadForm';
 
 // Phones only: a slim bar to the form once the hero button has scrolled away. Hidden while the
 // form is on screen, after a successful request, and while the cookie banner is open (so the two
 // never overlap). Reads the banner's state through the consent events; it doesn't change them.
 
-export function GuideStickyBar({ heroCtaId, formId }: { heroCtaId: string; formId: string }) {
+export function GuideStickyBar({ heroCtaId, formId, label = 'Receber o guia gratuito' }: { heroCtaId: string; formId: string; label?: string }) {
   const [pastHero, setPastHero] = useState(false);
   const [formVisible, setFormVisible] = useState(false);
   const [bannerOpen, setBannerOpen] = useState(true);
@@ -22,6 +23,7 @@ export function GuideStickyBar({ heroCtaId, formId }: { heroCtaId: string; formI
     window.addEventListener(CONSENT_EVENT, closed);
     window.addEventListener(OPEN_CONSENT_EVENT, reopened);
     window.addEventListener(GUIDE_FORM_DONE, finished);
+    window.addEventListener(LEAD_EVENT, finished);
 
     const hero = document.getElementById(heroCtaId);
     const form = document.getElementById(formId);
@@ -39,6 +41,7 @@ export function GuideStickyBar({ heroCtaId, formId }: { heroCtaId: string; formI
       window.removeEventListener(CONSENT_EVENT, closed);
       window.removeEventListener(OPEN_CONSENT_EVENT, reopened);
       window.removeEventListener(GUIDE_FORM_DONE, finished);
+      window.removeEventListener(LEAD_EVENT, finished);
     };
   }, [heroCtaId, formId]);
 
@@ -54,7 +57,7 @@ export function GuideStickyBar({ heroCtaId, formId }: { heroCtaId: string; formI
         tabIndex={show ? 0 : -1}
         className="flex h-[52px] w-full items-center justify-center text-[16px] font-semibold text-white"
       >
-        Receber o guia gratuito
+        {label}
       </a>
     </div>
   );
