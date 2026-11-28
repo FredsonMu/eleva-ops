@@ -128,7 +128,7 @@ export function GuidePage({ guide, children }: { guide: GuidePageData; children?
       {/* ── Author ── */}
       <div className={wrap}>
         <div className="flex items-center gap-4 border-y border-[#182848]/10 py-5 dark:border-white/10">
-          <Image src="/team/fredson.webp" alt="" width={96} height={96} sizes="48px" loading="lazy" className="h-12 w-12 shrink-0 rounded-full bg-[#88B8F0] object-cover object-top" />
+          <Image src="/guides/autor-fredson.webp" alt="Fredson" width={96} height={96} sizes="48px" loading="lazy" className="h-12 w-12 shrink-0 rounded-full bg-white object-cover ring-1 ring-[#182848]/15 dark:ring-white/20" />
           <p className={'text-[#182848]/75 dark:text-white/70 ' + type.body}>
             Escrito por <span className="font-semibold text-[#182848] dark:text-white">Fredson</span>, cofundador da ElevaOps.
           </p>
