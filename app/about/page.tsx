@@ -6,7 +6,7 @@ import { Origin } from '@/components/Origin';
 
 export const metadata: Metadata = {
   title: 'Sobre',
-  description: 'As pessoas por trás da ElevaOps: uma equipa pequena que constrói websites, sistemas internos e agentes de IA, em contacto direto desde a primeira conversa.',
+  description: 'As pessoas por trás da ElevaOps: uma equipa pequena que constrói sistemas internos, automações e agentes de IA, em contacto direto desde a primeira conversa.',
   alternates: { canonical: '/about' },
 };
 

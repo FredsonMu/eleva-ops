@@ -15,7 +15,7 @@ const COPY = {
     vision: [
       'In most companies we visit, managers spend part of the week ',
       { h: 'copying data' }, ', ', { h: 'chasing documents' }, ' and answering the same questions. ',
-      'We build the websites, internal systems and AI agents that handle that work, ',
+      'We build the internal systems, automations and AI agents that handle that work, ',
       'so the time goes back to ', { h: 'clients' }, ', ', { h: 'the team' }, ' and ', { h: 'planning' }, '.',
     ],
     teamLabel: 'The team',
@@ -34,7 +34,7 @@ const COPY = {
     vision: [
       'Na maioria das empresas que visitamos, quem gere passa parte da semana ',
       { h: 'a copiar dados' }, ', ', { h: 'a procurar documentos' }, ' e a responder às mesmas perguntas. ',
-      'Construímos os websites, sistemas internos e agentes de IA que tratam desse trabalho, ',
+      'Construímos os sistemas internos, as automações e os agentes de IA que tratam desse trabalho, ',
       'para que o tempo volte aos ', { h: 'clientes' }, ', à ', { h: 'equipa' }, ' e ao ', { h: 'planeamento' }, '.',
     ],
     teamLabel: 'A equipa',

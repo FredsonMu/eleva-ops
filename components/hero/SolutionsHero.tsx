@@ -12,8 +12,8 @@ import { HeroCopy, HeroSection, rise, stagePanel } from './HeroKit';
 const CYCLE_MS = 6000;
 
 const COPY = {
-  pt: { label: 'Soluções', title: 'Websites, software, automação e agentes de IA.', lead: 'Cada solução é desenhada à volta do seu processo e ligada às ferramentas que já usa. Muitas vezes, as quatro trabalham no mesmo sistema.', secondary: 'Ver o método', more: 'Ver em detalhe' },
-  en: { label: 'Solutions', title: 'Websites, software, automation and AI agents.', lead: 'Each solution is designed around your process and connected to the tools you already use. Often all four run in the same system.', secondary: 'See the method', more: 'See in detail' },
+  pt: { label: 'Soluções', title: 'Software à medida, automação e agentes de IA.', lead: 'Cada solução é desenhada à volta do seu processo e ligada às ferramentas que já usa. Muitas vezes, as três trabalham no mesmo sistema.', secondary: 'Ver o método', more: 'Ver em detalhe' },
+  en: { label: 'Solutions', title: 'Custom software, automation and AI agents.', lead: 'Each solution is designed around your process and connected to the tools you already use. Often all three run in the same system.', secondary: 'See the method', more: 'See in detail' },
 } as const;
 
 export function SolutionsHero() {
@@ -39,9 +39,9 @@ export function SolutionsHero() {
   const playing = visible && !paused && !reduced;
   useEffect(() => {
     if (!playing) return;
-    const id = window.setTimeout(() => setActive(a => (a + 1) % 4), CYCLE_MS);
+    const id = window.setTimeout(() => setActive(a => (a + 1) % s.services.length), CYCLE_MS);
     return () => window.clearTimeout(id);
-  }, [playing, active]);
+  }, [playing, active, s.services.length]);
 
   const Scene = SOLUTION_SCENES[active];
   const sv = s.services[active];
@@ -58,7 +58,7 @@ export function SolutionsHero() {
           <HeroCopy label={c.label} title={c.title} lead={c.lead} secondary={{ href: '/method', label: c.secondary }} />
 
           {/* the four solutions, as the control for the preview */}
-          <ol role="tablist" aria-label={c.label} className="hero-rise mt-10 grid grid-cols-2 gap-x-6 border-t border-black/[0.08] dark:border-white/10 sm:grid-cols-4 lg:grid-cols-2" style={rise(320)}>
+          <ol role="tablist" aria-label={c.label} className="hero-rise mt-10 grid grid-cols-1 gap-x-6 border-t border-black/[0.08] dark:border-white/10 sm:grid-cols-3 lg:grid-cols-1" style={rise(320)}>
             {s.services.map((item, i) => {
               const on = active === i;
               return (

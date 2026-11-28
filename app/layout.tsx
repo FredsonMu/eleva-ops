@@ -34,7 +34,7 @@ const structuredData = [
     logo: `${siteUrl}/icone-eleva.png`,
     email: 'contact@elevaops.com',
     description:
-      'A ElevaOps cria soluções digitais à medida para empresas: websites profissionais, plataformas internas, automações e ferramentas com IA.',
+      'A ElevaOps cria soluções digitais à medida para empresas: plataformas internas, automações e agentes de IA.',
     areaServed: ['Portugal', 'Global'],
     sameAs: ['https://github.com/FredsonMu/eleva-ops'],
   },
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     default: 'ElevaOps',
     template: '%s | ElevaOps',
   },
-  description: 'ElevaOps cria soluções digitais à medida para empresas que querem trabalhar melhor: websites, plataformas internas, automações e ferramentas com IA.',
+  description: 'ElevaOps cria soluções digitais à medida para empresas que querem trabalhar melhor: plataformas internas, automações e agentes de IA.',
   applicationName: 'ElevaOps',
   // The site has its own EN/PT switch; browser auto-translation rewrites the page before React
   // hydrates it (hydration errors, broken interactions) and mistranslates the brand name.
@@ -73,11 +73,11 @@ export const metadata: Metadata = {
     'ElevaOps Portugal',
     'Eleva Ops Portugal',
     'soluções digitais à medida',
-    'websites profissionais',
+    'software à medida',
     'plataformas internas',
     'automação de processos',
     'ferramentas com IA',
-    'desenvolvimento web',
+    'gestão de escritórios de advogados',
     'sistemas personalizados',
   ],
   ...(googleSiteVerification
@@ -130,7 +130,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary',
     title: 'ElevaOps',
-    description: 'Websites, plataformas internas, automações e ferramentas com IA para empresas que querem trabalhar melhor.',
+    description: 'Plataformas internas, automações e agentes de IA para empresas que querem trabalhar melhor.',
     images: ['/icone-eleva.png'],
   },
 };

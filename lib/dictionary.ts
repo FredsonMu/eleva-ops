@@ -7,7 +7,6 @@ export const dict = {
   'nav.about': { pt: 'Sobre', en: 'About' },
   'nav.guides': { pt: 'Guias', en: 'Guides' },
   'nav.contactPage': { pt: 'Contacto', en: 'Contact' },
-  'prev.s1': { pt: 'Websites e plataformas que trazem pedidos de clientes, 24 horas por dia.', en: 'Websites and platforms that bring in client enquiries, around the clock.' },
   'prev.s2': { pt: 'Ligamos as suas ferramentas para que as tarefas repetitivas corram sozinhas.', en: 'We connect your tools so repetitive tasks run by themselves.' },
   'prev.s3': { pt: 'Software à medida: um só lugar para clientes, equipa e operação.', en: 'Custom software: one place for clients, team and operations.' },
   'prev.s4': { pt: 'Assistentes que respondem, qualificam e marcam, com a sua equipa no controlo.', en: 'Assistants that answer, qualify and book, with your team in control.' },
@@ -34,11 +33,11 @@ export const dict = {
   'hero.trust2': { pt: 'Preço fechado', en: 'Fixed price' },
   'hero.trust3': { pt: 'Resposta em 24h', en: 'Reply within 24h' },
   'hero.promptLabel': { pt: 'Conte-nos o que quer construir ou resolver', en: 'Tell us what you want to build or fix' },
-  'hero.examples': { pt: 'Queremos um software à medida para gerir os nossos clientes e projetos…|Como podemos implementar um agente de IA que responda aos clientes 24/7?…|Precisamos de um site novo que traga pedidos de orçamento…|Passo horas a copiar pedidos do WhatsApp para uma folha de cálculo…', en: 'We want custom software to run our clients and projects…|How can we add an AI agent that answers our clients 24/7?…|We need a new website that actually brings in enquiries…|I spend hours copying enquiries from WhatsApp into a spreadsheet…' },
+  'hero.examples': { pt: 'Queremos um software à medida para gerir os nossos clientes e projetos…|Como podemos implementar um agente de IA que responda aos clientes 24/7?…|Queremos ver numa só página o estado de todos os projetos da equipa…|Passo horas a copiar pedidos do WhatsApp para uma folha de cálculo…', en: 'We want custom software to run our clients and projects…|How can we add an AI agent that answers our clients 24/7?…|We want one page that shows where every team project stands…|I spend hours copying enquiries from WhatsApp into a spreadsheet…' },
   'hero.orTry': { pt: 'Ou experimente', en: 'Or try' },
-  'hero.chips': { pt: 'Software à medida|Agente de IA|Novo website|Portal de clientes|Automatizar tarefas', en: 'Custom software|AI agent|New website|Client portal|Automate tasks' },
+  'hero.chips': { pt: 'Software à medida|Agente de IA|Dashboard de gestão|Portal de clientes|Automatizar tarefas', en: 'Custom software|AI agent|Management dashboard|Client portal|Automate tasks' },
   'hero.send': { pt: 'Enviar para a nossa equipa', en: 'Send to our team' },
-  'hero.desc1': { pt: 'Desenhamos, construímos e mantemos websites, plataformas internas, automações e agentes de IA, ', en: 'We design, build and maintain websites, internal platforms, automations and AI agents, ' },
+  'hero.desc1': { pt: 'Desenhamos, construímos e mantemos plataformas internas, automações e agentes de IA, ', en: 'We design, build and maintain internal platforms, automations and AI agents, ' },
   'hero.desc2': { pt: 'integrados com os sistemas que já tem.', en: 'integrated with the systems you already have.' },
 
   // About
@@ -127,7 +126,7 @@ export const dict = {
   'team.short': { pt: 'As pessoas por trás dos seus sistemas.', en: 'The people behind your systems.' },
   'team.m1.role': { pt: 'Product Lead', en: 'Product Lead' },
   'team.m1.skills': { pt: 'Estratégia de produto|Roadmap|Diagnóstico|Arquitetura', en: 'Product strategy|Roadmap|Diagnosis|Architecture' },
-  'team.m2.skills': { pt: 'Direção criativa|Identidade de marca|Design de interfaces|Websites', en: 'Creative direction|Brand identity|Interface design|Websites' },
+  'team.m2.skills': { pt: 'Direção criativa|Identidade de marca|Design de interfaces|Design de produto', en: 'Creative direction|Brand identity|Interface design|Product design' },
   'team.m3.skills': { pt: 'Garantia de qualidade|Melhoria de processos|Testes|Acompanhamento', en: 'Quality assurance|Process improvement|Testing|Ongoing support' },
   'team.m1.focus': { pt: 'Estratégia de produto e roadmap: decide o que construímos primeiro e porquê.', en: 'Product strategy and roadmap: decides what we build first, and why.' },
   'team.m2.focus': { pt: 'Direção criativa e identidade de marca: faz com que cada sistema seja claro e agradável de usar.', en: 'Creative direction and brand identity: makes every system clear and pleasant to use.' },
@@ -136,8 +135,6 @@ export const dict = {
   'team.m3.role': { pt: 'Quality Lead', en: 'Quality Lead' },
 
   // Services (Specialties)
-  'serv.1.title': { pt: 'Websites e\nlanding pages', en: 'Websites and\nlanding pages' },
-  'serv.1.desc': { pt: 'Sites rápidos, com um objetivo definido. Os pedidos de contacto entram diretamente no seu email ou CRM, com a origem de cada visita registada.', en: 'Fast sites with a defined goal. Enquiries go straight to your email or CRM, with the source of each visit recorded.' },
   'serv.2.title': { pt: 'Automação de\nprocessos', en: 'Process\nautomation' },
   'serv.2.desc': { pt: 'Ligamos as ferramentas que já usa para que os passos repetidos corram sozinhos: criar o cliente, enviar documentos, emitir a fatura, avisar a equipa.', en: 'We connect the tools you already use so repeated steps run on their own: create the client, send documents, issue the invoice, notify the team.' },
   'serv.3.title': { pt: 'Plataformas\ninternas', en: 'Internal\nplatforms' },
@@ -147,7 +144,7 @@ export const dict = {
 
   // Services Visuals
   'serv.v1.active': { pt: 'Ativo', en: 'Active' },
-  'serv.intro': { pt: 'Quatro áreas de trabalho, muitas vezes combinadas no mesmo projeto.', en: 'Four areas of work, often combined in a single project.' },
+  'serv.intro': { pt: 'Três áreas de trabalho, muitas vezes combinadas no mesmo projeto.', en: 'Three areas of work, often combined in a single project.' },
   'serv.v1.cta': { pt: 'Marcar chamada', en: 'Book a call' },
   'serv.v1.enquiry': { pt: 'Novo pedido recebido', en: 'New enquiry received' },
   'serv.v2.s1': { pt: 'Formulário recebido', en: 'Form received' },
@@ -222,9 +219,9 @@ export const dict = {
   'faq.3.q': { pt: 'Não somos uma empresa "tecnológica". Isto é para nós?', en: 'We are not a "tech" company. Is this for us?' },
   'faq.3.a': { pt: 'Especialmente para vocês. Escritórios de advogados, clínicas, empresas de construção, agências... Todos estes negócios sofrem imenso com papelada, Excels confusos e falta de processos. A tecnologia deve servir o negócio tradicional e dar-lhe vantagem sobre a concorrência que ainda trabalha em papel.', en: 'Especially for you. Law firms, clinics, construction companies, agencies... All these businesses suffer from paperwork, messy spreadsheets and missing processes. Tech should serve traditional business and give it an edge over competitors still working on paper.' },
   'faq.4.q': { pt: 'Quanto custa um projeto?', en: 'How much does a project cost?' },
-  'faq.4.a': { pt: 'Depende do âmbito: uma landing page ou uma automação simples é muito mais pequena do que uma plataforma interna. Depois do diagnóstico gratuito recebe uma proposta com âmbito e preço fechados, antes de qualquer compromisso.', en: 'It depends on the scope: a landing page or a simple automation is much smaller than an internal platform. After the free diagnosis you get a proposal with a fixed scope and price, before any commitment.' },
-  'faq.5.q': { pt: 'Qual é a diferença para uma agência de web design?', en: 'How is this different from a web design agency?' },
-  'faq.5.a': { pt: 'Uma agência entrega o site. Nós ligamos o site ao resto da operação: o pedido de contacto cria o cliente no CRM, a marcação entra no calendário e a equipa é avisada. O site é uma parte do sistema, não o projeto inteiro.', en: 'An agency delivers the website. We connect the website to the rest of the operation: the enquiry creates the client in the CRM, the booking lands in the calendar and the team is notified. The site is one part of the system, not the whole project.' },
+  'faq.4.a': { pt: 'Depende do âmbito: uma automação simples é muito mais pequena do que uma plataforma interna. Depois do diagnóstico gratuito recebe uma proposta com âmbito e preço fechados, antes de qualquer compromisso.', en: 'It depends on the scope: a simple automation is much smaller than an internal platform. After the free diagnosis you get a proposal with a fixed scope and price, before any commitment.' },
+  'faq.5.q': { pt: 'Porque não comprar um software pronto?', en: 'Why not buy off-the-shelf software?' },
+  'faq.5.a': { pt: 'Um software pronto obriga a sua equipa a mudar a forma de trabalhar. Nós construímos à volta do processo que já tem e ligamos às ferramentas que já usa: o pedido cria o cliente, a tarefa chega à pessoa certa e a equipa é avisada.', en: 'Off-the-shelf software makes your team change how it works. We build around the process you already have and connect the tools you already use: the request creates the client, the task reaches the right person and the team is notified.' },
   'faq.6.q': { pt: 'Sei que tenho um problema de processos, mas não sei por onde começar.', en: 'I know I have a process problem, but I don\'t know where to start.' },
   'faq.6.a': { pt: 'É para isso que serve o diagnóstico. Numa chamada gratuita mapeamos como a equipa trabalha hoje, identificamos onde se perde mais tempo e dizemos o que vale a pena resolver primeiro. Sem compromisso.', en: 'That is what the diagnosis is for. In a free call we map how your team works today, find where the most time is lost and tell you what is worth fixing first. No commitment.' },
   // Contact

@@ -1,11 +1,11 @@
 'use client';
 import Link from 'next/link';
-import { ArrowRight, Check, MousePointer2 } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import { Reveal } from './Reveal';
 import { FeatureTile as Tile, tileBar, tileWindow } from './FeatureTile';
 import { useLanguage } from '@/lib/i18n';
 
-// "What we do" as four quiet tiles: a small looping product moment in a soft panel, with the
+// "What we do" as three quiet tiles: a small looping product moment in a soft panel, with the
 // title and copy underneath. Loops are plain CSS (`.svc-*` in globals.css) and only run once
 // the tile has scrolled into view; without motion each tile shows its finished state.
 
@@ -32,30 +32,7 @@ export function Services({ header = true, more = false }: { header?: boolean; mo
         </Reveal>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 lg:gap-x-8 gap-y-12 md:gap-y-16">
-
-          {/* 01 · A site that turns visits into enquiries */}
-          <Tile id="websites" title={title('serv.1.title')} desc={t('serv.1.desc')} delay={0}>
-            <div className={`${win} relative w-[78%] max-w-[340px] translate-y-6 overflow-visible`}>
-              <div className="flex items-center gap-1.5 border-b border-black/[0.06] dark:border-white/10 px-3 py-2">
-                <span className="h-2 w-2 rounded-full bg-black/15 dark:bg-white/20"></span>
-                <span className="h-2 w-2 rounded-full bg-black/15 dark:bg-white/20"></span>
-                <span className={`${bar} ml-2 h-2 w-24`}></span>
-              </div>
-              <div className="px-5 pt-5 pb-10">
-                <span className={`${bar} block h-3 w-3/4`}></span>
-                <span className={`${bar} mt-2 block h-3 w-1/2`}></span>
-                <span className={`${bar} mt-4 block h-2 w-5/6 opacity-60`}></span>
-                <span className="svc-press mt-5 inline-flex rounded-full bg-[#007AFF] px-3.5 py-1.5 text-[11px] font-semibold text-white">{t('serv.v1.cta')}</span>
-              </div>
-              <MousePointer2 className="svc-cursor absolute left-[96px] top-[118px] h-5 w-5 fill-[#1d1d1f] text-white dark:fill-white dark:text-[#1d1d1f]" strokeWidth={1.5} />
-              {/* enquiry toast */}
-              <div className="svc-toast absolute -right-6 -top-5 flex items-center gap-2 rounded-xl border border-black/[0.08] dark:border-white/10 bg-white dark:bg-[#16203a] px-3 py-2 shadow-[0_10px_24px_-12px_rgba(0,0,0,0.3)]">
-                <span className="h-2 w-2 rounded-full bg-[#28c840]"></span>
-                <span className="text-[11px] font-semibold text-[#1d1d1f] dark:text-white whitespace-nowrap">{t('serv.v1.enquiry')}</span>
-              </div>
-            </div>
-          </Tile>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-x-6 lg:gap-x-8 gap-y-12 md:gap-y-16">
 
           {/* 02 · Steps that run by themselves */}
           <Tile id="automation" title={title('serv.2.title')} desc={t('serv.2.desc')} delay={0.1}>

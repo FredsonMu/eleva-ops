@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { ArrowRight, Check, MousePointer2 } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 import { Reveal } from './Reveal';
 import { tileBar, tileWindow } from './FeatureTile';
@@ -19,7 +19,6 @@ const COPY = {
     how: 'How it works',
     stages: ['Input', 'Process', 'Result'],
     steps: [
-      ['Visitor lands from search or an ad', 'Clear page, one call to action', 'Enquiry arrives in your system, ready to answer'],
       ['Something happens (a form, an email, a payment)', 'The workflow runs the agreed steps', 'People only approve what needs a decision'],
       ['We map the information you use today', 'One shared place replaces scattered files', 'Each person sees what they need, up to date'],
       ['A client asks a question', 'The agent answers from your own information', 'It books or hands over to your team'],
@@ -28,12 +27,6 @@ const COPY = {
     build: 'What we build',
     fit: 'A good fit if',
     services: [
-      {
-        id: 'websites', tag: 'Websites', title: 'Websites built to generate enquiries.',
-        why: 'Many sites get visits but few enquiries: unclear pages, slow loading and forms that go nowhere. We build around one goal and measure it.',
-        build: ['Fast websites and landing pages built around one goal', 'Forms that land straight in your systems', 'Campaign pages with tracking, in EN and PT'],
-        fit: 'your site gets visits but few real enquiries, or you’re launching a campaign.',
-      },
       {
         id: 'automation', tag: 'Automation', title: 'Processes that run without manual steps.',
         why: 'Copying data and sending the same emails eats hours and causes mistakes. A system can do it reliably.',
@@ -61,7 +54,7 @@ const COPY = {
     scene: {
       enquiry: 'New enquiry · Brightwell Clinic', crm: 'Added to CRM', book: 'Book a call', name: 'Name', email: 'Email',
       flow: ['Form received', 'Client created in CRM', 'Contract sent for signature', 'Invoice issued', 'Team notified'],
-      nav: ['Clients', 'Projects', 'Invoices'], views: [['Brightwell Clinic', 'Cedar Marketing', 'Lumen Studio'], ['Website redesign', 'Client portal', 'Onboarding flow'], ['#2026-041 · Paid', '#2026-042 · Sent', '#2026-043 · Draft']],
+      nav: ['Clients', 'Projects', 'Invoices'], views: [['Brightwell Clinic', 'Cedar Marketing', 'Lumen Studio'], ['Process map', 'Client portal', 'Onboarding flow'], ['#2026-041 · Paid', '#2026-042 · Sent', '#2026-043 · Draft']],
       q: 'Hi! Can I book a consultation for Friday?', a: 'Of course. I have 10:00 or 15:00 free. Which works for you?', booked: 'Booked · Fri 10:00',
       log: 'Agent activity', steps: ['Checked the calendar', 'Created the booking', 'Sent confirmation', 'Briefed the team'],
     },
@@ -70,7 +63,6 @@ const COPY = {
     how: 'Como funciona',
     stages: ['Entrada', 'Processo', 'Resultado'],
     steps: [
-      ['O visitante chega pela pesquisa ou por um anúncio', 'Página clara, uma só ação', 'O pedido entra no seu sistema, pronto a responder'],
       ['Algo acontece (um formulário, um email, um pagamento)', 'O fluxo corre os passos acordados', 'As pessoas só aprovam o que exige decisão'],
       ['Mapeamos a informação que usa hoje', 'Um lugar partilhado substitui ficheiros soltos', 'Cada pessoa vê o que precisa, sempre atualizado'],
       ['Um cliente faz uma pergunta', 'O agente responde com a informação da sua empresa', 'Marca ou passa à sua equipa'],
@@ -79,12 +71,6 @@ const COPY = {
     build: 'O que construímos',
     fit: 'Faz sentido se',
     services: [
-      {
-        id: 'websites', tag: 'Websites', title: 'Websites feitos para gerar pedidos.',
-        why: 'Muitos sites têm visitas mas poucos pedidos: páginas pouco claras, carregamento lento e formulários que não chegam a ninguém. Construímos à volta de um objetivo e medimos o resultado.',
-        build: ['Websites e landing pages rápidos, com um objetivo claro', 'Formulários que entram direto nos seus sistemas', 'Páginas de campanha com medição, em PT e EN'],
-        fit: 'o seu site tem visitas mas poucos pedidos reais, ou vai lançar uma campanha.',
-      },
       {
         id: 'automation', tag: 'Automação', title: 'Processos que correm sem passos manuais.',
         why: 'Copiar dados e enviar os mesmos emails consome horas e gera erros. Um sistema faz isso com fiabilidade.',
@@ -112,7 +98,7 @@ const COPY = {
     scene: {
       enquiry: 'Novo pedido · Clínica Brightwell', crm: 'Adicionado ao CRM', book: 'Marcar chamada', name: 'Nome', email: 'Email',
       flow: ['Formulário recebido', 'Cliente criado no CRM', 'Contrato enviado para assinatura', 'Fatura emitida', 'Equipa notificada'],
-      nav: ['Clientes', 'Projetos', 'Faturas'], views: [['Clínica Brightwell', 'Cedar Marketing', 'Lumen Studio'], ['Novo website', 'Portal de clientes', 'Fluxo de integração'], ['#2026-041 · Paga', '#2026-042 · Enviada', '#2026-043 · Rascunho']],
+      nav: ['Clientes', 'Projetos', 'Faturas'], views: [['Clínica Brightwell', 'Cedar Marketing', 'Lumen Studio'], ['Mapa de processos', 'Portal de clientes', 'Fluxo de integração'], ['#2026-041 · Paga', '#2026-042 · Enviada', '#2026-043 · Rascunho']],
       q: 'Olá! Posso marcar uma consulta para sexta?', a: 'Claro. Tenho as 10:00 ou as 15:00 livres. Qual prefere?', booked: 'Marcado · Sex 10:00',
       log: 'Atividade do agente', steps: ['Consultou o calendário', 'Criou a marcação', 'Enviou a confirmação', 'Informou a equipa'],
     },
@@ -120,42 +106,6 @@ const COPY = {
 } as const;
 
 type Scene = (typeof COPY)[Lang]['scene'];
-
-function WebsiteScene({ s }: { s: Scene }) {
-  return (
-    <div className={`${tileWindow} relative w-[86%] max-w-[420px] translate-y-6`}>
-      <div className="flex items-center gap-1.5 border-b border-black/[0.06] dark:border-white/10 px-3 py-2">
-        <span className="h-2 w-2 rounded-full bg-black/15 dark:bg-white/20"></span>
-        <span className="h-2 w-2 rounded-full bg-black/15 dark:bg-white/20"></span>
-        <span className={`${tileBar} ml-2 h-2 w-28`}></span>
-      </div>
-      <div className="grid grid-cols-[1.1fr_1fr] gap-4 px-5 pt-5 pb-12">
-        <div>
-          <span className={`${tileBar} block h-3 w-full`}></span>
-          <span className={`${tileBar} mt-2 block h-3 w-2/3`}></span>
-          <span className={`${tileBar} mt-4 block h-2 w-5/6 opacity-60`}></span>
-          <span className={`${tileBar} mt-1.5 block h-2 w-3/4 opacity-60`}></span>
-        </div>
-        <div className="rounded-lg border border-black/[0.06] dark:border-white/10 p-2.5">
-          {[s.name, s.email].map((l, i) => (
-            <div key={l} className="mb-2">
-              <span className="text-[9px] font-semibold text-black/45 dark:text-white/45">{l}</span>
-              <span className="mt-1 block h-5 overflow-hidden rounded-md border border-black/10 dark:border-white/15 px-1.5 py-1.5">
-                <span className="loop pth-meter block h-1.5 rounded-full bg-black/25 dark:bg-white/30" style={{ width: i ? '80%' : '55%', animationDelay: `${i * 0.35}s` }}></span>
-              </span>
-            </div>
-          ))}
-          <span className="svc-press mt-1 flex h-6 items-center justify-center rounded-full bg-[#007AFF] text-[9px] font-semibold text-white">{s.book}</span>
-        </div>
-      </div>
-      <MousePointer2 className="svc-cursor absolute right-[20%] top-[150px] h-5 w-5 fill-[#1d1d1f] text-white dark:fill-white dark:text-[#1d1d1f]" strokeWidth={1.5} />
-      <div className="svc-toast absolute right-2 -top-6 sm:-right-4 flex flex-col gap-1 rounded-xl border border-black/[0.08] dark:border-white/10 bg-white dark:bg-[#16203a] px-3 py-2 shadow-[0_10px_24px_-12px_rgba(0,0,0,0.3)]">
-        <span className="flex items-center gap-2 text-[11px] font-semibold text-[#1d1d1f] dark:text-white whitespace-nowrap"><span className="h-2 w-2 rounded-full bg-[#28c840]"></span>{s.enquiry}</span>
-        <span className="pl-4 text-[10px] text-black/50 dark:text-white/55">{s.crm} ✓</span>
-      </div>
-    </div>
-  );
-}
 
 function AutomationScene({ s }: { s: Scene }) {
   return (
@@ -240,7 +190,7 @@ function AgentScene({ s }: { s: Scene }) {
   );
 }
 
-const SCENES = [WebsiteScene, AutomationScene, PlatformScene, AgentScene];
+const SCENES = [AutomationScene, PlatformScene, AgentScene];
 
 // The scenes and their copy are also used by the /solutions hero (components/hero/SolutionsHero.tsx).
 export { COPY as SOLUTIONS_COPY, SCENES as SOLUTION_SCENES };

@@ -5,7 +5,7 @@ import { SolutionsDetail } from '@/components/SolutionsDetail';
 
 export const metadata: Metadata = {
   title: 'Soluções',
-  description: 'Websites, software à medida, automações e agentes de IA, desenhados à volta de como o seu negócio trabalha.',
+  description: 'Software à medida, automações e agentes de IA, desenhados à volta de como o seu negócio trabalha.',
   alternates: { canonical: '/solutions' },
 };
 
