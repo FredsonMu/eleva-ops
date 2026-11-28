@@ -1,3 +1,5 @@
+import { ROLES } from './waitlist-options';
+
 // Free guides (lead magnets): one entry per guide, with an edition per language it exists in.
 // Shared by the landing pages, the homepage card, the delivery email and /api/guide-lead.
 // To add a guide: add its PDF/cover under /public, an entry in CATALOG and a landing page.
@@ -77,7 +79,7 @@ export const CATALOG: Record<GuideId, { name: string; editions: Partial<Record<G
 };
 
 /** Guides whose form asks for the phone number as a required field. */
-export const PHONE_REQUIRED: readonly GuideId[] = ['gestao-juridica'];
+export const PHONE_REQUIRED: readonly GuideId[] = [];
 
 // Unknown or removed guide ids fall back to the lawyers guide.
 export const asGuideId = (value: unknown): GuideId => (value === 'gestao-juridica' ? value : 'ai-lawyers');
@@ -118,6 +120,8 @@ export type LeadInput = {
   email: string;
   companyName: string;
   phone: string;
+  /** Sócio, Advogado, Assistente or Outra (same options as the LegalOps waitlist). */
+  role: string;
   marketingConsent: boolean;
   language: GuideLang;
   guideId: GuideId;
@@ -126,7 +130,7 @@ export type LeadInput = {
 
 export type LeadValidation =
   | { ok: true; lead: LeadInput }
-  | { ok: false; field?: 'firstName' | 'email' | 'phone'; error: string };
+  | { ok: false; field?: 'firstName' | 'email' | 'phone' | 'role'; error: string };
 
 const MESSAGES = {
   en: {
@@ -138,6 +142,7 @@ const MESSAGES = {
     longCompany: 'Company name is too long.',
     badPhone: 'Please enter a valid phone number.',
     noPhone: 'Please enter your phone number.',
+    noRole: 'Please choose your role.',
   },
   pt: {
     invalid: 'Pedido inválido.',
@@ -148,6 +153,7 @@ const MESSAGES = {
     longCompany: 'O nome da empresa é demasiado longo.',
     badPhone: 'Introduza um número de telemóvel válido.',
     noPhone: 'Introduza o seu número de telemóvel.',
+    noRole: 'Escolha a sua função.',
   },
 } as const;
 
@@ -180,6 +186,10 @@ export function validateLead(body: unknown): LeadValidation {
   if (!phone && PHONE_REQUIRED.includes(guideId)) return { ok: false, field: 'phone', error: m.noPhone };
   if (phone && !isValidPhone(phone)) return { ok: false, field: 'phone', error: m.badPhone };
 
+  // Required on the guide forms; must be one of the listed roles.
+  const role = (ROLES as readonly string[]).includes(data.role as string) ? (data.role as string) : '';
+  if (!role) return { ok: false, field: 'role', error: m.noRole };
+
   const tracking: Tracking = {};
   const rawTracking = data.tracking && typeof data.tracking === 'object' ? (data.tracking as Record<string, unknown>) : {};
   for (const key of TRACKING_PARAMS) {
@@ -187,5 +197,5 @@ export function validateLead(body: unknown): LeadValidation {
     if (typeof value === 'string' && value.trim()) tracking[key] = value.trim().slice(0, LIMITS.tracking);
   }
 
-  return { ok: true, lead: { firstName, email, companyName, phone, marketingConsent: data.marketingConsent === true, language, guideId, tracking } };
+  return { ok: true, lead: { firstName, email, companyName, phone, role, marketingConsent: data.marketingConsent === true, language, guideId, tracking } };
 }

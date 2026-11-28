@@ -1,19 +1,23 @@
 import type { Metadata } from 'next';
 import { PageShell } from '@/components/PageShell';
-import { GuidesHero } from '@/components/hero/GuidesHero';
-import { GuidesSection } from '@/components/GuidesSection';
+import { GuidesLibrary } from '@/components/guides/GuidesLibrary';
+import { LanguageProvider } from '@/lib/i18n';
+import { GuideFont } from '@/components/guides/GuideFont';
 
 export const metadata: Metadata = {
-  title: 'Guias gratuitos',
-  description: 'Guias e manuais práticos e gratuitos para organizar o trabalho da sua empresa, enviados para o seu email.',
+  title: 'Guias práticos para escritórios de advogados',
+  description: 'Guias gratuitos para escritórios de advogados, com fontes verificadas e modelos prontos a usar. Enviados para o seu email.',
   alternates: { canonical: '/guides' },
 };
 
 export default function GuidesPage() {
   return (
-    <PageShell>
-      <GuidesHero />
-      <GuidesSection heading={false} layout="rows" />
-    </PageShell>
+    <LanguageProvider initialLanguage="pt" scoped>
+      <GuideFont>
+        <PageShell>
+          <GuidesLibrary />
+        </PageShell>
+      </GuideFont>
+    </LanguageProvider>
   );
 }
