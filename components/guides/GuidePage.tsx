@@ -6,6 +6,7 @@ import { PageShell } from '@/components/PageShell';
 import { guideEdition, type GuidePageData } from '@/lib/guide-pages';
 import { GuideForm } from './GuideForm';
 import { GuideStickyBar } from './GuideStickyBar';
+import { type } from './type';
 
 // Template of every free-guide page, so the guides read as one collection:
 // breadcrumb and tags → hero (copy + cover on a navy panel) → outcomes → guide-specific
@@ -17,8 +18,8 @@ const FORM_ID = 'receber';
 const HERO_CTA_ID = 'guia-cta';
 
 const wrap = 'mx-auto w-full max-w-6xl px-5 md:px-6';
-const h2 = 'text-[26px] font-semibold leading-[1.2] tracking-tight text-[#182848] dark:text-white text-balance md:text-[32px]';
-const body = 'text-[17px] leading-[1.55] text-[#182848]/75 dark:text-white/70';
+const h2 = type.h2 + ' text-[#182848] dark:text-white text-balance';
+const body = type.body + ' text-[#182848]/75 dark:text-white/70';
 
 export const guideH2 = h2;
 export const guideBody = body;
@@ -39,8 +40,8 @@ function CoverPanel({ guide }: { guide: GuidePageData }) {
   const ed = guideEdition(guide.id);
   return (
     <div className="flex items-center gap-5 rounded-3xl bg-[#182848] p-5 ring-1 ring-white/0 dark:ring-white/10 lg:flex-col lg:items-start lg:gap-8 lg:p-10">
-      <p className="flex-1 text-[16px] font-medium leading-[1.4] text-white lg:max-w-sm lg:flex-none lg:text-[20px]">
-        <span className="mb-2 block text-[12px] font-semibold uppercase tracking-[0.14em] text-[#88B8F0]">Guia · PDF</span>
+      <p className={'flex-1 text-white lg:max-w-sm lg:flex-none ' + type.h3}>
+        <span className={'mb-2 block text-[#88B8F0] ' + type.eyebrow}>Guia · PDF</span>
         {guide.promise}
       </p>
       <div className="w-[118px] shrink-0 sm:w-[140px] lg:mx-auto lg:w-[250px]">
@@ -67,7 +68,7 @@ export function GuidePage({ guide, children }: { guide: GuidePageData; children?
       {/* ── Breadcrumb, tags and hero ── */}
       <section className="pt-[88px] pb-12 md:pt-32 md:pb-16">
         <div className={wrap}>
-          <nav aria-label="Navegação" className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[14px]">
+          <nav aria-label="Navegação" className={'flex flex-wrap items-center gap-x-2 gap-y-2 md:gap-x-3 ' + type.small}>
             <Link href="/guides" className="inline-flex min-h-11 items-center gap-1 font-medium text-[#3355FF] dark:text-[#88B8F0] md:hidden">
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />Guias
             </Link>
@@ -76,20 +77,20 @@ export function GuidePage({ guide, children }: { guide: GuidePageData; children?
               <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5" /></li>
               <li aria-current="page">{guide.name}</li>
             </ol>
-            <ul className="flex flex-wrap gap-2 md:ml-3">
+            <ul className="flex flex-wrap gap-1.5 md:ml-3 md:gap-2">
               {guide.tags.map(tag => (
-                <li key={tag} className="rounded-full border border-[#182848]/12 px-3 py-1 text-[13px] text-[#182848]/70 dark:border-white/15 dark:text-white/65">{tag}</li>
+                <li key={tag} className="rounded-full border border-[#182848]/12 px-2 py-1 font-medium text-[13px] text-[#182848]/70 min-[390px]:px-2.5 min-[390px]:text-[14px] md:px-3 dark:border-white/15 dark:text-white/65">{tag}</li>
               ))}
             </ul>
           </nav>
 
           <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-6 lg:mt-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-x-16 lg:gap-y-0">
             <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
-              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#3355FF] dark:text-[#88B8F0]">{guide.eyebrow}</p>
-              <h1 className="mt-3 text-[clamp(1.9rem,8.4vw,3.6rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-[#182848] dark:text-white text-balance">
+              <p className={'text-[#3355FF] dark:text-[#88B8F0] ' + type.eyebrow}>{guide.eyebrow}</p>
+              <h1 className={'mt-3 text-[#182848] dark:text-white text-balance ' + type.h1}>
                 {guide.title}
               </h1>
-              <p className={'mt-4 max-w-xl text-pretty ' + body + ' md:text-[19px]'}>{guide.subtitle}</p>
+              <p className={'mt-4 max-w-xl text-pretty text-[#182848]/75 dark:text-white/70 ' + type.lead}>{guide.subtitle}</p>
             </div>
 
             <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
@@ -100,11 +101,11 @@ export function GuidePage({ guide, children }: { guide: GuidePageData; children?
               <a
                 id={HERO_CTA_ID}
                 href={'#' + FORM_ID}
-                className="inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#182848] px-8 text-[16px] font-semibold text-white transition-colors hover:bg-[#101d36] dark:bg-white dark:text-[#182848] dark:hover:bg-white/90 sm:w-auto"
+                className="inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#182848] px-8 text-[16px] font-semibold tracking-[-0.24px] text-white transition-colors hover:bg-[#101d36] dark:bg-white dark:text-[#182848] dark:hover:bg-white/90 sm:w-auto"
               >
                 Receber o guia gratuito
               </a>
-              <p className="mt-3 text-center text-[14px] text-[#182848]/70 dark:text-white/65 sm:text-left">{guide.meta}</p>
+              <p className={'mt-3 text-center text-[#182848]/70 dark:text-white/65 sm:text-left ' + type.small}>{guide.meta}</p>
             </div>
           </div>
         </div>
@@ -128,7 +129,7 @@ export function GuidePage({ guide, children }: { guide: GuidePageData; children?
       <div className={wrap}>
         <div className="flex items-center gap-4 border-y border-[#182848]/10 py-5 dark:border-white/10">
           <Image src="/team/fredson.webp" alt="" width={96} height={96} sizes="48px" loading="lazy" className="h-12 w-12 shrink-0 rounded-full bg-[#88B8F0] object-cover object-top" />
-          <p className="text-[16px] leading-[1.45] text-[#182848]/75 dark:text-white/70">
+          <p className={'text-[#182848]/75 dark:text-white/70 ' + type.body}>
             Escrito por <span className="font-semibold text-[#182848] dark:text-white">Fredson</span>, cofundador da ElevaOps.
           </p>
         </div>
@@ -158,12 +159,12 @@ export function GuidePage({ guide, children }: { guide: GuidePageData; children?
         <div className="mx-auto grid w-full max-w-5xl grid-cols-[minmax(0,1fr)] gap-8 px-5 md:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-14">
           <div>
             <h2 id="form-title" className={h2}>Receba o guia no seu email</h2>
-            <p className={'mt-3 ' + body}>Preencha os seus dados e enviamos o PDF de imediato.</p>
+            <p className={'mt-3 text-[#182848]/75 dark:text-white/70 ' + type.lead}>Preencha os seus dados e enviamos o PDF de imediato.</p>
             <div className="mt-8 hidden items-center gap-5 lg:flex">
               <Image src={ed.cover} alt="" width={ed.coverWidth} height={ed.coverHeight} sizes="112px" loading="lazy" className="h-auto w-28 rounded-[3px] shadow-[0_16px_30px_-14px_rgba(24,40,72,0.55)]" />
-              <p className="text-[15px] font-semibold leading-snug text-[#182848] dark:text-white">
+              <p className={'text-[#182848] dark:text-white ' + type.button}>
                 {guide.name}
-                <span className="mt-1 block font-normal text-[#182848]/70 dark:text-white/65">PDF · {guide.pages} páginas</span>
+                <span className={'mt-1 block text-[#182848]/70 dark:text-white/65 ' + type.small}>PDF · {guide.pages} páginas</span>
               </p>
             </div>
           </div>
@@ -176,13 +177,13 @@ export function GuidePage({ guide, children }: { guide: GuidePageData; children?
         <div className={wrap}>
           <div className="rounded-3xl bg-[#182848] p-6 text-white ring-1 ring-white/0 dark:ring-white/10 sm:p-10 md:flex md:items-end md:justify-between md:gap-10">
             <div className="max-w-2xl">
-              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#88B8F0]">LegalOps</p>
-              <p className="mt-3 text-[22px] font-semibold leading-[1.25] tracking-tight text-balance md:text-[28px]">{guide.bridge.title}</p>
-              <p className="mt-3 text-[17px] leading-[1.55] text-white/75">{guide.bridge.text}</p>
+              <p className={'text-[#88B8F0] ' + type.eyebrow}>LegalOps</p>
+              <p className={'mt-3 text-balance ' + type.h2}>{guide.bridge.title}</p>
+              <p className={'mt-3 text-white/75 ' + type.lead}>{guide.bridge.text}</p>
             </div>
             <Link
               href="/legalops"
-              className="mt-6 inline-flex min-h-[52px] w-full shrink-0 items-center justify-center gap-2 rounded-full bg-white px-7 text-[16px] font-semibold text-[#182848] transition-colors hover:bg-white/90 md:mt-0 md:w-auto"
+              className="mt-6 inline-flex min-h-[52px] w-full shrink-0 items-center justify-center gap-2 rounded-full bg-white px-7 text-[16px] font-semibold tracking-[-0.24px] text-[#182848] transition-colors hover:bg-white/90 md:mt-0 md:w-auto"
             >
               Conhecer o LegalOps<ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>

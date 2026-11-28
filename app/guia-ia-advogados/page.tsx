@@ -3,6 +3,8 @@ import { BookOpenCheck, ShieldCheck } from 'lucide-react';
 import { LanguageProvider } from '@/lib/i18n';
 import { GUIDE_PAGES, guideEdition } from '@/lib/guide-pages';
 import { GuidePage, GuideSection, guideBody } from '@/components/guides/GuidePage';
+import { GuideFont } from '@/components/guides/GuideFont';
+import { type } from '@/components/guides/type';
 
 const guide = GUIDE_PAGES['ai-lawyers'];
 const ed = guideEdition('ai-lawyers');
@@ -45,11 +47,12 @@ const METHOD = [
   { step: 'Revisão do advogado', text: 'O que confirmar antes de usar o resultado no trabalho.' },
 ];
 
-const num = 'text-[13px] font-semibold tabular-nums text-[#3355FF] dark:text-[#88B8F0]';
+const num = type.small + ' font-medium tabular-nums text-[#3355FF] dark:text-[#88B8F0]';
 
 export default function GuiaIaAdvogadosPage() {
   return (
     <LanguageProvider initialLanguage="pt" scoped>
+      <GuideFont>
       <GuidePage guide={guide}>
         <GuideSection id="exemplos" title="Dez tarefas delimitadas, da consulta à pesquisa jurídica." className="pt-0 md:pt-0">
           <ol className="mt-6 grid gap-x-10 sm:grid-cols-2">
@@ -57,8 +60,8 @@ export default function GuiaIaAdvogadosPage() {
               <li key={ex.title} className="flex gap-4 border-t border-[#182848]/10 py-4 dark:border-white/10">
                 <span className={num}>{String(i + 1).padStart(2, '0')}</span>
                 <span>
-                  <span className="block text-[13px] text-[#182848]/70 dark:text-white/65">{ex.area}</span>
-                  <span className="mt-0.5 block text-[17px] font-semibold leading-snug tracking-tight text-[#182848] dark:text-white">{ex.title}</span>
+                  <span className={'block text-[#182848]/70 dark:text-white/65 ' + type.small}>{ex.area}</span>
+                  <span className={'mt-0.5 block text-[#182848] dark:text-white ' + type.h3}>{ex.title}</span>
                 </span>
               </li>
             ))}
@@ -71,7 +74,7 @@ export default function GuiaIaAdvogadosPage() {
             {METHOD.map((m, i) => (
               <li key={m.step} className={'border-t-2 pt-4 ' + (i === 3 ? 'border-[#3355FF] dark:border-[#88B8F0]' : 'border-[#182848]/15 dark:border-white/15')}>
                 <span className={num}>0{i + 1}</span>
-                <h3 className="mt-1 text-[18px] font-semibold tracking-tight text-[#182848] dark:text-white">{m.step}</h3>
+                <h3 className={'mt-1 text-[#182848] dark:text-white ' + type.h3}>{m.step}</h3>
                 <p className={'mt-1.5 ' + guideBody}>{m.text}</p>
               </li>
             ))}
@@ -95,6 +98,7 @@ export default function GuiaIaAdvogadosPage() {
           </div>
         </GuideSection>
       </GuidePage>
+      </GuideFont>
     </LanguageProvider>
   );
 }

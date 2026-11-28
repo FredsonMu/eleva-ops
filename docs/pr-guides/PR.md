@@ -8,6 +8,9 @@ The free guides are now one "resource library" with a shared, mobile-first templ
 - **Backend**: `role` is validated and stored (leads sheet, team email, waitlist contact); phone is optional; delivery emails greet by first name. There is no database or migration: leads go to the Google Sheet (it already has a "Função" column in the Apps Script doc) and Resend. Meta `Lead` event and consent logic are unchanged.
 - **Scope**: no changes to header, footer, home, `/legalops`, cookie banner, pixel, consent or other pages. No existing rule in `globals.css` changed (the file is not in the diff). Old guide-only components were removed.
 
+## Typography (follow-up request)
+The three guide pages use **DM Sans with the type scale measured on factorialhr.pt/ebooks** (sizes, weights, line heights, letter spacing; see `components/guides/type.ts`). It is scoped by `GuideFont`, so the navbar and footer use it on these three pages only; every other page keeps Inter. This replaces the earlier "existing fonts, 17 px body" rule: body is now 16/24.
+
 ## QA (production build against a local fake Resend + sheet; nothing left the machine)
 - `npm run build`, type check, ESLint on changed files, 19/19 tests: pass.
 - Test lead on both forms: saved with Função and empty phone; PDF email sent; team email sent; "Descarregar agora" returns the PDF (200).
@@ -18,8 +21,8 @@ The free guides are now one "resource library" with a shared, mobile-first templ
 ### Lighthouse mobile (local, simulated throttling, 3 runs)
 | Page | Performance | Accessibility | LCP | CLS |
 |---|---|---|---|---|
-| Gestão Jurídica | 93–95 | 96 | **2.9–3.0 s** | 0 |
-| IA para advogados | 95–98 | 96 | 2.1–2.9 s | 0 |
+| Gestão Jurídica | 95 | 96 | **2.8–2.9 s** | 0 |
+| IA para advogados | 95–98 | 96 | 1.3–2.8 s | 0 |
 
 - **LCP target (< 2.5 s) is not reliably met** in the simulation (observed LCP without throttling: 0.2–0.4 s). Please re-measure on the Vercel preview. The cover is preloaded and about 5 KB.
 - The only accessibility failure left is the footer's "© 2026" contrast (shared footer, out of scope).

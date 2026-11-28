@@ -3,6 +3,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { type } from './type';
 import { GUIDE_CATEGORIES, GUIDE_ORDER, GUIDE_PAGES, guideEdition, type GuideCategory } from '@/lib/guide-pages';
 
 // /guides as a library: category chips that filter on the device, then one card per guide with
@@ -16,10 +17,10 @@ export function GuidesLibrary() {
   return (
     <section className="pt-[88px] pb-16 md:pt-32 md:pb-24">
       <div className="mx-auto w-full max-w-6xl px-5 md:px-6">
-        <h1 className="max-w-3xl text-[clamp(1.9rem,6vw,3.2rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-[#182848] dark:text-white text-balance">
+        <h1 className={'max-w-4xl text-[#182848] dark:text-white text-balance ' + type.h1Library}>
           Guias práticos para escritórios de advogados
         </h1>
-        <p className="mt-4 max-w-2xl text-[17px] leading-[1.55] text-[#182848]/75 dark:text-white/70 md:text-[19px]">
+        <p className={'mt-4 max-w-2xl text-[#182848]/75 dark:text-white/70 ' + type.leadLibrary}>
           Guias gratuitos, com fontes verificadas e modelos prontos a usar.
         </p>
 
@@ -32,7 +33,7 @@ export function GuidesLibrary() {
                 type="button"
                 aria-pressed={on}
                 onClick={() => setCategory(c.id)}
-                className={`min-h-11 shrink-0 whitespace-nowrap rounded-full border px-4 text-[15px] font-medium transition-colors ${on
+                className={`min-h-11 shrink-0 whitespace-nowrap rounded-full border px-4 text-[14px] font-medium tracking-[-0.14px] transition-colors ${on
                   ? 'border-[#182848] bg-[#182848] text-white dark:border-white dark:bg-white dark:text-[#182848]'
                   : 'border-[#182848]/15 text-[#182848]/75 hover:border-[#182848]/40 dark:border-white/15 dark:text-white/70 dark:hover:border-white/40'}`}
               >
@@ -59,10 +60,10 @@ export function GuidesLibrary() {
                       className="h-full w-auto rounded-[3px] border-l-[3px] border-black/25 shadow-[0_18px_36px_-14px_rgba(0,0,0,0.65)] transition-transform duration-300 group-hover:-translate-y-1 motion-reduce:transition-none"
                     />
                   </div>
-                  <p className="mt-4 text-[13px] font-semibold uppercase tracking-[0.12em] text-[#3355FF] dark:text-[#88B8F0]">Guia · PDF</p>
-                  <h2 className="mt-1.5 text-[20px] font-semibold leading-snug tracking-tight text-[#182848] dark:text-white">{g.name}</h2>
-                  <p className="mt-1.5 flex-1 text-[16px] leading-[1.5] text-[#182848]/70 dark:text-white/65">{g.description}</p>
-                  <span className="mt-3 inline-flex items-center gap-1.5 text-[16px] font-semibold text-[#3355FF] dark:text-[#88B8F0]">
+                  <p className={'mt-4 text-[#3355FF] dark:text-[#88B8F0] ' + type.eyebrow}>Guia · PDF</p>
+                  <h2 className={'mt-1.5 text-[#182848] dark:text-white ' + type.h3}>{g.name}</h2>
+                  <p className={'mt-1.5 flex-1 text-[#182848]/70 dark:text-white/65 ' + type.body}>{g.description}</p>
+                  <span className={'mt-3 inline-flex items-center gap-1.5 text-[#3355FF] dark:text-[#88B8F0] ' + type.button}>
                     Ver o guia<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                   </span>
                 </Link>

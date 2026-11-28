@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { LanguageProvider } from '@/lib/i18n';
 import { GUIDE_PAGES, guideEdition } from '@/lib/guide-pages';
 import { GuidePage, GuideSection, guideBody } from '@/components/guides/GuidePage';
+import { GuideFont } from '@/components/guides/GuideFont';
+import { type } from '@/components/guides/type';
 
 const guide = GUIDE_PAGES['gestao-juridica'];
 const ed = guideEdition('gestao-juridica');
@@ -35,19 +37,21 @@ const PILLARS = [
 export default function GestaoJuridicaPage() {
   return (
     <LanguageProvider initialLanguage="pt" scoped>
+      <GuideFont>
       <GuidePage guide={guide}>
         <GuideSection id="pilares" title="Os cinco pilares" className="pt-0 md:pt-0">
           <ol className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
             {PILLARS.map((p, i) => (
               <li key={p.title} className="border-t border-[#182848]/10 pt-4 dark:border-white/10">
-                <span className="text-[13px] font-semibold tabular-nums text-[#3355FF] dark:text-[#88B8F0]">0{i + 1}</span>
-                <h3 className="mt-1 text-[18px] font-semibold tracking-tight text-[#182848] dark:text-white">{p.title}</h3>
+                <span className={'font-medium tabular-nums text-[#3355FF] dark:text-[#88B8F0] ' + type.small}>0{i + 1}</span>
+                <h3 className={'mt-1 text-[#182848] dark:text-white ' + type.h3}>{p.title}</h3>
                 <p className={'mt-1.5 ' + guideBody}>{p.text}</p>
               </li>
             ))}
           </ol>
         </GuideSection>
       </GuidePage>
+      </GuideFont>
     </LanguageProvider>
   );
 }

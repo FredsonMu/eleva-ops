@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { PageShell } from '@/components/PageShell';
 import { GuidesLibrary } from '@/components/guides/GuidesLibrary';
 import { LanguageProvider } from '@/lib/i18n';
+import { GuideFont } from '@/components/guides/GuideFont';
 
 export const metadata: Metadata = {
   title: 'Guias práticos para escritórios de advogados',
@@ -12,9 +13,11 @@ export const metadata: Metadata = {
 export default function GuidesPage() {
   return (
     <LanguageProvider initialLanguage="pt" scoped>
-      <PageShell>
-        <GuidesLibrary />
-      </PageShell>
+      <GuideFont>
+        <PageShell>
+          <GuidesLibrary />
+        </PageShell>
+      </GuideFont>
     </LanguageProvider>
   );
 }

@@ -7,6 +7,7 @@ import { ROLES } from '@/lib/waitlist-options';
 import { captureTracking, getTracking } from '../guide/tracking';
 import { LEAD_EVENT } from '../guide/GuideLeadForm';
 import { PhoneInput } from '../PhoneInput';
+import { type } from './type';
 
 // The form of every free guide: name, email and role (required), office and phone (optional),
 // two optional boxes (ElevaOps newsletter, LegalOps waitlist), never pre-ticked. Posts to
@@ -27,11 +28,11 @@ const select = "appearance-none bg-[url('data:image/svg+xml,%3Csvg%20xmlns%3D%22
 function Field({ id, label, optional, error, children }: { id: string; label: string; optional?: boolean; error?: string; children: ReactNode }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-1.5 block text-[15px] font-semibold text-[#182848] dark:text-white">
+      <label htmlFor={id} className={'mb-1.5 block text-[#182848] dark:text-white ' + type.body}>
         {label}{optional ? <span className="font-normal text-[#182848]/70 dark:text-white/65"> (opcional)</span> : <span aria-hidden="true"> *</span>}
       </label>
       {children}
-      {error && <p id={id + '-e'} className="mt-1.5 text-[14px] font-medium text-red-700 dark:text-red-400">{error}</p>}
+      {error && <p id={id + '-e'} className={'mt-1.5 text-red-700 dark:text-red-400 ' + type.small}>{error}</p>}
     </div>
   );
 }
@@ -141,10 +142,10 @@ export function GuideForm({ guideId, id, pdfFileName }: { guideId: GuideId; id?:
         <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#182848] text-white dark:bg-white dark:text-[#182848]">
           <Check className="h-6 w-6" strokeWidth={2.5} aria-hidden="true" />
         </span>
-        <h3 ref={doneRef} tabIndex={-1} className="mt-4 text-[22px] font-semibold tracking-tight text-[#182848] outline-none dark:text-white">
+        <h3 ref={doneRef} tabIndex={-1} className="mt-4 text-balance text-[24px] font-semibold leading-[32px] tracking-[-0.6px] text-[#182848] outline-none dark:text-white">
           Enviámos o guia para o seu email.
         </h3>
-        <p className="mx-auto mt-2 max-w-sm text-[16px] leading-[1.55] text-[#182848]/70 dark:text-white/65">
+        <p className={'mx-auto mt-2 max-w-sm text-[#182848]/70 dark:text-white/65 ' + type.body}>
           Enviado para <span className="break-all font-semibold text-[#182848] dark:text-white">{done.email}</span>. Se não chegar num minuto, veja na pasta de spam ou promoções.
         </p>
         {done.download && (
@@ -157,7 +158,7 @@ export function GuideForm({ guideId, id, pdfFileName }: { guideId: GuideId; id?:
             <Download className="h-5 w-5" aria-hidden="true" />Descarregar agora
           </a>
         )}
-        <p className="mt-3 text-[13px] text-[#182848]/70 dark:text-white/65">{pdfFileName.replace(/\.pdf$/i, '')} · PDF</p>
+        <p className={'mt-3 text-[#182848]/70 dark:text-white/65 ' + type.small}>{pdfFileName.replace(/\.pdf$/i, '')} · PDF</p>
       </div>
     );
   }
@@ -211,7 +212,7 @@ export function GuideForm({ guideId, id, pdfFileName }: { guideId: GuideId; id?:
         ] as const).map(([cid, name, text]) => (
           <label key={name} htmlFor={cid} className="-mx-2 flex min-h-11 cursor-pointer items-start gap-3 rounded-lg px-2 py-2.5">
             <input id={cid} name={name} type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer accent-[#3355FF]" />
-            <span className="text-[15px] leading-[1.5] text-[#182848]/75 dark:text-white/70">{text}</span>
+            <span className="text-[14px] leading-[20px] tracking-[-0.14px] text-[#182848]/75 dark:text-white/70">{text}</span>
           </label>
         ))}
       </div>
@@ -221,12 +222,12 @@ export function GuideForm({ guideId, id, pdfFileName }: { guideId: GuideId; id?:
       <button
         type="submit"
         disabled={status === 'sending'}
-        className="mt-5 inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[#182848] px-6 text-[16px] font-semibold text-white transition-colors hover:bg-[#101d36] disabled:cursor-wait disabled:opacity-80 dark:bg-white dark:text-[#182848] dark:hover:bg-white/90"
+        className="mt-5 inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[#182848] px-6 text-[16px] font-semibold tracking-[-0.24px] text-white transition-colors hover:bg-[#101d36] disabled:cursor-wait disabled:opacity-80 dark:bg-white dark:text-[#182848] dark:hover:bg-white/90"
       >
         {status === 'sending' ? <><Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />A enviar…</> : 'Receber o guia gratuito'}
       </button>
 
-      <p className="mt-4 text-[14px] leading-[1.5] text-[#182848]/70 dark:text-white/65">
+      <p className="mt-4 text-[14px] leading-[20px] tracking-[-0.14px] text-[#182848]/70 dark:text-white/65">
         Pode cancelar a qualquer momento. Os seus dados são tratados de acordo com a nossa{' '}
         <Link href="/privacy-policy" className="font-medium text-[#3355FF] underline underline-offset-2 dark:text-[#88B8F0]">Política de Privacidade</Link>.
       </p>
