@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { PageShell } from '@/components/PageShell';
 import { MethodHero } from '@/components/hero/MethodHero';
 import { Methodology } from '@/components/Methodology';
-import { Team } from '@/components/Team';
 import { MethodExtras } from '@/components/MethodExtras';
 
 export const metadata: Metadata = {
@@ -17,7 +16,6 @@ export default function MethodPage() {
     <PageShell>
       <MethodHero />
       <Methodology header={false} />
-      <Team part="commitment" />
       <MethodExtras />
     </PageShell>
   );

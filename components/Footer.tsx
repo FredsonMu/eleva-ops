@@ -22,7 +22,6 @@ export function Footer({ cta = true }: { cta?: boolean } = {}) {
     { href: '/contact', label: t('nav.contactPage') },
     { href: '/privacy-policy', label: t('footer.privacy') },
   ];
-  const points = t('footer.points').split('|');
 
   return (
     <footer className="relative bg-transparent pt-10 md:pt-16">
@@ -46,9 +45,6 @@ export function Footer({ cta = true }: { cta?: boolean } = {}) {
                   contact@elevaops.com
                 </a>
               </div>
-              <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[14px] leading-[18px] text-white/85">
-                {points.map(p => <li key={p}>{p}</li>)}
-              </ul>
             </div>
           </Reveal>
         </div>

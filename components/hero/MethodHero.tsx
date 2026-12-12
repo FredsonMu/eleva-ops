@@ -77,9 +77,6 @@ export function MethodHero() {
                 </span>
                 <span className="mt-4 block font-mono text-[12px] font-bold text-[#FFD23F]">0{i + 1}</span>
                 <span className="mt-1 block text-lg font-semibold tracking-tight text-white">{st.name}</span>
-                <span className="mt-2 block text-[14px] leading-relaxed text-white/85">
-                  <span className="text-white/65">{c.get}: </span>{st.get.charAt(0).toLowerCase() + st.get.slice(1)}
-                </span>
               </li>
             );
           })}

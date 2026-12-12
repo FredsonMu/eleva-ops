@@ -50,7 +50,7 @@ const COPY = {
     toolsLead: 'We build around what already works in your business. If a tool has an API, we can integrate it.',
     tools: 'Some of the tools we work with',
     cta: 'Not sure which one you need?', ctaBtn: 'Book a free diagnosis',
-    talk: 'Talk to us about this', interest: 'I’m interested in: ',
+    talk: 'Talk to us about', interest: 'I’m interested in: ',
     scene: {
       enquiry: 'New enquiry · Brightwell Clinic', crm: 'Added to CRM', book: 'Book a call', name: 'Name', email: 'Email',
       flow: ['Form received', 'Client created in CRM', 'Contract sent for signature', 'Invoice issued', 'Team notified'],
@@ -94,7 +94,7 @@ const COPY = {
     toolsLead: 'Construímos à volta do que já funciona na sua empresa. Se uma ferramenta tem API, conseguimos integrá-la.',
     tools: 'Algumas das ferramentas com que trabalhamos',
     cta: 'Não sabe qual precisa?', ctaBtn: 'Agendar diagnóstico gratuito',
-    talk: 'Falar sobre esta solução', interest: 'Tenho interesse em: ',
+    talk: 'Falar sobre', interest: 'Tenho interesse em: ',
     scene: {
       enquiry: 'Novo pedido · Clínica Brightwell', crm: 'Adicionado ao CRM', book: 'Marcar chamada', name: 'Nome', email: 'Email',
       flow: ['Formulário recebido', 'Cliente criado no CRM', 'Contrato enviado para assinatura', 'Fatura emitida', 'Equipa notificada'],
@@ -230,7 +230,7 @@ export function SolutionsDetail() {
                     onClick={() => { try { sessionStorage.setItem(PREFILL_KEY, `${c.interest}${sv.tag}. `); } catch { /* storage blocked */ } }}
                     className="group mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-black/10 dark:border-white/15 bg-white/80 dark:bg-white/[0.06] px-5 text-[14px] font-semibold text-[#182848] dark:text-white transition-colors hover:bg-white dark:hover:bg-white/10"
                   >
-                    {c.talk}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                    {c.talk} {sv.tag.toLowerCase()}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                   </Link>
                 </div>
               </Reveal>
@@ -265,12 +265,6 @@ export function SolutionsDetail() {
             <h2 className="mx-auto max-w-2xl font-sans text-[clamp(1.6rem,3vw,2.2rem)] leading-[1.2] tracking-tight font-semibold text-[#182848] dark:text-white text-balance">{c.toolsTitle}</h2>
             <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#182848]/68 dark:text-white/62">{c.toolsLead}</p>
             <ToolLogos label={c.tools} className="mt-10" />
-            <div className="mt-10 flex flex-col items-center gap-3">
-              <span className="text-[15px] text-[#182848]/68 dark:text-white/62">{c.cta}</span>
-              <Link href="/contact" className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-[#3355FF] px-6 text-[14px] font-semibold text-white transition-colors hover:bg-[#2443E6]">
-                {c.ctaBtn}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-              </Link>
-            </div>
           </Reveal>
         </div>
       </section>

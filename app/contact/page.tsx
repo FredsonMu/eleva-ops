@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <PageShell>
+    <PageShell footerCta={false}>
       <div className="pt-20 md:pt-28">
         <Contact />
       </div>

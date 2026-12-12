@@ -106,7 +106,7 @@ export function Origin() {
                       >
                         <span className="block truncate text-[13px] font-semibold text-[#182848] dark:text-white">{n.label}</span>
                         <span className="hidden md:block truncate text-[12px] text-[#182848]/68 dark:text-white/62">
-                          <span className="mr-1.5 text-[#182848]/68 dark:text-white/62">{n.time}</span>{n.title}
+                          {n.time}
                         </span>
                       </button>
                     );

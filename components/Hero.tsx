@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useLanguage } from '@/lib/i18n';
 import { PREFILL_KEY } from '@/lib/contact';
 import { ToolLogos } from './ToolLogos';
+import { PixelField } from './Deco';
 
 // Hero: the brand line with the typed word, what we do in one line, then a prompt box where visitors describe the task to solve,
 // with quick suggestions, and the tools we integrate with. Sending the prompt opens the
@@ -64,8 +65,11 @@ export function Hero() {
   const trust = [t('hero.trust1'), t('hero.trust2'), t('hero.trust3')];
 
   return (
-    <section className="relative bg-transparent pt-28 pb-14 md:pt-40 md:pb-24 flex items-center">
+    <section className="relative overflow-x-clip bg-transparent pt-28 pb-14 md:pt-40 md:pb-24 flex items-center">
 
+      {/* two quiet pixel fields, one in each upper/lower corner (behind the content) */}
+      <PixelField tone="blue" corner="tr" className="right-0 top-0 h-32 w-48 md:h-56 md:w-[22rem]" />
+      <PixelField tone="yellow" corner="bl" className="bottom-24 left-0 hidden h-28 w-44 md:block md:h-40 md:w-64" />
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center px-5 text-center md:px-6">
         {/* Promise first (what changes for the client), typed line completes it with how we do it. */}
         <h1 className="hero-rise text-balance text-[34px] font-semibold leading-[40px] tracking-[-1px] sm:text-[40px] sm:leading-[44px] sm:tracking-[-1.2px] text-[#182848] dark:text-white md:text-[56px] md:leading-[60px] md:tracking-[-1.68px]">

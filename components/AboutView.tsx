@@ -26,7 +26,7 @@ const COPY = {
       ['We start by listening', 'Before proposing anything, we map how you work today and where time is really lost.'],
       ['The simplest thing that works', 'We build what solves the real problem, without over-engineering.'],
       ['Your team stays in control', 'People approve what matters, and we switch over only when you are ready.'],
-      ['If it is hard to use, nobody uses it', 'A slow or confusing tool ends up forgotten, so we put as much care into the design as into the code.'],
+      ['No surprises on price', 'The scope and the price are written down and agreed before we start, so you know what you are signing.'],
     ],
   },
   pt: {
@@ -45,7 +45,7 @@ const COPY = {
       ['Começamos por ouvir', 'Antes de propor seja o que for, mapeamos como trabalha hoje e onde se perde tempo de verdade.'],
       ['O mais simples que funciona', 'Construímos o que resolve o problema real, sem complicar.'],
       ['A sua equipa mantém o controlo', 'As pessoas aprovam o que importa, e só mudamos quando estiver pronto.'],
-      ['Se for difícil de usar, ninguém usa', 'Uma ferramenta lenta ou confusa acaba esquecida, por isso cuidamos tanto do desenho como do código.'],
+      ['Sem surpresas no preço', 'O âmbito e o preço ficam escritos e acordados antes de começarmos, para saber exatamente o que está a assinar.'],
     ],
   },
 } as const;

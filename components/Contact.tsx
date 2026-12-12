@@ -86,13 +86,6 @@ export function Contact() {
             <p className="mt-5 max-w-md text-base md:text-lg leading-relaxed text-[#182848]/68 dark:text-white/60 text-pretty">
               {t('contact.desc')}
             </p>
-            <ul className="mt-8 flex flex-col border-t border-black/[0.08] dark:border-white/10">
-              {(['contact.p1', 'contact.p2', 'contact.p3'] as const).map(k => (
-                <li key={k} className="border-b border-black/[0.08] dark:border-white/10 py-3 text-[15px] font-medium text-[#182848] dark:text-white">
-                  {t(k)}
-                </li>
-              ))}
-            </ul>
             {/* real faces next to the form: the people who will read the message */}
             <div className="mt-8 flex items-center gap-3">
               <span className="flex -space-x-2.5" aria-hidden="true">

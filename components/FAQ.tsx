@@ -56,16 +56,6 @@ export function FAQ() {
           ))}
         </Reveal>
 
-        <Reveal y={20} className="mt-10 md:mt-14 flex flex-col items-center gap-4 text-center">
-          <span className="text-[15px] text-[#182848]/68 dark:text-white/62">{t('faq.notFound')}</span>
-          <a
-            href="/contact"
-            className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-[#3355FF] px-6 text-[14px] font-semibold text-white transition-colors hover:bg-[#2443E6]"
-          >
-            {t('faq.contact')}
-            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-          </a>
-        </Reveal>
       </div>
     </section>
   );

@@ -25,10 +25,10 @@ const EVENTS: [number, number, number, string, 'blue' | 'green' | 'violet'][] = 
   [1, 9.5, 10.5, 'about.ev.planning', 'violet'],
   [1, 12, 13.5, 'about.ev.meeting', 'blue'],
   [2, 10, 12, 'about.ev.focus', 'violet'],
-  [3, 9, 10, 'about.ev.call', 'blue'],
+  [3, 9, 10, 'about.ev.review', 'green'],
   [3, 11.5, 13, 'about.ev.demo', 'green'],
-  [4, 10, 11.5, 'about.ev.meeting', 'blue'],
-  [4, 12.5, 14, 'about.ev.planning', 'violet'],
+  [4, 10, 11.5, 'about.ev.onboarding', 'blue'],
+  [4, 12.5, 14, 'about.ev.report', 'violet'],
 ];
 const EVENT_COLORS = {
   blue: 'bg-[#e8f0fe] text-[#174ea6] border-[#1a73e8] dark:bg-[#1a73e8]/25 dark:text-[#aecbfa] dark:border-[#8ab4f8]',
