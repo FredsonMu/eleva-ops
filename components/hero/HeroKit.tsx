@@ -59,7 +59,7 @@ export function HeroCtas({ primary, secondary, align = 'left' }: { primary?: Cta
         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
       </Link>
       {secondary && (
-        <Link href={secondary.href} className="group inline-flex min-h-12 items-center gap-1.5 text-[16px] font-semibold text-[#182848] underline decoration-[#FFD23F] decoration-[3px] underline-offset-[6px] dark:text-white">
+        <Link href={secondary.href} className="group inline-flex min-h-12 items-center gap-1.5 text-[16px] font-semibold text-[#3355FF] dark:text-[#88B8F0]">
           {secondary.label}
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
         </Link>
@@ -69,5 +69,5 @@ export function HeroCtas({ primary, secondary, align = 'left' }: { primary?: Cta
 }
 
 // The soft panel the homepage uses for its product moments (services tiles, method rows).
-export const stagePanel = 'rounded-3xl bg-[#FFE69A] dark:bg-white/[0.05]';
+export const stagePanel = 'rounded-3xl bg-[#3355FF]';
 export { rise };

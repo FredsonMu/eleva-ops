@@ -68,9 +68,9 @@ export function Hero() {
 
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center px-5 text-center md:px-6">
         {/* Promise first (what changes for the client), typed line completes it with how we do it. */}
-        <h1 className="hero-rise text-balance text-[40px] font-semibold leading-[44px] tracking-[-1.2px] text-[#182848] dark:text-white md:text-[56px] md:leading-[60px] md:tracking-[-1.68px]">
+        <h1 className="hero-rise text-balance text-[34px] font-semibold leading-[40px] tracking-[-1px] sm:text-[40px] sm:leading-[44px] sm:tracking-[-1.2px] text-[#182848] dark:text-white md:text-[56px] md:leading-[60px] md:tracking-[-1.68px]">
           {t('hero.h1a')}
-          <span className="mt-1 block min-h-[1.1em] text-[#3355FF] dark:text-[#88B8F0]">
+          <span className="mt-1 block min-h-[3.3em] text-[#3355FF] dark:text-[#88B8F0] md:min-h-[2.2em]">
             <TypeAnimation
               key={language}
               sequence={[

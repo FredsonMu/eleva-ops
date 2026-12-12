@@ -7,17 +7,17 @@ const COPY = {
   en: {
     label: 'What happens next',
     steps: [
-      { t: 'We reply within 24 hours', d: 'A real person reads your message and answers on business days.' },
-      { t: 'A free diagnosis call', d: 'We look at how you work today and where a system would help most.' },
-      { t: 'A proposal with a fixed price', d: 'Scope and price defined before anything starts.' },
+      { t: 'We reply by the next working day', d: 'Whoever reads your message is the person who will lead the conversation.' },
+      { t: 'A diagnosis conversation', d: 'We learn how you work today and where a system would help most, with no commitment.' },
+      { t: 'A proposal with a fixed price', d: 'You see what will be done, and for how much, before you decide.' },
     ],
   },
   pt: {
     label: 'O que acontece a seguir',
     steps: [
-      { t: 'Respondemos em 24 horas', d: 'Uma pessoa lê a sua mensagem e responde, em dias úteis.' },
-      { t: 'Uma chamada de diagnóstico gratuita', d: 'Vemos como trabalha hoje e onde um sistema ajudaria mais.' },
-      { t: 'Uma proposta com preço fechado', d: 'Âmbito e preço definidos antes de começar.' },
+      { t: 'Respondemos no próximo dia útil', d: 'Quem lê a sua mensagem é quem vai conduzir a conversa.' },
+      { t: 'Uma conversa de diagnóstico', d: 'Percebemos como trabalha hoje e onde um sistema ajudaria mais, sem compromisso.' },
+      { t: 'Uma proposta com preço fechado', d: 'Vê o que vai ser feito, e por quanto, antes de decidir.' },
     ],
   },
 } as const;

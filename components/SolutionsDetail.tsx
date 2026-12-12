@@ -209,7 +209,7 @@ export function SolutionsDetail() {
           return (
             <section key={sv.id} id={sv.id} className="scroll-mt-28">
               <Reveal y={32} duration={0.8} className="grid grid-cols-1 lg:grid-cols-2 items-center gap-8 lg:gap-16">
-                <figure className={`relative flex h-72 sm:h-80 md:h-[24rem] items-end justify-center overflow-hidden rounded-3xl ${i % 2 ? 'bg-[#FFD23F]' : 'bg-[#DDE3FF] dark:bg-[#3355FF]/25'} ${i % 2 ? 'lg:order-2' : ''}`} aria-hidden="true">
+                <figure className={`relative flex h-72 sm:h-80 md:h-[24rem] items-end justify-center overflow-hidden rounded-3xl ${i % 2 ? 'bg-[#FFD23F]' : 'bg-[#3355FF]'} ${i % 2 ? 'lg:order-2' : ''}`} aria-hidden="true">
                   <Scene s={c.scene} />
                 </figure>
                 <div className={`max-w-xl ${i % 2 ? 'lg:order-1' : ''}`}>

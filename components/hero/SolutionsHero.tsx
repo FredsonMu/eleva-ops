@@ -4,7 +4,7 @@ import { ArrowDown } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 import { SOLUTIONS_COPY, SOLUTION_SCENES } from '../SolutionsDetail';
 import { HeroCopy, HeroSection, rise, stagePanel } from './HeroKit';
-import { Mark, Plus, Sparkle } from '../Deco';
+import { PixelField } from '../Deco';
 
 // /solutions, split: the copy and a numbered list of the four solutions on the left; the live
 // product moment of the selected one on the right (the same scenes as the rows below). The
@@ -44,18 +44,11 @@ export function SolutionsHero() {
     return () => window.clearTimeout(id);
   }, [playing, active, s.services.length]);
 
-  const titleNode = lang === 'pt'
-    ? <>Software à medida, <Mark>automação</Mark> e agentes de IA.</>
-    : <>Custom software, <Mark>automation</Mark> and AI agents.</>;
   const Scene = SOLUTION_SCENES[active];
   const sv = s.services[active];
 
   return (
-    <HeroSection deco={<>
-      <Sparkle tone="blue" className="right-[6%] top-24 h-10 w-10 md:h-14 md:w-14" />
-      <Plus tone="coral" className="left-[3%] top-[58%] hidden h-5 w-5 md:block" />
-      <Sparkle tone="yellow" className="left-[44%] bottom-8 hidden h-8 w-8 md:block" />
-    </>}>
+    <HeroSection deco={<PixelField tone="blue" corner="tr" className="right-0 top-0 h-36 w-56 md:h-56 md:w-[22rem]" />}>
       <div
         ref={rootRef}
         onPointerEnter={e => e.pointerType === 'mouse' && setPaused(true)}
@@ -63,7 +56,7 @@ export function SolutionsHero() {
         className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14"
       >
         <div>
-          <HeroCopy label={c.label} title={titleNode} lead={c.lead} secondary={{ href: '/method', label: c.secondary }} />
+          <HeroCopy label={c.label} title={c.title} lead={c.lead} secondary={{ href: '/method', label: c.secondary }} />
 
           {/* the four solutions, as the control for the preview */}
           <ol role="tablist" aria-label={c.label} className="hero-rise mt-10 grid grid-cols-1 gap-x-6 border-t border-black/[0.08] dark:border-white/10 sm:grid-cols-3 lg:grid-cols-1" style={rise(320)}>

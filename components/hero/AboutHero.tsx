@@ -1,7 +1,7 @@
 'use client';
 import { useLanguage } from '@/lib/i18n';
 import { HeroCopy } from './HeroKit';
-import { Mark, Plus, Sparkle, Squiggle } from '../Deco';
+import { PixelField } from '../Deco';
 
 // /about: the homepage hero, simplified. Centred on the page background, a two-tone title
 // (the second half in grey, like the homepage's typed line), one line of context and actions.
@@ -9,14 +9,14 @@ import { Mark, Plus, Sparkle, Squiggle } from '../Deco';
 const COPY = {
   pt: {
     label: 'Sobre nós',
-    title: ['Uma equipa pequena.', 'Contacto direto.'],
-    lead: 'Quem constrói o seu sistema é quem fala consigo.',
+    title: ['Quem vai construir', 'o seu sistema.'],
+    lead: 'Conheça as pessoas que vão perceber o seu processo e construir a solução consigo.',
     secondary: 'Conhecer a equipa',
   },
   en: {
     label: 'About us',
-    title: ['A small team.', 'Direct contact.'],
-    lead: 'The people who build your system are the ones you talk to.',
+    title: ['Who will build', 'your system.'],
+    lead: 'Meet the people who will learn your process and build the solution with you.',
     secondary: 'Meet the team',
   },
 } as const;
@@ -27,15 +27,12 @@ export function AboutHero() {
 
   return (
     <section className="relative flex min-h-[64vh] items-center overflow-x-clip bg-transparent pt-32 pb-16 md:pt-40 md:pb-24">
-      <Sparkle tone="blue" className="left-[8%] top-36 h-9 w-9 md:left-[14%] md:h-12 md:w-12" />
-      <Plus tone="coral" className="right-[10%] top-44 h-5 w-5 md:right-[16%]" />
-      <Squiggle tone="blue" className="bottom-16 left-[12%] hidden h-5 w-24 md:block" />
-      <Sparkle tone="yellow" className="bottom-20 right-[8%] h-8 w-8 md:right-[14%] md:h-11 md:w-11" />
+      <PixelField tone="blue" corner="br" className="bottom-0 right-0 h-32 w-48 md:h-56 md:w-[22rem]" />
       <div className="relative z-10 mx-auto w-full max-w-6xl px-5 md:px-6">
         <HeroCopy
           align="center"
           label={c.label}
-          title={<>{c.title[0]}<br /><Mark>{c.title[1]}</Mark></>}
+          title={<>{c.title[0]}<br /><span className="text-[#3355FF] dark:text-[#88B8F0]">{c.title[1]}</span></>}
           lead={c.lead}
           secondary={{ href: '#equipa', label: c.secondary }}
           titleSize="text-[clamp(2.75rem,7vw,5.5rem)]"

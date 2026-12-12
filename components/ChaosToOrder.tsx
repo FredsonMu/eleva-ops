@@ -98,7 +98,7 @@ export function ChaosToOrder() {
           className="mx-auto max-w-5xl"
         >
           {/* ── The window: the same list, first scattered, then running by itself, then the week it frees ── */}
-          <figure className="relative overflow-hidden rounded-2xl bg-[#DDE3FF] dark:bg-[#3355FF]/25 px-4 sm:px-12 pt-8 sm:pt-14" aria-hidden="true">
+          <figure className="relative overflow-hidden rounded-2xl bg-[#3355FF] px-4 sm:px-12 pt-8 sm:pt-14" aria-hidden="true">
             <div className="relative mx-auto max-w-3xl overflow-hidden rounded-t-xl border border-b-0 border-black/[0.08] dark:border-white/10 bg-white dark:bg-[#111B33] shadow-[0_12px_32px_-16px_rgba(0,0,0,0.2)]">
               {/* title bar */}
               <div className="flex items-center gap-3 border-b border-black/[0.06] dark:border-white/10 bg-[#f7f7f9] dark:bg-white/[0.03] px-4 py-3">

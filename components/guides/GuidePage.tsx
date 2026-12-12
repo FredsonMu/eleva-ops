@@ -1,4 +1,4 @@
-import { Plus, Sparkle, Squiggle } from '../Deco';
+import { PixelField } from '../Deco';
 import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -41,8 +41,7 @@ function CoverPanel({ guide }: { guide: GuidePageData }) {
   const ed = guideEdition(guide.id);
   return (
     <div className="relative flex items-center gap-5 overflow-hidden rounded-3xl bg-[#3355FF] p-5 lg:flex-col lg:items-start lg:gap-8 lg:p-10">
-      <Sparkle tone="yellow" className="right-4 top-4 h-7 w-7 lg:right-8 lg:top-8 lg:h-10 lg:w-10" />
-      <Plus tone="white" className="bottom-5 left-5 hidden h-4 w-4 lg:block" />
+      <PixelField tone="white" corner="tr" className="right-0 top-0 h-24 w-36 opacity-40 lg:h-40 lg:w-64" />
       <p className={'flex-1 text-white lg:max-w-sm lg:flex-none ' + type.h3}>
         <span className={'mb-2 block text-[#FFD23F] ' + type.eyebrow}>Guia · PDF</span>
         {guide.promise}
@@ -87,7 +86,6 @@ export function GuidePage({ guide, children }: { guide: GuidePageData; children?
             </ul>
           </nav>
 
-          <Squiggle tone="coral" className="right-[8%] top-24 hidden h-5 w-24 md:block" />
           <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-6 lg:mt-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-x-16 lg:gap-y-0">
             <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
               <p className={'text-[#3355FF] dark:text-[#88B8F0] ' + type.eyebrow}>{guide.eyebrow}</p>

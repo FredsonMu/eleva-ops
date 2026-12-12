@@ -4,6 +4,8 @@ import { useLanguage } from '@/lib/i18n';
 import { Reveal } from './Reveal';
 import { tileBar, tileWindow } from './FeatureTile';
 import { ExcelIcon, GmailIcon, WhatsAppIcon } from './BrandIcons';
+import { BrandMark } from './BrandMark';
+import { siGithub, siN8n, siSlack } from 'simple-icons';
 
 // "The Path" as alternating rows: a soft panel with a small looping moment of the stage on one
 // side, the stage and what the client gets on the other. Loops are CSS (`.loop` + `.pth-*` in
@@ -68,24 +70,33 @@ export function Methodology({ header = true }: { header?: boolean } = {}) {
     </div>,
 
     // 03 · Build: work moves across the board with your team
-    <div key="s3" className="relative my-auto grid w-[88%] max-w-[420px] grid-cols-3 gap-2">
-      {(['meth.v3.todo', 'meth.v3.build', 'meth.v3.done'] as const).map(k => (
-        <div key={k} className="rounded-lg bg-[#182848]/[0.04] dark:bg-white/[0.05] p-2">
-          <span className="text-[9px] font-semibold uppercase tracking-wider text-[#182848]/68 dark:text-white/62">{t(k)}</span>
-          <span className={`${tileWindow} mt-2 block h-7 rounded-md shadow-none opacity-60`}></span>
-          <span className={`${tileWindow} mt-1.5 block h-7 rounded-md shadow-none opacity-60`}></span>
-          <span className="mt-1.5 block h-7"></span>
+    <div key="s3" className="relative my-auto grid w-[90%] max-w-[430px] grid-cols-3 gap-2">
+      {([
+        ['meth.v3.todo', ['meth.v3.c1', 'meth.v3.c2']],
+        ['meth.v3.build', ['meth.v3.c3']],
+        ['meth.v3.done', ['meth.v3.c4', 'meth.v3.c5']],
+      ] as const).map(([k, cards]) => (
+        <div key={k} className="rounded-lg bg-white/15 p-2">
+          <span className="text-[9px] font-semibold uppercase tracking-wider text-white">{t(k)}</span>
+          {cards.map(c => (
+            <span key={c} className="mt-2 flex h-8 items-center rounded-md bg-white px-2 text-[9px] font-semibold text-[#182848] shadow-[0_4px_10px_-6px_rgba(0,0,0,0.4)]"><span className="truncate">{t(c)}</span></span>
+          ))}
+          <span className="mt-2 block h-8"></span>
         </div>
       ))}
-      <span className="loop pth-card absolute top-[97px] flex h-7 w-[calc((100%-16px)/3-16px)] items-center gap-1.5 rounded-md bg-[#3355FF] px-2 text-[9px] font-semibold text-white shadow-[0_8px_18px_-8px_rgba(51,85,255,0.7)]">
-        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-white"></span>
+      <span className="loop pth-card absolute top-[108px] flex h-8 w-[calc((100%-16px)/3-16px)] items-center gap-1.5 rounded-md bg-[#FFD23F] px-2 text-[9px] font-semibold text-[#182848] shadow-[0_10px_20px_-8px_rgba(0,0,0,0.55)]">
+        <BrandMark icon={siGithub} className="h-3 w-3" />
         <span className="truncate">{t('meth.v3.card')}</span>
+      </span>
+      <span className="absolute -bottom-9 left-0 flex items-center gap-2 text-[10px] font-medium text-white/90">
+        <BrandMark icon={siSlack} className="h-3.5 w-3.5" /> {t('meth.v3.sync')}
       </span>
     </div>,
 
     // 04 · Launch and grow: switched on, then watched
     <div key="s4" className={`${tileWindow} my-auto w-[80%] max-w-[360px] px-5 py-4`}>
       <div className="flex items-center gap-3">
+        <BrandMark icon={siN8n} className="h-4 w-4" />
         <span className="flex-1 text-[12px] font-semibold text-[#182848] dark:text-white">{t('meth.v4.new')}</span>
         <span className="loop pth-live flex items-center gap-1 rounded-full bg-[#28c840]/10 px-2 py-0.5 text-[9px] font-semibold text-[#1a9e33] dark:text-[#5fe07a]">
           <span className="h-1.5 w-1.5 rounded-full bg-[#28c840]"></span>{t('meth.v4.live')}
@@ -121,7 +132,7 @@ export function Methodology({ header = true }: { header?: boolean } = {}) {
             <li key={i}>
               <Reveal y={36} duration={0.8} className="grid grid-cols-1 lg:grid-cols-2 items-center gap-8 lg:gap-20">
                 <figure
-                  className={`relative flex h-72 md:h-[24rem] items-end justify-center overflow-hidden rounded-2xl [&>*]:origin-bottom md:[&>*]:scale-[1.18] ${i % 2 ? 'bg-[#FFD23F]' : 'bg-[#DDE3FF] dark:bg-[#3355FF]/25'} ${i % 2 ? 'lg:order-2' : ''}`}
+                  className={`relative flex h-72 md:h-[24rem] items-end justify-center overflow-hidden rounded-2xl [&>*]:origin-bottom md:[&>*]:scale-[1.18] ${i % 2 ? 'bg-[#FFD23F]' : 'bg-[#3355FF]'} ${i % 2 ? 'lg:order-2' : ''}`}
                   aria-hidden="true"
                 >
                   {scenes[i]}

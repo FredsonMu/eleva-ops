@@ -8,8 +8,8 @@ export const tileBar = 'rounded-full bg-[#182848]/[0.08] dark:bg-white/10';
 
 const TONES = {
   yellow: 'bg-[#FFD23F] dark:bg-[#FFD23F]',
-  blue: 'bg-[#DDE3FF] dark:bg-[#3355FF]/30',
-  sky: 'bg-[#3355FF] dark:bg-[#3355FF]',
+  blue: 'bg-[#3355FF]',
+  sky: 'bg-[#88B8F0]',
 } as const;
 
 export function FeatureTile({
