@@ -26,7 +26,6 @@ Fontes: HubSpot, Clutch e WebFX (landing pages B2B); Stripe Atlas, Built In e Lo
 ## Sequência da página inicial
 
 1. Hero: oferta + caixa de pedido + confiança + ferramentas
-2. O custo: 7 h por semana (azul)
 3. O problema → um só sistema (animação antes/depois)
 4. O que construímos: software à medida, automação, agentes de IA (3 cartões animados)
 5. Prova: o LegalOps (software que construímos), com vídeo
@@ -37,5 +36,5 @@ Fontes: HubSpot, Clutch e WebFX (landing pages B2B); Stripe Atlas, Built In e Lo
 
 ## Notas
 
-- Os números da secção «O custo» vêm das publicações da ElevaOps (Factorial 2025, Eurostat 2025). Confirmar as fontes antes de campanhas.
+- Sem estatísticas nem números aproximados no site: a qualidade fala por si.
 - Ainda não há casos de clientes nem testemunhos: a prova é o LegalOps e a equipa. Quando existirem, entram na secção 5.
