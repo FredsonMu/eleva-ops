@@ -39,5 +39,5 @@ export function ExcelIcon({ className = '' }: Props) {
 }
 
 export function PaperIcon({ className = '' }: Props) {
-  return <FileText className={`text-black/45 dark:text-white/50 ${className}`} strokeWidth={1.75} aria-hidden="true" />;
+  return <FileText className={`text-[#182848]/68 dark:text-white/62 ${className}`} strokeWidth={1.75} aria-hidden="true" />;
 }

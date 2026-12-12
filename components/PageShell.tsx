@@ -1,19 +1,20 @@
 import type { ReactNode } from 'react';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
-import { AuroraBackground } from './AuroraBackground';
+import { SiteStickyCTA } from './SiteStickyCTA';
 
 // Common frame for every page: background, navbar, content and footer.
 // `footerCta={false}` drops the closing "free diagnosis" panel, for pages with one goal of their own.
-export function PageShell({ children, after, footerCta = true }: { children: ReactNode; after?: ReactNode; footerCta?: boolean }) {
+// `stickyCta` adds the phone-only bar with the same action (pages that sell the diagnosis).
+export function PageShell({ children, after, footerCta = true, stickyCta = false }: { children: ReactNode; after?: ReactNode; footerCta?: boolean; stickyCta?: boolean }) {
   return (
-    <div className="bg-[#fdfdfd] dark:bg-[#020617] text-[#1d1d1f] dark:text-white selection:bg-[#007AFF] selection:text-white min-h-screen relative overflow-clip">
-      <AuroraBackground />
+    <div className="bg-[#EDEDF0] dark:bg-[#0A1020] text-[#182848] dark:text-white selection:bg-[#3355FF] selection:text-white min-h-screen relative overflow-clip">
       <div className="relative z-10 flex flex-col min-h-screen overflow-x-clip">
         <Navbar />
         <main>{children}</main>
         <Footer cta={footerCta} />
         {after}
+        {stickyCta && <SiteStickyCTA />}
       </div>
     </div>
   );

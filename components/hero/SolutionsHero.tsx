@@ -71,9 +71,9 @@ export function SolutionsHero() {
                     className={`relative flex w-full items-baseline gap-2.5 py-3.5 text-left transition-opacity duration-300 ${on ? 'opacity-100' : 'opacity-50 hover:opacity-80'}`}
                   >
                     <span className="font-mono text-[12px] font-bold text-brand">0{i + 1}</span>
-                    <span className="text-[15px] font-semibold text-[#1d1d1f] dark:text-white">{item.tag}</span>
+                    <span className="text-[15px] font-semibold text-[#182848] dark:text-white">{item.tag}</span>
                     <span className="absolute inset-x-0 -bottom-px h-[2px] overflow-hidden">
-                      {on && <span key={`${active}-${playing}`} className={`block h-full bg-[#007AFF] ${playing ? 'stage-progress' : 'w-full'}`} style={playing ? { animationDuration: `${CYCLE_MS}ms` } : undefined}></span>}
+                      {on && <span key={`${active}-${playing}`} className={`block h-full bg-[#3355FF] ${playing ? 'stage-progress' : 'w-full'}`} style={playing ? { animationDuration: `${CYCLE_MS}ms` } : undefined}></span>}
                     </span>
                   </button>
                 </li>
@@ -88,8 +88,8 @@ export function SolutionsHero() {
             <Scene key={active} s={s.scene} />
           </div>
           <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
-            <p className="max-w-md text-[15px] leading-relaxed text-black/60 dark:text-white/60" aria-live="polite">
-              <span className="font-semibold text-[#1d1d1f] dark:text-white">{sv.title}</span> {s.fit} {sv.fit}
+            <p className="max-w-md text-[15px] leading-relaxed text-[#182848]/68 dark:text-white/60" aria-live="polite">
+              <span className="font-semibold text-[#182848] dark:text-white">{sv.title}</span> {s.fit} {sv.fit}
             </p>
             <a href={`#${sv.id}`} className="group inline-flex shrink-0 items-center gap-1.5 text-[14px] font-semibold text-brand">
               {c.more}<ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />

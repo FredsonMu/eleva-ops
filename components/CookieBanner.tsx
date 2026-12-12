@@ -48,23 +48,23 @@ export function CookieBanner() {
       aria-label="Cookies"
       className="guide-card-in fixed inset-x-3 bottom-3 z-[85] sm:inset-x-auto sm:bottom-5 sm:left-5 sm:w-[360px]"
     >
-      <div className="rounded-2xl border border-black/[0.08] dark:border-white/10 bg-white dark:bg-[#0f1729] p-4 shadow-[0_24px_60px_-20px_rgba(0,30,90,0.35)]">
-        <p className="text-[13px] leading-relaxed text-black/70 dark:text-white/75">
+      <div className="rounded-2xl border border-black/[0.08] dark:border-white/10 bg-white dark:bg-[#111B33] p-4 shadow-[0_24px_60px_-20px_rgba(0,30,90,0.35)]">
+        <p className="text-[13px] leading-relaxed text-[#182848]/76 dark:text-white/75">
           {c.text}{' '}
-          <Link href="/privacy-policy" className="font-medium text-[#1d1d1f] dark:text-white underline underline-offset-2 hover:no-underline">{c.more}</Link>
+          <Link href="/privacy-policy" className="font-medium text-[#182848] dark:text-white underline underline-offset-2 hover:no-underline">{c.more}</Link>
         </p>
         <div className="mt-3 grid grid-cols-2 gap-2">
           <button
             type="button"
             onClick={() => choose('denied')}
-            className="h-9 rounded-full border border-black/10 dark:border-white/15 text-[13px] font-semibold text-[#1d1d1f] dark:text-white transition-colors hover:bg-black/[0.04] dark:hover:bg-white/[0.06]"
+            className="h-9 rounded-full border border-black/10 dark:border-white/15 text-[13px] font-semibold text-[#182848] dark:text-white transition-colors hover:bg-[#182848]/[0.04] dark:hover:bg-white/[0.06]"
           >
             {c.decline}
           </button>
           <button
             type="button"
             onClick={() => choose('granted')}
-            className="h-9 rounded-full bg-[#1d1d1f] dark:bg-white text-[13px] font-semibold text-white dark:text-[#020617] transition-colors hover:bg-black dark:hover:bg-white/90"
+            className="h-9 rounded-full bg-[#3355FF] text-[13px] font-semibold text-white transition-colors hover:bg-[#2443E6]"
           >
             {c.accept}
           </button>

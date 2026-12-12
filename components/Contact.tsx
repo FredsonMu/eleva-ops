@@ -21,6 +21,12 @@ export function Contact() {
     if (box) box.value = text;
     document.getElementById('name')?.focus({ preventScroll: true });
   }, []);
+  const [topicPicked, setTopicPicked] = useState('');
+  const pickTopic = (topic: string) => {
+    setTopicPicked(topic);
+    const box = document.getElementById('message') as HTMLTextAreaElement | null;
+    if (box && !box.value.trim()) { box.value = topic + ': '; box.focus(); }
+  };
   const country = COUNTRIES.find(c => c.iso === iso) ?? COUNTRIES[0];
   const [sectionRef, inView] = useInView<HTMLElement>('0px 0px -25% 0px');
   // Staggered reveal: each item waits 0.1s longer than the previous one.
@@ -61,26 +67,26 @@ export function Contact() {
     }
   };
 
-  const field = 'w-full rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-white/[0.04] px-4 py-3 text-[15px] text-[#1d1d1f] dark:text-white placeholder:text-black/35 dark:placeholder:text-white/35 outline-none transition-[border-color,box-shadow] focus:border-[#007AFF] focus:shadow-[0_0_0_4px_rgba(0,122,255,0.12)]';
-  const label = 'mb-1.5 block text-[13px] font-medium text-black/65 dark:text-white/65';
+  const field = 'w-full rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-white/[0.04] px-4 py-3 min-h-12 text-[16px] text-[#182848] dark:text-white placeholder:text-black/35 dark:placeholder:text-white/35 outline-none transition-[border-color,box-shadow] focus:border-[#3355FF] focus:shadow-[0_0_0_4px_rgba(51,85,255,0.12)]';
+  const label = 'mb-1.5 block text-[13px] font-medium text-[#182848]/76 dark:text-white/65';
 
   return (
     <section ref={sectionRef} id="contact" className={`py-16 md:py-24 relative z-10 bg-transparent ${inView ? 'in-view' : ''}`}>
       <div className="max-w-6xl mx-auto px-5 md:px-6">
-        <div style={reveal(0)} className="reveal grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-16 rounded-3xl bg-black/[0.03] dark:bg-white/[0.04] p-6 sm:p-10 md:p-14">
+        <div style={reveal(0)} className="reveal grid grid-cols-1 lg:grid-cols-2 items-start gap-8 lg:gap-16 rounded-3xl bg-[#DDE3FF] dark:bg-white/[0.05] p-5 sm:p-10 md:p-14">
 
           {/* pitch */}
           <div>
-            <span className="text-[13px] font-semibold text-black/45 dark:text-white/45">{t('contact.label')}</span>
-            <h1 className="mt-3 font-sans text-[clamp(1.75rem,3.4vw,2.6rem)] leading-[1.15] tracking-tight font-semibold text-[#1d1d1f] dark:text-white text-balance">
-              {t('contact.title1')}<span className="text-black/40 dark:text-white/40">{t('contact.title2')}</span>
+            <span className="text-[13px] font-semibold text-[#182848]/68 dark:text-white/62">{t('contact.label')}</span>
+            <h1 className="mt-3 font-sans text-[clamp(1.75rem,3.4vw,2.6rem)] leading-[1.15] tracking-tight font-semibold text-[#182848] dark:text-white text-balance">
+              {t('contact.title1')}<span className="text-[#182848]/68 dark:text-white/62">{t('contact.title2')}</span>
             </h1>
-            <p className="mt-5 max-w-md text-base md:text-lg leading-relaxed text-black/60 dark:text-white/60 text-pretty">
+            <p className="mt-5 max-w-md text-base md:text-lg leading-relaxed text-[#182848]/68 dark:text-white/60 text-pretty">
               {t('contact.desc')}
             </p>
             <ul className="mt-8 flex flex-col border-t border-black/[0.08] dark:border-white/10">
               {(['contact.p1', 'contact.p2', 'contact.p3'] as const).map(k => (
-                <li key={k} className="border-b border-black/[0.08] dark:border-white/10 py-3 text-[15px] font-medium text-[#1d1d1f] dark:text-white">
+                <li key={k} className="border-b border-black/[0.08] dark:border-white/10 py-3 text-[15px] font-medium text-[#182848] dark:text-white">
                   {t(k)}
                 </li>
               ))}
@@ -89,42 +95,42 @@ export function Contact() {
             <div className="mt-8 flex items-center gap-3">
               <span className="flex -space-x-2.5" aria-hidden="true">
                 {TEAM.map(name => (
-                  <Image key={name} src={`/team/${name}.webp`} alt="" width={40} height={40} className="h-10 w-10 rounded-full object-cover object-top ring-2 ring-[#f6f6f7] dark:ring-[#0b1220] bg-[#bfe3fb]" />
+                  <Image key={name} src={`/team/${name}.webp`} alt="" width={40} height={40} className="h-10 w-10 rounded-full object-cover object-top ring-2 ring-[#f6f6f7] dark:ring-[#0E1730] bg-[#bfe3fb]" />
                 ))}
               </span>
-              <span className="max-w-[16rem] text-[14px] leading-snug text-black/60 dark:text-white/60">{t('contact.team')}</span>
+              <span className="max-w-[16rem] text-[14px] leading-snug text-[#182848]/68 dark:text-white/60">{t('contact.team')}</span>
             </div>
           </div>
 
           {formState === 'success' ? (
-            <div role="status" className="flex flex-col items-start rounded-2xl border border-black/[0.06] dark:border-white/10 bg-white dark:bg-[#0f1729] p-6 sm:p-8 shadow-[0_24px_48px_-28px_rgba(0,0,0,0.3)]">
+            <div role="status" className="flex flex-col items-start rounded-2xl border border-black/[0.06] dark:border-white/10 bg-white dark:bg-[#111B33] p-6 sm:p-8 shadow-[0_24px_48px_-28px_rgba(0,0,0,0.3)]">
               <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#28c840]/15">
                 <Check className="h-5 w-5 text-[#1a9e33] dark:text-[#5fe07a]" strokeWidth={3} aria-hidden="true" />
               </span>
-              <p className="mt-5 font-sans text-xl font-semibold tracking-tight text-[#1d1d1f] dark:text-white">{t('contact.sentTitle')}</p>
-              <p className="mt-2 text-[15px] leading-relaxed text-black/60 dark:text-white/60">{t('contact.sentDesc')}</p>
+              <p className="mt-5 font-sans text-xl font-semibold tracking-tight text-[#182848] dark:text-white">{t('contact.sentTitle')}</p>
+              <p className="mt-2 text-[15px] leading-relaxed text-[#182848]/68 dark:text-white/60">{t('contact.sentDesc')}</p>
               <button type="button" onClick={() => setFormState('idle')} className="mt-6 text-[14px] font-semibold text-brand">{t('contact.sendAnother')}</button>
             </div>
           ) : (
-          <form onSubmit={handleSubmit} className="rounded-2xl border border-black/[0.06] dark:border-white/10 bg-white dark:bg-[#0f1729] p-5 sm:p-7 shadow-[0_24px_48px_-28px_rgba(0,0,0,0.3)]">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <form onSubmit={handleSubmit} className="rounded-2xl border border-black/[0.06] dark:border-white/10 bg-white dark:bg-[#111B33] p-5 sm:p-7 shadow-[0_24px_48px_-28px_rgba(0,0,0,0.3)]">
+            <div className="grid grid-cols-1 gap-4">
               <div>
                 <label htmlFor="name" className={label}>{t('contact.name')}</label>
-                <input type="text" id="name" name="name" required autoComplete="name" className={field} />
+                <input type="text" id="name" name="name" required autoComplete="name" enterKeyHint="next" className={field} />
               </div>
               <div>
                 <label htmlFor="email" className={label}>{t('contact.email')}</label>
-                <input type="email" id="email" name="email" required autoComplete="email" className={field} />
+                <input type="email" id="email" name="email" required autoComplete="email" inputMode="email" enterKeyHint="next" className={field} />
               </div>
             </div>
             <div className="mt-4">
-              <label htmlFor="phone" className={label}>{t('contact.phone')} <span className="text-black/40 dark:text-white/40">{t('contact.optional')}</span></label>
-              <div className="flex rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-white/[0.04] transition-[border-color,box-shadow] focus-within:border-[#007AFF] focus-within:shadow-[0_0_0_4px_rgba(0,122,255,0.12)]">
+              <label htmlFor="phone" className={label}>{t('contact.phone')} <span className="text-[#182848]/68 dark:text-white/62">{t('contact.optional')}</span></label>
+              <div className="flex rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-white/[0.04] transition-[border-color,box-shadow] focus-within:border-[#3355FF] focus-within:shadow-[0_0_0_4px_rgba(51,85,255,0.12)]">
                 {/* country code: native select (accessible, good on mobile) under a compact country + code label */}
                 <div className="relative flex shrink-0 items-center border-r border-black/10 dark:border-white/10">
-                  <span className="pointer-events-none flex items-center gap-1.5 pl-3.5 pr-2 text-[15px] text-[#1d1d1f] dark:text-white" aria-hidden="true">
-                    <span className="rounded-md bg-black/[0.06] dark:bg-white/10 px-1.5 py-0.5 text-[11px] font-semibold tracking-wide text-black/60 dark:text-white/70">{country.iso}</span>{country.dial}
-                    <ChevronDown className="h-3.5 w-3.5 text-black/40 dark:text-white/40" />
+                  <span className="pointer-events-none flex items-center gap-1.5 pl-3.5 pr-2 text-[15px] text-[#182848] dark:text-white" aria-hidden="true">
+                    <span className="rounded-md bg-[#182848]/[0.06] dark:bg-white/10 px-1.5 py-0.5 text-[11px] font-semibold tracking-wide text-[#182848]/68 dark:text-white/70">{country.iso}</span>{country.dial}
+                    <ChevronDown className="h-3.5 w-3.5 text-[#182848]/68 dark:text-white/62" />
                   </span>
                   <select
                     aria-label={t('contact.country')}
@@ -146,13 +152,29 @@ export function Contact() {
                   pattern="[0-9 ()\-]{6,20}"
                   title={t('contact.phoneHint')}
                   placeholder="912 345 678"
-                  className="min-w-0 flex-1 rounded-r-xl bg-transparent px-4 py-3 text-[15px] text-[#1d1d1f] dark:text-white placeholder:text-black/35 dark:placeholder:text-white/35 outline-none"
+                  className="min-w-0 flex-1 rounded-r-xl bg-transparent px-4 py-3 min-h-12 text-[16px] text-[#182848] dark:text-white placeholder:text-black/35 dark:placeholder:text-white/35 outline-none"
                 />
               </div>
             </div>
-            <div className="mt-4">
+            <fieldset className="mt-5">
+              <legend className={label}>{t('contact.topic')}</legend>
+              <div className="flex flex-wrap gap-2">
+                {t('contact.topics').split('|').map(topic => (
+                  <button
+                    key={topic}
+                    type="button"
+                    aria-pressed={topicPicked === topic}
+                    onClick={() => pickTopic(topic)}
+                    className={`min-h-11 rounded-full border px-4 text-[14px] font-medium transition-colors ${topicPicked === topic ? 'border-[#3355FF] bg-[#3355FF] text-white' : 'border-[#182848]/20 bg-white text-[#182848] hover:border-[#3355FF] dark:border-white/20 dark:bg-white/[0.04] dark:text-white'}`}
+                  >
+                    {topic}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+            <div className="mt-5">
               <label htmlFor="message" className={label}>{t('contact.message')}</label>
-              <textarea id="message" name="message" required rows={5} className={`${field} resize-none`} placeholder={t('contact.placeholder')} />
+              <textarea id="message" name="message" required rows={4} className={`${field} resize-none`} placeholder={t('contact.placeholder')} />
             </div>
             {formState === 'error' && (
               <p role="alert" className="mt-4 rounded-xl bg-[#ff5f57]/10 px-4 py-3 text-[14px] text-[#c4302b] dark:text-[#ff8a84]">{t('contact.error')}</p>
@@ -160,7 +182,7 @@ export function Contact() {
             <button
               type="submit"
               disabled={formState === 'loading'}
-              className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1d1d1f] dark:bg-white px-6 text-[15px] font-semibold text-white dark:text-[#020617] transition-colors hover:bg-black dark:hover:bg-white/90 disabled:opacity-70"
+              className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#3355FF] px-6 text-[15px] font-semibold text-white transition-colors hover:bg-[#2443E6] disabled:opacity-70"
             >
               {formState === 'loading'
                 ? <><span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden="true"></span>{t('contact.loading')}</>

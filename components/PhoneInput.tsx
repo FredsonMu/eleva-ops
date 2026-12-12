@@ -31,10 +31,10 @@ export function PhoneInput({
   return (
     <div className={`flex items-stretch ${className}`}>
       <div className="relative flex shrink-0 items-center border-r border-black/10 dark:border-white/10">
-        <span className="pointer-events-none flex items-center gap-1.5 pl-3.5 pr-2 text-[15px] text-[#1d1d1f] dark:text-white" aria-hidden="true">
-          <span className="rounded-md bg-black/[0.06] dark:bg-white/10 px-1.5 py-0.5 text-[11px] font-semibold tracking-wide text-black/60 dark:text-white/70">{country.iso}</span>
+        <span className="pointer-events-none flex items-center gap-1.5 pl-3.5 pr-2 text-[15px] text-[#182848] dark:text-white" aria-hidden="true">
+          <span className="rounded-md bg-[#182848]/[0.06] dark:bg-white/10 px-1.5 py-0.5 text-[11px] font-semibold tracking-wide text-[#182848]/68 dark:text-white/70">{country.iso}</span>
           {country.dial}
-          <ChevronDown className="h-3.5 w-3.5 text-black/40 dark:text-white/40" />
+          <ChevronDown className="h-3.5 w-3.5 text-[#182848]/68 dark:text-white/62" />
         </span>
         <select
           aria-label={countryLabel}

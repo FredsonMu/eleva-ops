@@ -23,11 +23,11 @@ export function MethodExtras() {
   const c = COPY[language === 'pt' ? 'pt' : 'en'];
   const block = (title: string, items: readonly string[], i: number) => (
     <Reveal key={title} y={24} delay={i * 0.08} className="h-full">
-      <div className="h-full rounded-3xl bg-black/[0.03] dark:bg-white/[0.04] p-6 sm:p-10">
-        <h2 className="font-sans text-[clamp(1.4rem,2.4vw,1.9rem)] leading-[1.2] tracking-tight font-semibold text-[#1d1d1f] dark:text-white">{title}</h2>
+      <div className="h-full rounded-3xl bg-white dark:bg-white/[0.05] p-6 sm:p-10">
+        <h2 className="font-sans text-[clamp(1.4rem,2.4vw,1.9rem)] leading-[1.2] tracking-tight font-semibold text-[#182848] dark:text-white">{title}</h2>
         <ul className="mt-6 flex flex-col border-t border-black/[0.08] dark:border-white/10">
           {items.map(it => (
-            <li key={it} className="border-b border-black/[0.08] dark:border-white/10 py-3 text-[15px] leading-relaxed text-black/70 dark:text-white/75">{it}</li>
+            <li key={it} className="border-b border-black/[0.08] dark:border-white/10 py-3 text-[15px] leading-relaxed text-[#182848]/76 dark:text-white/75">{it}</li>
           ))}
         </ul>
       </div>

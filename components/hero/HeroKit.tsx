@@ -21,8 +21,8 @@ export function HeroSection({ children, className = '' }: { children: ReactNode;
   );
 }
 
-export const heroTitle = 'font-sans font-semibold leading-[1.05] tracking-tighter text-[#1d1d1f] dark:text-white text-balance';
-export const heroLead = 'text-lg md:text-xl leading-[1.6] tracking-tight text-black/60 dark:text-white/65 text-pretty';
+export const heroTitle = 'font-sans font-semibold leading-[1.05] tracking-tighter text-[#182848] dark:text-white text-balance';
+export const heroLead = 'text-lg md:text-xl leading-[1.6] tracking-tight text-[#182848]/68 dark:text-white/65 text-pretty';
 
 // Label, title, lead and the call-to-action pair, left-aligned (the default) or centred.
 export function HeroCopy({ label, title, lead, primary, secondary, align = 'left', titleSize = 'text-[clamp(2.2rem,4.4vw,3.6rem)]' }: {
@@ -37,7 +37,7 @@ export function HeroCopy({ label, title, lead, primary, secondary, align = 'left
   const center = align === 'center';
   return (
     <div className={center ? 'flex flex-col items-center text-center' : ''}>
-      <span className="hero-rise block text-[13px] font-semibold text-black/45 dark:text-white/45">{label}</span>
+      <span className="hero-rise block text-[13px] font-semibold text-[#182848]/68 dark:text-white/62">{label}</span>
       <h1 className={`hero-rise mt-4 ${titleSize} ${heroTitle}`} style={rise(80)}>{title}</h1>
       <p className={`hero-rise mt-6 max-w-xl ${heroLead}`} style={rise(160)}>{lead}</p>
       <div className="hero-rise mt-8" style={rise(240)}>
@@ -49,7 +49,7 @@ export function HeroCopy({ label, title, lead, primary, secondary, align = 'left
 
 const TEAM = ['eduardo', 'fredson', 'miguel'];
 
-export function Avatars({ size = 26, ring = 'ring-[#1d1d1f] dark:ring-white' }: { size?: number; ring?: string }) {
+export function Avatars({ size = 26, ring = 'ring-[#182848] dark:ring-white' }: { size?: number; ring?: string }) {
   return (
     <span className="flex -space-x-2" aria-hidden="true">
       {TEAM.map(n => (
@@ -71,28 +71,28 @@ export function HeroCtas({ primary, secondary, align = 'left' }: { primary?: Cta
     <div className={`flex flex-col gap-4 ${center ? 'items-center' : 'items-start'}`}>
       <div className={`flex flex-wrap items-center gap-3 ${center ? 'justify-center' : ''}`}>
         {primary ? (
-          <Link href={primary.href} className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-[#1d1d1f] dark:bg-white px-6 text-[15px] font-semibold text-white dark:text-[#020617] transition-colors hover:bg-black dark:hover:bg-white/90">
+          <Link href={primary.href} className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-[#3355FF] px-6 text-[15px] font-semibold text-white transition-colors hover:bg-[#2443E6]">
             {primary.label}
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </Link>
         ) : (
-          <Link href="/contact" className="inline-flex min-h-12 items-center gap-3 rounded-full bg-[#1d1d1f] dark:bg-white py-1.5 pl-6 pr-1.5 text-[15px] font-semibold text-white dark:text-[#020617] transition-colors hover:bg-black dark:hover:bg-white/90">
+          <Link href="/contact" className="inline-flex min-h-12 items-center gap-3 rounded-full bg-[#3355FF] py-1.5 pl-6 pr-1.5 text-[15px] font-semibold text-white transition-colors hover:bg-[#2443E6]">
             {t('contact.submit')}
             <Avatars />
           </Link>
         )}
         {secondary && (
-          <Link href={secondary.href} className="group inline-flex min-h-12 items-center gap-2 rounded-full px-5 text-[15px] font-semibold text-[#1d1d1f] dark:text-white ring-1 ring-black/10 dark:ring-white/15 transition-colors hover:bg-black/[0.04] dark:hover:bg-white/[0.06]">
+          <Link href={secondary.href} className="group inline-flex min-h-12 items-center gap-2 rounded-full px-5 text-[15px] font-semibold text-[#182848] dark:text-white ring-1 ring-black/10 dark:ring-white/15 transition-colors hover:bg-[#182848]/[0.04] dark:hover:bg-white/[0.06]">
             {secondary.label}
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </Link>
         )}
       </div>
-      <span className="text-[13px] text-black/50 dark:text-white/50">{note}</span>
+      <span className="text-[13px] text-[#182848]/68 dark:text-white/62">{note}</span>
     </div>
   );
 }
 
 // The soft panel the homepage uses for its product moments (services tiles, method rows).
-export const stagePanel = 'rounded-3xl bg-black/[0.03] dark:bg-white/[0.04]';
+export const stagePanel = 'rounded-3xl bg-[#DDE3FF] dark:bg-white/[0.05]';
 export { rise };

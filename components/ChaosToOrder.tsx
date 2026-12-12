@@ -81,9 +81,9 @@ export function ChaosToOrder() {
   return (
     <div className="w-full max-w-6xl mx-auto pt-8 md:pt-12">
       <Reveal y={24}>
-        <h3 className="mx-auto max-w-2xl text-center font-sans text-[clamp(1.75rem,3.4vw,2.6rem)] font-semibold leading-[1.15] tracking-tight text-[#1d1d1f] dark:text-white text-balance">
+        <h3 className="mx-auto max-w-2xl text-center font-sans text-[clamp(1.75rem,3.4vw,2.6rem)] font-semibold leading-[1.15] tracking-tight text-[#182848] dark:text-white text-balance">
           {t('about.bento.t1')}{' '}
-          <span className="text-black/40 dark:text-white/40">{t('about.bento.t2')}</span>{' '}
+          <span className="text-[#182848]/68 dark:text-white/62">{t('about.bento.t2')}</span>{' '}
           {t('about.bento.t3')}
         </h3>
       </Reveal>
@@ -98,8 +98,8 @@ export function ChaosToOrder() {
           className="mx-auto max-w-5xl"
         >
           {/* ── The window: the same list, first scattered, then running by itself, then the week it frees ── */}
-          <figure className="relative overflow-hidden rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] px-4 sm:px-12 pt-8 sm:pt-14" aria-hidden="true">
-            <div className="relative mx-auto max-w-3xl overflow-hidden rounded-t-xl border border-b-0 border-black/[0.08] dark:border-white/10 bg-white dark:bg-[#0f1729] shadow-[0_12px_32px_-16px_rgba(0,0,0,0.2)]">
+          <figure className="relative overflow-hidden rounded-2xl bg-white dark:bg-white/[0.05] px-4 sm:px-12 pt-8 sm:pt-14" aria-hidden="true">
+            <div className="relative mx-auto max-w-3xl overflow-hidden rounded-t-xl border border-b-0 border-black/[0.08] dark:border-white/10 bg-white dark:bg-[#111B33] shadow-[0_12px_32px_-16px_rgba(0,0,0,0.2)]">
               {/* title bar */}
               <div className="flex items-center gap-3 border-b border-black/[0.06] dark:border-white/10 bg-[#f7f7f9] dark:bg-white/[0.03] px-4 py-3">
                 <span className="flex gap-1.5">
@@ -107,7 +107,7 @@ export function ChaosToOrder() {
                   <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]"></span>
                   <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]"></span>
                 </span>
-                <span className="grid flex-1 text-[12px] sm:text-[13px] font-medium text-black/60 dark:text-white/60">
+                <span className="grid flex-1 text-[12px] sm:text-[13px] font-medium text-[#182848]/68 dark:text-white/60">
                   {states.map((s, i) => (
                     <span key={i} className={`[grid-area:1/1] truncate transition-opacity duration-300 ${stage === i ? 'opacity-100' : 'opacity-0'}`}>{s.window}</span>
                   ))}
@@ -117,8 +117,8 @@ export function ChaosToOrder() {
                   <span className={`[grid-area:1/1] flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#ff5f57]/10 px-2.5 py-1 text-[#d93a32] dark:text-[#ff8a84] transition-all duration-300 ${stage === 0 ? 'opacity-100' : 'opacity-0 scale-95'}`}>
                     <span className="h-1.5 w-1.5 rounded-full bg-[#ff5f57]"></span>{t('about.win.overdue')}
                   </span>
-                  <span className={`[grid-area:1/1] flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#007AFF]/10 px-2.5 py-1 text-brand transition-all duration-300 ${stage === 1 ? 'opacity-100' : 'opacity-0 scale-95'}`}>
-                    <span className="stage-live h-1.5 w-1.5 rounded-full bg-[#007AFF]"></span>{t('about.win.running')}
+                  <span className={`[grid-area:1/1] flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#3355FF]/10 px-2.5 py-1 text-brand transition-all duration-300 ${stage === 1 ? 'opacity-100' : 'opacity-0 scale-95'}`}>
+                    <span className="stage-live h-1.5 w-1.5 rounded-full bg-[#3355FF]"></span>{t('about.win.running')}
                   </span>
                 </span>
               </div>
@@ -126,7 +126,7 @@ export function ChaosToOrder() {
               <div className="grid">
                 {/* list (chaos + order) */}
                 <div className={`[grid-area:1/1] transition-opacity duration-500 ${stage === 2 ? 'opacity-0' : 'opacity-100'}`}>
-                  <div className="grid grid-cols-[28px_minmax(0,1fr)_auto] sm:grid-cols-[32px_minmax(0,1fr)_120px_140px] items-center gap-x-3 border-b border-black/[0.06] dark:border-white/10 px-4 sm:px-5 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-black/40 dark:text-white/40">
+                  <div className="grid grid-cols-[28px_minmax(0,1fr)_auto] sm:grid-cols-[32px_minmax(0,1fr)_120px_140px] items-center gap-x-3 border-b border-black/[0.06] dark:border-white/10 px-4 sm:px-5 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-[#182848]/68 dark:text-white/62">
                     <span></span>
                     <span>{t('about.col.task')}</span>
                     <span className="hidden sm:block">{t('about.col.source')}</span>
@@ -145,7 +145,7 @@ export function ChaosToOrder() {
                       >
                         {/* checkbox */}
                         <span
-                          className={`flex h-[18px] w-[18px] items-center justify-center rounded-[5px] border-2 transition-colors duration-300 ${ordered ? 'border-[#007AFF] bg-[#007AFF]' : 'border-black/20 dark:border-white/25 bg-transparent'} ${stage === 1 ? 'stage-pop' : ''}`}
+                          className={`flex h-[18px] w-[18px] items-center justify-center rounded-[5px] border-2 transition-colors duration-300 ${ordered ? 'border-[#3355FF] bg-[#3355FF]' : 'border-black/20 dark:border-white/25 bg-transparent'} ${stage === 1 ? 'stage-pop' : ''}`}
                           style={{ transitionDelay: ordered ? `${400 + i * 120}ms` : '0ms', animationDelay: `${400 + i * 120}ms` }}
                         >
                           <Check
@@ -154,22 +154,22 @@ export function ChaosToOrder() {
                             style={{ transitionDelay: ordered ? `${450 + i * 120}ms` : '0ms' }}
                           />
                         </span>
-                        <span className={`truncate text-[13px] sm:text-[15px] font-medium transition-colors duration-500 ${ordered ? 'text-black/45 dark:text-white/45' : 'text-[#1d1d1f] dark:text-white'}`} style={{ transitionDelay: ordered ? `${450 + i * 120}ms` : '0ms' }}>
+                        <span className={`truncate text-[13px] sm:text-[15px] font-medium transition-colors duration-500 ${ordered ? 'text-[#182848]/68 dark:text-white/62' : 'text-[#182848] dark:text-white'}`} style={{ transitionDelay: ordered ? `${450 + i * 120}ms` : '0ms' }}>
                           <row.Icon className="mr-2 inline-block h-3.5 w-3.5 -translate-y-px sm:hidden" />{t(row.task)}
                         </span>
-                        <span className="hidden sm:flex items-center gap-2 truncate text-[14px] text-black/60 dark:text-white/60"><row.Icon className="h-4 w-4 shrink-0" />{tr(row.source)}</span>
+                        <span className="hidden sm:flex items-center gap-2 truncate text-[14px] text-[#182848]/68 dark:text-white/60"><row.Icon className="h-4 w-4 shrink-0" />{tr(row.source)}</span>
                         {/* status: chaos label, then "Automated" */}
                         <span className="grid justify-items-start">
                           <span
                             className={`[grid-area:1/1] whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] sm:text-[12px] font-semibold transition-all duration-300 ${
-                              row.late ? 'bg-[#ff5f57]/10 text-[#d93a32] dark:text-[#ff8a84]' : 'bg-black/[0.05] dark:bg-white/[0.08] text-black/55 dark:text-white/60'
+                              row.late ? 'bg-[#ff5f57]/10 text-[#d93a32] dark:text-[#ff8a84]' : 'bg-[#182848]/[0.05] dark:bg-white/[0.08] text-[#182848]/68 dark:text-white/60'
                             } ${ordered ? 'opacity-0 -translate-y-1' : 'opacity-100 translate-y-0'}`}
                             style={{ transitionDelay: ordered ? `${400 + i * 120}ms` : '0ms' }}
                           >
                             {t(row.status)}
                           </span>
                           <span
-                            className={`[grid-area:1/1] whitespace-nowrap rounded-full bg-[#007AFF]/10 px-2.5 py-1 text-[11px] sm:text-[12px] font-semibold text-brand transition-all duration-300 ${ordered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1'}`}
+                            className={`[grid-area:1/1] whitespace-nowrap rounded-full bg-[#3355FF]/10 px-2.5 py-1 text-[11px] sm:text-[12px] font-semibold text-brand transition-all duration-300 ${ordered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1'}`}
                             style={{ transitionDelay: ordered ? `${450 + i * 120}ms` : '0ms' }}
                           >
                             {t('about.st.auto')}
@@ -187,8 +187,8 @@ export function ChaosToOrder() {
                     <span></span>
                     {days.map((day, d) => (
                       <span key={d} className="flex flex-col items-center gap-0.5 py-2">
-                        <span className={`text-[10px] font-semibold uppercase tracking-wider ${d === TODAY ? 'text-[#1a73e8] dark:text-[#8ab4f8]' : 'text-black/45 dark:text-white/45'}`}>{day}</span>
-                        <span className={`flex h-7 w-7 items-center justify-center rounded-full text-[13px] sm:text-[15px] font-medium ${d === TODAY ? 'bg-[#1a73e8] text-white' : 'text-black/70 dark:text-white/75'}`}>{13 + d}</span>
+                        <span className={`text-[10px] font-semibold uppercase tracking-wider ${d === TODAY ? 'text-[#1a73e8] dark:text-[#8ab4f8]' : 'text-[#182848]/68 dark:text-white/62'}`}>{day}</span>
+                        <span className={`flex h-7 w-7 items-center justify-center rounded-full text-[13px] sm:text-[15px] font-medium ${d === TODAY ? 'bg-[#1a73e8] text-white' : 'text-[#182848]/76 dark:text-white/75'}`}>{13 + d}</span>
                       </span>
                     ))}
                   </div>
@@ -196,7 +196,7 @@ export function ChaosToOrder() {
                   <div className="relative grid flex-1 grid-cols-[34px_repeat(5,minmax(0,1fr))] sm:grid-cols-[48px_repeat(5,minmax(0,1fr))]">
                     <div className="relative">
                       {HOURS.map((h, i) => (
-                        <span key={h} className="absolute right-1.5 sm:right-2 -translate-y-1/2 text-[9px] sm:text-[10px] tabular-nums text-black/40 dark:text-white/40" style={{ top: `${(i / HOURS.length) * 100}%` }}>
+                        <span key={h} className="absolute right-1.5 sm:right-2 -translate-y-1/2 text-[9px] sm:text-[10px] tabular-nums text-[#182848]/68 dark:text-white/62" style={{ top: `${(i / HOURS.length) * 100}%` }}>
                           {i === 0 ? '' : `${h}:00`}
                         </span>
                       ))}
@@ -250,20 +250,20 @@ export function ChaosToOrder() {
                   aria-pressed={active}
                   className={`group text-left transition-opacity duration-500 ${active ? 'opacity-100' : 'opacity-45 hover:opacity-75'}`}
                 >
-                  <span className="block h-[2px] w-full overflow-hidden rounded-full bg-black/[0.08] dark:bg-white/10">
+                  <span className="block h-[2px] w-full overflow-hidden rounded-full bg-[#182848]/[0.08] dark:bg-white/10">
                     <span
                       key={`${cycle}-${i}`}
-                      className={`block h-full rounded-full bg-[#007AFF] ${active ? (playing ? 'stage-progress' : 'w-full') : 'w-0'}`}
+                      className={`block h-full rounded-full bg-[#3355FF] ${active ? (playing ? 'stage-progress' : 'w-full') : 'w-0'}`}
                       style={active && playing ? { animationDuration: `${CYCLE_MS}ms` } : undefined}
                     ></span>
                   </span>
-                  <span className="mt-5 block text-[11px] font-semibold uppercase tracking-widest text-black/45 dark:text-white/45">
+                  <span className="mt-5 block text-[11px] font-semibold uppercase tracking-widest text-[#182848]/68 dark:text-white/62">
                     0{i + 1} · {s.label}
                   </span>
-                  <span className="mt-2 block font-sans text-lg md:text-xl font-semibold tracking-tight text-[#1d1d1f] dark:text-white">
+                  <span className="mt-2 block font-sans text-lg md:text-xl font-semibold tracking-tight text-[#182848] dark:text-white">
                     {s.title}.
                   </span>
-                  <span className="mt-2 block text-[15px] leading-relaxed text-black/60 dark:text-white/60">
+                  <span className="mt-2 block text-[15px] leading-relaxed text-[#182848]/68 dark:text-white/60">
                     {s.desc}
                   </span>
                 </button>

@@ -23,10 +23,10 @@ export function Services({ header = true, more = false }: { header?: boolean; mo
         {/* Header */}
         {header && (
         <Reveal y={30} duration={0.7} className="mb-12 md:mb-20 flex flex-col items-center text-center">
-          <h2 className="text-[clamp(1.75rem,3.4vw,2.6rem)] leading-[1.15] tracking-tight font-sans font-semibold text-[#1d1d1f] dark:text-white max-w-3xl text-balance">
+          <h2 className="text-[clamp(1.75rem,3.4vw,2.6rem)] leading-[1.15] tracking-tight font-sans font-semibold text-[#182848] dark:text-white max-w-3xl text-balance">
             {t('serv.title')}
           </h2>
-          <p className="mt-5 max-w-xl text-base md:text-lg leading-relaxed text-black/55 dark:text-white/55 text-pretty">
+          <p className="mt-5 max-w-xl text-base md:text-lg leading-relaxed text-[#182848]/68 dark:text-white/62 text-pretty">
             {t('serv.intro')}
           </p>
         </Reveal>
@@ -44,7 +44,7 @@ export function Services({ header = true, more = false }: { header?: boolean; mo
                     <Check className="h-2.5 w-2.5 text-white" strokeWidth={4} />
                   </span>
                   <span className="svc-step-label flex-1 text-[12px] font-semibold">{t(k)}</span>
-                  <span className="text-[10px] tabular-nums text-black/40 dark:text-white/40">09:{14 + i}</span>
+                  <span className="text-[10px] tabular-nums text-[#182848]/68 dark:text-white/62">09:{14 + i}</span>
                 </div>
               ))}
             </div>
@@ -54,24 +54,24 @@ export function Services({ header = true, more = false }: { header?: boolean; mo
           <Tile id="platforms" title={title('serv.3.title')} desc={t('serv.3.desc')} delay={0}>
             <div className="absolute inset-x-0 top-6 flex justify-center gap-2">
               {['clients.xlsx', 'notes.pdf', 'orders.csv'].map((f, i) => (
-                <span key={f} className="svc-file rounded-lg border border-black/[0.08] dark:border-white/10 bg-white dark:bg-[#16203a] px-2.5 py-1 text-[10px] font-semibold text-black/60 dark:text-white/60 shadow-sm" style={{ animationDelay: `${i * 0.2}s` }}>{f}</span>
+                <span key={f} className="svc-file rounded-lg border border-black/[0.08] dark:border-white/10 bg-white dark:bg-[#16203F] px-2.5 py-1 text-[10px] font-semibold text-[#182848]/68 dark:text-white/60 shadow-sm" style={{ animationDelay: `${i * 0.2}s` }}>{f}</span>
               ))}
             </div>
             <div className={`${win} w-[82%] max-w-[360px] translate-y-6 overflow-hidden`}>
               <div className="flex">
                 <div className="w-[26%] border-r border-black/[0.06] dark:border-white/10 p-3 pb-10">
                   <span className={`${bar} block h-2 w-3/4`}></span>
-                  <span className="mt-3 block h-2 w-full rounded-full bg-[#007AFF]/30"></span>
+                  <span className="mt-3 block h-2 w-full rounded-full bg-[#3355FF]/30"></span>
                   <span className={`${bar} mt-3 block h-2 w-2/3`}></span>
                   <span className={`${bar} mt-3 block h-2 w-3/4`}></span>
                 </div>
                 <div className="flex-1 p-3">
-                  <span className="text-[11px] font-semibold text-[#1d1d1f] dark:text-white">{t('serv.v3.title')}</span>
+                  <span className="text-[11px] font-semibold text-[#182848] dark:text-white">{t('serv.v3.title')}</span>
                   {['Brightwell Clinic', 'Cedar Marketing', 'Lumen Studio'].map((name, i) => (
                     <div key={name} className="svc-row mt-2 flex items-center gap-2 rounded-md px-1.5 py-1" style={{ animationDelay: `${i * 0.2}s` }}>
                       <span className="h-1.5 w-1.5 rounded-full bg-[#28c840]"></span>
-                      <span className="flex-1 truncate text-[10px] font-medium text-black/70 dark:text-white/70">{name}</span>
-                      <span className="rounded-full bg-[#007AFF]/10 px-1.5 py-0.5 text-[9px] font-semibold text-brand">{t('serv.v1.active')}</span>
+                      <span className="flex-1 truncate text-[10px] font-medium text-[#182848]/76 dark:text-white/70">{name}</span>
+                      <span className="rounded-full bg-[#3355FF]/10 px-1.5 py-0.5 text-[9px] font-semibold text-brand">{t('serv.v1.active')}</span>
                     </div>
                   ))}
                 </div>
@@ -82,14 +82,14 @@ export function Services({ header = true, more = false }: { header?: boolean; mo
           {/* 04 · An assistant that answers and books */}
           <Tile id="ai-agents" title={title('serv.4.title')} desc={t('serv.4.desc')} delay={0.1}>
             <div className="mb-auto mt-auto flex w-[80%] max-w-[330px] flex-col gap-2.5">
-              <span className="svc-msg self-start rounded-2xl rounded-bl-md border border-black/[0.06] dark:border-white/10 bg-white dark:bg-[#16203a] px-3.5 py-2 text-[12px] text-[#1d1d1f] dark:text-white shadow-sm">
+              <span className="svc-msg self-start rounded-2xl rounded-bl-md border border-black/[0.06] dark:border-white/10 bg-white dark:bg-[#16203F] px-3.5 py-2 text-[12px] text-[#182848] dark:text-white shadow-sm">
                 {t('serv.v4.q')}
               </span>
               <span className="grid justify-items-end self-end">
-                <span className="svc-typing [grid-area:1/1] flex h-fit w-fit gap-1 self-start rounded-2xl rounded-br-md bg-[#007AFF] px-3 py-2.5">
+                <span className="svc-typing [grid-area:1/1] flex h-fit w-fit gap-1 self-start rounded-2xl rounded-br-md bg-[#3355FF] px-3 py-2.5">
                   {[0, 1, 2].map(i => <span key={i} className="h-1.5 w-1.5 rounded-full bg-white/80"></span>)}
                 </span>
-                <span className="svc-reply [grid-area:1/1] rounded-2xl rounded-br-md bg-[#007AFF] px-3.5 py-2 text-[12px] text-white shadow-sm">
+                <span className="svc-reply [grid-area:1/1] rounded-2xl rounded-br-md bg-[#3355FF] px-3.5 py-2 text-[12px] text-white shadow-sm">
                   {t('serv.v4.a')}
                 </span>
               </span>
@@ -103,7 +103,7 @@ export function Services({ header = true, more = false }: { header?: boolean; mo
         </div>
         {more && (
           <div className="mt-12 md:mt-16 flex justify-center">
-            <Link href="/solutions" className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-[#1d1d1f] dark:bg-white px-6 text-[14px] font-semibold text-white dark:text-[#020617] transition-colors hover:bg-black dark:hover:bg-white/90">
+            <Link href="/solutions" className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-[#3355FF] px-6 text-[14px] font-semibold text-white transition-colors hover:bg-[#2443E6]">
               {t('serv.more')}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </Link>
           </div>

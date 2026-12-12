@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicy() {
   return (
-    <div className="bg-[#fdfdfd] dark:bg-[#020617] text-[#1d1d1f] dark:text-white selection:bg-[#007AFF] selection:text-white min-h-screen relative overflow-clip">
+    <div className="bg-[#EDEDF0] dark:bg-[#0A1020] text-[#182848] dark:text-white selection:bg-[#3355FF] selection:text-white min-h-screen relative overflow-clip">
       <AuroraBackground noiseClassName="opacity-[0.15] dark:opacity-[0.08]" />
 
       <div className="relative z-10 flex flex-col min-h-screen overflow-x-clip">

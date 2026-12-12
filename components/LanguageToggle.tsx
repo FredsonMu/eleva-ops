@@ -48,7 +48,7 @@ export function LanguageToggle() {
       <button
         type="button"
         onClick={handleToggle}
-        className="flex h-10 items-center justify-center rounded-full px-3 text-[13px] font-semibold text-black/70 dark:text-white/75 transition-colors hover:bg-black/[0.05] dark:hover:bg-white/[0.08] cursor-pointer pointer-events-auto shrink-0"
+        className="flex h-10 items-center justify-center rounded-full px-3 text-[13px] font-semibold text-[#182848]/76 dark:text-white/75 transition-colors hover:bg-[#182848]/[0.05] dark:hover:bg-white/[0.08] cursor-pointer pointer-events-auto shrink-0"
       >
         <span aria-hidden="true">{language === 'pt' ? 'PT' : 'EN'}</span>
         <span className="sr-only">

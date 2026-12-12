@@ -102,21 +102,26 @@
 }
 
 :root {
-  --color-accent: #007AFF; /* Apple Blue */
-  --color-ink: #1d1d1f; /* Apple dark gray text */
-  --color-paper: #fdfdfd;
-  --color-subtle: #f5f5f7;
-  --color-border: rgba(0,0,0,0.08);
-  --brand-text: #0066cc;
+  /* ElevaOps palette: navy ink, electric blue for actions, yellow as the highlight, black for the footer */
+  --color-accent: #3355ff;
+  --color-ink: #182848;
+  --color-paper: #ededf0;
+  --color-subtle: #ffffff;
+  --color-border: rgba(24,40,72,0.12);
+  --color-yellow: #ffd23f;
+  --color-stage: #dde3ff;
+  --brand-text: #3355ff;
   color-scheme: light;
 }
 
 /* next-themes adds `.dark` to <html> before first paint, so these apply without a flash. */
 :root.dark {
   --color-ink: #ffffff;
-  --color-paper: #020617;
-  --color-border: rgba(255,255,255,0.1);
-  --brand-text: #3395ff;
+  --color-paper: #0a1020;
+  --color-subtle: #111b33;
+  --color-border: rgba(255,255,255,0.12);
+  --color-stage: #16213f;
+  --brand-text: #88b8f0;
   color-scheme: dark;
 }
 
@@ -183,8 +188,8 @@ html {
   50% { transform: translate3d(0, -10px, 0) rotate(-1deg); }
 }
 @keyframes guide-agent {
-  0%, 70%, 100% { background-color: rgb(0 122 255 / 0.07); color: var(--brand-text); }
-  20% { background-color: #007aff; color: #fff; }
+  0%, 70%, 100% { background-color: rgb(51 85 255 / 0.07); color: var(--brand-text); }
+  20% { background-color: #3355ff; color: #fff; }
 }
 @keyframes guide-pop {
   from { opacity: 0; transform: scale(0.96); }
@@ -269,9 +274,9 @@ html {
   90%, 100% { transform: translate(0, 0); opacity: 0; }
 }
 @keyframes svc-press {
-  0%, 35% { transform: scale(1); box-shadow: 0 0 0 0 rgb(0 122 255 / 0); }
-  39% { transform: scale(0.94); box-shadow: 0 0 0 0 rgb(0 122 255 / 0.35); }
-  50%, 100% { transform: scale(1); box-shadow: 0 0 0 10px rgb(0 122 255 / 0); }
+  0%, 35% { transform: scale(1); box-shadow: 0 0 0 0 rgb(51 85 255 / 0); }
+  39% { transform: scale(0.94); box-shadow: 0 0 0 0 rgb(51 85 255 / 0.35); }
+  50%, 100% { transform: scale(1); box-shadow: 0 0 0 10px rgb(51 85 255 / 0); }
 }
 @keyframes svc-toast {
   0%, 42% { opacity: 0; transform: translateY(8px) scale(0.96); }
@@ -280,14 +285,14 @@ html {
 }
 
 /* 02: each step completes in turn */
-.svc-step-dot { border-color: #007aff; background: #007aff; }
+.svc-step-dot { border-color: #3355ff; background: #3355ff; }
 .svc-step-label { color: var(--color-ink); }
 .svc-step .svc-step-dot { animation-name: svc-dot; animation-delay: inherit; }
 .svc-step .svc-step-label { animation-name: svc-label; animation-delay: inherit; }
 .svc-step-dot svg { opacity: 1; animation-delay: inherit; }
 @keyframes svc-dot {
   0%, 8% { background: transparent; border-color: rgb(127 127 127 / 0.35); }
-  14%, 76% { background: #007aff; border-color: #007aff; }
+  14%, 76% { background: #3355ff; border-color: #3355ff; }
   86%, 100% { background: transparent; border-color: rgb(127 127 127 / 0.35); }
 }
 @keyframes svc-label {
@@ -307,7 +312,7 @@ html {
 }
 @keyframes svc-row {
   0%, 40% { opacity: 0.25; background: transparent; }
-  50% { opacity: 1; background: rgb(0 122 255 / 0.08); }
+  50% { opacity: 1; background: rgb(51 85 255 / 0.08); }
   62%, 90% { opacity: 1; background: transparent; }
   100% { opacity: 0.25; }
 }
@@ -357,7 +362,7 @@ html {
 /* Chaos → order window: rows light up as they are processed, checks and freed blocks pop. */
 @keyframes stage-sweep {
   0% { background-color: transparent; }
-  30% { background-color: rgb(0 122 255 / 0.07); }
+  30% { background-color: rgb(51 85 255 / 0.07); }
   100% { background-color: transparent; }
 }
 @keyframes stage-pop {
@@ -366,8 +371,8 @@ html {
   100% { transform: scale(1); }
 }
 @keyframes stage-live {
-  0%, 100% { box-shadow: 0 0 0 0 rgb(0 122 255 / 0.5); }
-  60% { box-shadow: 0 0 0 5px rgb(0 122 255 / 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgb(51 85 255 / 0.5); }
+  60% { box-shadow: 0 0 0 5px rgb(51 85 255 / 0); }
 }
 .stage-sweep { animation: stage-sweep 0.9s ease-out both; }
 .stage-pop { animation: stage-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
@@ -405,7 +410,7 @@ html {
   97% { opacity: 0; }
   100% { left: 8px; opacity: 0; }
 }
-@keyframes pth-switch { 0%, 24% { background-color: rgb(127 127 127 / 0.3); } 32%, 92% { background-color: #007aff; } 100% { background-color: rgb(127 127 127 / 0.3); } }
+@keyframes pth-switch { 0%, 24% { background-color: rgb(127 127 127 / 0.3); } 32%, 92% { background-color: #3355ff; } 100% { background-color: rgb(127 127 127 / 0.3); } }
 @keyframes pth-knob { 0%, 24% { transform: none; } 32%, 92% { transform: translateX(16px); } 100% { transform: none; } }
 @keyframes pth-live { 0%, 30% { opacity: 0; transform: scale(0.9); } 38%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 @keyframes pth-line { 0%, 34% { stroke-dashoffset: 1; } 70%, 92% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
@@ -449,7 +454,7 @@ html {
 
 /* About page (components/AboutView.tsx): vision highlights. */
 .about-hi {
-  background: linear-gradient(#007aff, #007aff) left bottom / 0% 3px no-repeat;
+  background: linear-gradient(#3355ff, #3355ff) left bottom / 0% 3px no-repeat;
   transition: color 0.6s ease, background-size 0.8s cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: inherit;
 }

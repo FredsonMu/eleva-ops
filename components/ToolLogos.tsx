@@ -14,7 +14,7 @@ const TOOLS: SimpleIcon[] = [
 export function ToolLogos({ label, className = '' }: { label: string; className?: string }) {
   return (
     <div className={className}>
-      <p className="text-center text-[13px] font-medium text-black/45 dark:text-white/45">{label}</p>
+      <p className="text-center text-[13px] font-medium text-[#182848]/68 dark:text-white/62">{label}</p>
       <ul className="mx-auto mt-5 flex max-w-4xl flex-wrap items-center justify-center gap-x-7 gap-y-5 md:gap-x-9">
         {TOOLS.map(icon => (
           <li key={icon.slug} title={icon.title} className="group">

@@ -104,8 +104,8 @@ export function AboutView() {
       {/* vision: key words light up as the paragraph comes into view (the opening is AboutHero) */}
       <section className="pt-20 pb-16 md:pt-28 md:pb-24">
         <div className="mx-auto max-w-4xl px-5 md:px-6">
-          <span className="text-[13px] font-semibold text-black/45 dark:text-white/45">{c.visionLabel}</span>
-          <p ref={visionRef} className={`mt-4 font-sans text-[clamp(1.4rem,2.8vw,2.2rem)] leading-[1.35] tracking-tight font-semibold text-black/35 dark:text-white/35 ${visionIn ? 'is-lit' : ''}`}>
+          <span className="text-[13px] font-semibold text-[#182848]/68 dark:text-white/62">{c.visionLabel}</span>
+          <p ref={visionRef} className={`mt-4 font-sans text-[clamp(1.4rem,2.8vw,2.2rem)] leading-[1.35] tracking-tight font-semibold text-[#182848]/68 dark:text-white/62 ${visionIn ? 'is-lit' : ''}`}>
             {c.vision.map((part, i) =>
               typeof part === 'string'
                 ? <span key={i}>{part}</span>
@@ -120,10 +120,10 @@ export function AboutView() {
         <div className="max-w-6xl mx-auto px-5 md:px-6">
           <Reveal y={24} className="mb-10 md:mb-14 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
-              <span className="text-[13px] font-semibold text-black/45 dark:text-white/45">{c.teamLabel}</span>
-              <h2 className="mt-3 font-sans text-[clamp(1.75rem,3.4vw,2.6rem)] leading-[1.15] tracking-tight font-semibold text-[#1d1d1f] dark:text-white">{c.teamTitle}</h2>
+              <span className="text-[13px] font-semibold text-[#182848]/68 dark:text-white/62">{c.teamLabel}</span>
+              <h2 className="mt-3 font-sans text-[clamp(1.75rem,3.4vw,2.6rem)] leading-[1.15] tracking-tight font-semibold text-[#182848] dark:text-white">{c.teamTitle}</h2>
             </div>
-            <p className="max-w-sm text-base leading-relaxed text-black/55 dark:text-white/55">{c.teamLead}</p>
+            <p className="max-w-sm text-base leading-relaxed text-[#182848]/68 dark:text-white/62">{c.teamLead}</p>
           </Reveal>
 
           <div ref={teamRef}>
@@ -140,11 +140,11 @@ export function AboutView() {
                 <figure onMouseEnter={() => setSlide(i)} className={`team-card group relative overflow-hidden rounded-3xl bg-[#bfe3fb] ring-1 ring-black/5 dark:ring-white/10 ${slide === i ? 'is-on' : ''}`}>
                   <Image src={m.img} alt={`${m.name}, ${m.role}`} width={1122} height={1402} quality={90} sizes="(max-width: 768px) 82vw, 380px" className="team-photo h-auto w-full" />
                   {/* details slide up on hover (always shown on touch screens) */}
-                  <figcaption className="team-caption m-3 rounded-2xl md:absolute md:m-0 md:inset-x-3 md:bottom-3 bg-white/90 dark:bg-[#0b1220]/85 p-4 backdrop-blur-md">
-                    <span className="block text-[14px] leading-snug text-black/70 dark:text-white/75">{m.focus}</span>
+                  <figcaption className="team-caption m-3 rounded-2xl md:absolute md:m-0 md:inset-x-3 md:bottom-3 bg-white/90 dark:bg-[#0E1730]/85 p-4 backdrop-blur-md">
+                    <span className="block text-[14px] leading-snug text-[#182848]/76 dark:text-white/75">{m.focus}</span>
                     <span className="mt-2.5 flex flex-wrap gap-1.5">
                       {m.skills.split('|').slice(0, 3).map(sk => (
-                        <span key={sk} className="rounded-full bg-[#007AFF]/10 px-2.5 py-1 text-[11px] font-semibold text-brand">{sk}</span>
+                        <span key={sk} className="rounded-full bg-[#3355FF]/10 px-2.5 py-1 text-[11px] font-semibold text-brand">{sk}</span>
                       ))}
                     </span>
                   </figcaption>
@@ -158,7 +158,7 @@ export function AboutView() {
           </div>
           <div className="mt-5 flex justify-center gap-1.5 md:hidden" aria-hidden="true">
             {members.map((m, i) => (
-              <span key={m.name} className={`h-1.5 rounded-full transition-all duration-300 ${slide === i ? 'w-5 bg-[#007AFF]' : 'w-1.5 bg-black/20 dark:bg-white/25'}`}></span>
+              <span key={m.name} className={`h-1.5 rounded-full transition-all duration-300 ${slide === i ? 'w-5 bg-[#3355FF]' : 'w-1.5 bg-black/20 dark:bg-white/25'}`}></span>
             ))}
           </div>
         </div>
@@ -168,7 +168,7 @@ export function AboutView() {
       <section className="py-12 md:py-20">
         <div className="max-w-6xl mx-auto px-5 md:px-6">
           <Reveal y={24}>
-            <span className="text-[13px] font-semibold text-black/45 dark:text-white/45">{c.valuesLabel}</span>
+            <span className="text-[13px] font-semibold text-[#182848]/68 dark:text-white/62">{c.valuesLabel}</span>
           </Reveal>
           <ol className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-x-12">
             {c.values.map(([title, text], i) => (
@@ -176,8 +176,8 @@ export function AboutView() {
                 <Reveal y={20} delay={(i % 2) * 0.08} className="group flex gap-5 border-t border-black/[0.08] dark:border-white/10 py-7">
                   <span className="font-mono text-sm font-bold text-brand transition-transform duration-500 group-hover:-translate-y-0.5">0{i + 1}</span>
                   <span>
-                    <span className="block text-xl font-semibold tracking-tight text-[#1d1d1f] dark:text-white">{title}</span>
-                    <span className="mt-2 block text-[15px] leading-relaxed text-black/60 dark:text-white/60">{text}</span>
+                    <span className="block text-xl font-semibold tracking-tight text-[#182848] dark:text-white">{title}</span>
+                    <span className="mt-2 block text-[15px] leading-relaxed text-[#182848]/68 dark:text-white/60">{text}</span>
                   </span>
                 </Reveal>
               </li>

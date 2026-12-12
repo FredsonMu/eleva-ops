@@ -52,15 +52,15 @@ export function Origin() {
   return (
     <section id="tese" className="relative bg-transparent py-16 md:py-24">
       <div className="max-w-6xl mx-auto px-5 md:px-6">
-        <Reveal y={30} duration={0.8} className="overflow-hidden rounded-3xl bg-black/[0.03] dark:bg-white/[0.04] px-5 pt-14 md:px-12 md:pt-20">
+        <Reveal y={30} duration={0.8} className="overflow-hidden rounded-3xl bg-white dark:bg-white/[0.05] px-5 pt-14 md:px-12 md:pt-20">
           {/* heading */}
           <div className="mx-auto max-w-2xl text-center">
-            <span className="text-[13px] font-semibold text-black/45 dark:text-white/45">{t('origin.label')}</span>
-            <h2 className="mt-3 font-sans text-[clamp(1.75rem,3.4vw,2.6rem)] leading-[1.15] tracking-tight font-semibold text-[#1d1d1f] dark:text-white text-balance">
+            <span className="text-[13px] font-semibold text-[#182848]/68 dark:text-white/62">{t('origin.label')}</span>
+            <h2 className="mt-3 font-sans text-[clamp(1.75rem,3.4vw,2.6rem)] leading-[1.15] tracking-tight font-semibold text-[#182848] dark:text-white text-balance">
               {t('origin.title1')}
-              <span className="text-black/40 dark:text-white/40">{t('origin.title2')}</span>
+              <span className="text-[#182848]/68 dark:text-white/62">{t('origin.title2')}</span>
             </h2>
-            <p className="mx-auto mt-5 max-w-xl text-base md:text-lg leading-relaxed text-black/55 dark:text-white/55 text-pretty">
+            <p className="mx-auto mt-5 max-w-xl text-base md:text-lg leading-relaxed text-[#182848]/68 dark:text-white/62 text-pretty">
               {t('origin.lead')}
             </p>
           </div>
@@ -79,10 +79,10 @@ export function Origin() {
                 <span className="h-3 w-3 rounded-full bg-[#febc2e]"></span>
                 <span className="h-3 w-3 rounded-full bg-[#28c840]"></span>
               </span>
-              <span className="ml-2 hidden sm:block text-[13px] font-semibold text-black/70 dark:text-white/80">{t('origin.notes')}</span>
+              <span className="ml-2 hidden sm:block text-[13px] font-semibold text-[#182848]/76 dark:text-white/80">{t('origin.notes')}</span>
               <span className="ml-auto flex items-center gap-3 text-[#d9a400]" aria-hidden="true">
                 <SquarePen className="h-4 w-4" />
-                <span className="hidden sm:flex items-center gap-1.5 rounded-md bg-black/[0.05] dark:bg-white/10 px-2 py-1 text-[11px] text-black/40 dark:text-white/40">
+                <span className="hidden sm:flex items-center gap-1.5 rounded-md bg-[#182848]/[0.05] dark:bg-white/10 px-2 py-1 text-[11px] text-[#182848]/68 dark:text-white/62">
                   <Search className="h-3 w-3" />{t('origin.search')}
                 </span>
               </span>
@@ -91,7 +91,7 @@ export function Origin() {
             <div className="grid md:grid-cols-[230px_minmax(0,1fr)]">
               {/* note list */}
               <div className="border-b md:border-b-0 md:border-r border-black/[0.06] dark:border-white/10 bg-[#fafafa] dark:bg-[#232325] p-2" role="tablist" aria-label={t('origin.label')}>
-                <span className="hidden md:block px-3 pt-1 pb-2 text-[11px] font-semibold text-black/40 dark:text-white/40">{t('origin.pinned')}</span>
+                <span className="hidden md:block px-3 pt-1 pb-2 text-[11px] font-semibold text-[#182848]/68 dark:text-white/62">{t('origin.pinned')}</span>
                 <div className="flex md:flex-col gap-1 overflow-x-auto no-scrollbar">
                   {notes.map((n, i) => {
                     const active = note === i;
@@ -102,11 +102,11 @@ export function Origin() {
                         role="tab"
                         aria-selected={active}
                         onClick={() => go(i as Note)}
-                        className={`shrink-0 rounded-lg px-3 py-2 text-left transition-colors duration-300 ${active ? 'bg-[#ffd52e]/60 dark:bg-[#ffd52e]/25' : 'hover:bg-black/[0.04] dark:hover:bg-white/[0.06]'}`}
+                        className={`shrink-0 rounded-lg px-3 py-2 text-left transition-colors duration-300 ${active ? 'bg-[#ffd52e]/60 dark:bg-[#ffd52e]/25' : 'hover:bg-[#182848]/[0.04] dark:hover:bg-white/[0.06]'}`}
                       >
-                        <span className="block truncate text-[13px] font-semibold text-[#1d1d1f] dark:text-white">{n.label}</span>
-                        <span className="hidden md:block truncate text-[12px] text-black/50 dark:text-white/50">
-                          <span className="mr-1.5 text-black/40 dark:text-white/40">{n.time}</span>{n.title}
+                        <span className="block truncate text-[13px] font-semibold text-[#182848] dark:text-white">{n.label}</span>
+                        <span className="hidden md:block truncate text-[12px] text-[#182848]/68 dark:text-white/62">
+                          <span className="mr-1.5 text-[#182848]/68 dark:text-white/62">{n.time}</span>{n.title}
                         </span>
                       </button>
                     );
@@ -116,14 +116,14 @@ export function Origin() {
 
               {/* open note */}
               <div className="relative min-h-[260px] md:min-h-[300px] px-6 py-6 md:px-10 md:py-8" role="tabpanel" aria-live="polite">
-                <span className="hidden md:flex items-center gap-1 text-[11px] text-black/35 dark:text-white/35" aria-hidden="true">
+                <span className="hidden md:flex items-center gap-1 text-[11px] text-[#182848]/68 dark:text-white/62" aria-hidden="true">
                   <ChevronLeft className="h-3 w-3" />{t('origin.date')} {current.time}
                 </span>
                 <div key={note} className="note-write">
-                  <h3 className="mt-0 md:mt-4 font-sans text-xl md:text-2xl font-bold tracking-tight text-[#1d1d1f] dark:text-white">
+                  <h3 className="mt-0 md:mt-4 font-sans text-xl md:text-2xl font-bold tracking-tight text-[#182848] dark:text-white">
                     {current.title}
                   </h3>
-                  <p className="mt-3 max-w-xl text-[15px] md:text-base leading-relaxed text-black/70 dark:text-white/75">
+                  <p className="mt-3 max-w-xl text-[15px] md:text-base leading-relaxed text-[#182848]/76 dark:text-white/75">
                     {current.body}
                   </p>
                 </div>

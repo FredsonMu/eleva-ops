@@ -43,15 +43,15 @@ export function Team({ part = 'all' }: { part?: 'all' | 'commitment' | 'people' 
       <div className="max-w-6xl mx-auto px-5 md:px-6">
 
         {/* Our commitment: one soft panel, the promise and three plain facts */}
-        {part !== 'people' && <Reveal y={28} duration={0.8} className="rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] px-6 py-12 md:px-16 md:py-20 text-center">
-          <span className="text-[11px] font-semibold uppercase tracking-widest text-black/45 dark:text-white/45">{t('team.label')}</span>
-          <h3 className="mx-auto mt-4 max-w-3xl font-sans text-[clamp(1.75rem,3.4vw,2.6rem)] font-semibold leading-[1.15] tracking-tight text-[#1d1d1f] dark:text-white text-balance">
+        {part !== 'people' && <Reveal y={28} duration={0.8} className="rounded-2xl bg-white dark:bg-white/[0.05] px-6 py-12 md:px-16 md:py-20 text-center">
+          <span className="text-[11px] font-semibold uppercase tracking-widest text-[#182848]/68 dark:text-white/62">{t('team.label')}</span>
+          <h3 className="mx-auto mt-4 max-w-3xl font-sans text-[clamp(1.75rem,3.4vw,2.6rem)] font-semibold leading-[1.15] tracking-tight text-[#182848] dark:text-white text-balance">
             {t('team.quote')}
           </h3>
           {/* Commitments taken from the FAQ answers — no invented testimonials or figures. */}
           <ul className="mt-8 md:mt-10 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-x-8">
             {(['team.c1', 'team.c2', 'team.c3'] as const).map(key => (
-              <li key={key} className="text-[15px] font-medium text-black/70 dark:text-white/75">
+              <li key={key} className="text-[15px] font-medium text-[#182848]/76 dark:text-white/75">
                 {t(key)}
               </li>
             ))}
@@ -68,8 +68,8 @@ export function Team({ part = 'all' }: { part?: 'all' | 'commitment' | 'people' 
             className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-10 lg:gap-16"
           >
             <div>
-              <span className="text-[13px] font-semibold text-black/45 dark:text-white/45">{t('team.label2')}</span>
-              <h2 className="mt-3 max-w-md font-sans text-[clamp(1.75rem,3.4vw,2.6rem)] leading-[1.15] tracking-tight font-semibold text-[#1d1d1f] dark:text-white text-balance">
+              <span className="text-[13px] font-semibold text-[#182848]/68 dark:text-white/62">{t('team.label2')}</span>
+              <h2 className="mt-3 max-w-md font-sans text-[clamp(1.75rem,3.4vw,2.6rem)] leading-[1.15] tracking-tight font-semibold text-[#182848] dark:text-white text-balance">
                 {t('team.short')}
               </h2>
 
@@ -86,23 +86,23 @@ export function Team({ part = 'all' }: { part?: 'all' | 'commitment' | 'people' 
                       className={`group border-t border-black/[0.08] dark:border-white/10 py-4 text-left transition-opacity duration-300 ${on ? 'opacity-100' : 'opacity-50 hover:opacity-80'}`}
                     >
                       <span className="flex items-baseline justify-between gap-4">
-                        <span className="font-sans text-lg md:text-xl font-semibold tracking-tight text-[#1d1d1f] dark:text-white">{m.name}</span>
-                        <span className="text-[13px] font-medium text-black/50 dark:text-white/55">{m.role}</span>
+                        <span className="font-sans text-lg md:text-xl font-semibold tracking-tight text-[#182848] dark:text-white">{m.name}</span>
+                        <span className="text-[13px] font-medium text-[#182848]/68 dark:text-white/62">{m.role}</span>
                       </span>
                       <span className={`grid transition-[grid-template-rows] duration-500 ease-out ${on ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
                         <span className="overflow-hidden">
-                          <span className="block pt-2 text-[15px] leading-relaxed text-black/60 dark:text-white/60">{m.focus}</span>
+                          <span className="block pt-2 text-[15px] leading-relaxed text-[#182848]/68 dark:text-white/60">{m.focus}</span>
                           <span className="flex flex-wrap gap-1.5 pt-3">
                             {m.skills.split('|').map(sk => (
-                              <span key={sk} className="rounded-full bg-[#007AFF]/[0.08] px-2.5 py-1 text-[12px] font-medium text-brand">{sk}</span>
+                              <span key={sk} className="rounded-full bg-[#3355FF]/[0.08] px-2.5 py-1 text-[12px] font-medium text-brand">{sk}</span>
                             ))}
                           </span>
                         </span>
                       </span>
-                      <span className="mt-3 block h-[2px] w-full overflow-hidden rounded-full bg-black/[0.06] dark:bg-white/10">
+                      <span className="mt-3 block h-[2px] w-full overflow-hidden rounded-full bg-[#182848]/[0.06] dark:bg-white/10">
                         <span
                           key={`${active}-${i}`}
-                          className={`block h-full rounded-full bg-[#007AFF] ${on ? (playing ? 'stage-progress' : 'w-full') : 'w-0'}`}
+                          className={`block h-full rounded-full bg-[#3355FF] ${on ? (playing ? 'stage-progress' : 'w-full') : 'w-0'}`}
                           style={on && playing ? { animationDuration: `${CYCLE_MS}ms` } : undefined}
                         ></span>
                       </span>
@@ -113,7 +113,7 @@ export function Team({ part = 'all' }: { part?: 'all' | 'commitment' | 'people' 
             </div>
 
             {/* stage: the active portrait rises from the bottom of a soft panel */}
-            <div className="relative mx-auto w-full max-w-[460px] overflow-hidden rounded-3xl bg-black/[0.03] dark:bg-white/[0.04] px-8 pt-10 sm:px-12 sm:pt-12 order-first">
+            <div className="relative mx-auto w-full max-w-[460px] overflow-hidden rounded-3xl bg-white dark:bg-white/[0.05] px-8 pt-10 sm:px-12 sm:pt-12 order-first">
               <div className="grid">
                 {members.map((m, i) => (
                   <figure

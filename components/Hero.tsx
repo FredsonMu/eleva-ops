@@ -64,15 +64,13 @@ export function Hero() {
   const trust = [t('hero.trust1'), t('hero.trust2'), t('hero.trust3')];
 
   return (
-    <section className="relative bg-transparent pt-32 pb-16 md:pt-40 md:pb-24 min-h-[90vh] flex items-center">
+    <section className="relative bg-transparent pt-28 pb-14 md:pt-40 md:pb-24 flex items-center">
 
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center px-5 text-center md:px-6">
-        {/* The brand line with the typed word; the sentence below says plainly what we do. */}
-        <h1 translate="no" className="notranslate hero-rise font-sans font-semibold text-[clamp(2.75rem,8vw,6rem)] leading-[0.9] tracking-tighter text-[#1d1d1f] dark:text-white flex flex-col items-center">
-          <span className="flex items-center justify-center gap-2 md:gap-4">
-            Eleva<span className="text-brand">.</span>
-          </span>
-          <span className="text-black/45 dark:text-white/45 mt-2 h-[1.2em]">
+        {/* Promise first (what changes for the client), typed line completes it with how we do it. */}
+        <h1 className="hero-rise text-balance text-[40px] font-semibold leading-[44px] tracking-[-1.2px] text-[#182848] dark:text-white md:text-[56px] md:leading-[60px] md:tracking-[-1.68px]">
+          {t('hero.h1a')}
+          <span className="mt-1 block min-h-[1.1em] text-[#3355FF] dark:text-[#88B8F0]">
             <TypeAnimation
               key={language}
               sequence={[
@@ -85,26 +83,26 @@ export function Hero() {
               wrapper="span"
               cursor={true}
               repeat={Infinity}
-              className="inline-block"
+              className="inline"
             />
           </span>
         </h1>
 
-        <p className="hero-rise mt-8 md:mt-12 max-w-2xl text-lg md:text-xl leading-[1.6] tracking-tight text-black/60 dark:text-white/65 text-balance" style={{ animationDelay: '160ms' }}>
+        <p className="hero-rise mt-6 max-w-2xl text-pretty text-[18px] leading-[28px] tracking-[-0.36px] text-[#182848]/80 dark:text-white/75" style={{ animationDelay: '160ms' }}>
           {t('hero.desc1')}{t('hero.desc2')}
         </p>
 
-        <ul className="hero-rise mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[13px] font-medium text-black/55 dark:text-white/60" style={{ animationDelay: '220ms' }}>
+        <ul className="hero-rise mt-5 flex flex-wrap items-center justify-center flex-col sm:flex-row gap-x-2 gap-y-1 text-[14px] leading-[18px] font-medium text-[#182848]/68 dark:text-white/60" style={{ animationDelay: '220ms' }}>
           {trust.map((text, i) => (
             <li key={text} className="flex items-center gap-2">
-              {i > 0 && <span className="text-black/25 dark:text-white/25" aria-hidden="true">·</span>}{text}
+              {i > 0 && <span className="hidden sm:inline text-[#182848]/25 dark:text-white/25" aria-hidden="true">·</span>}{text}
             </li>
           ))}
         </ul>
 
         {/* prompt */}
-        <form onSubmit={send} className="hero-rise mt-10 md:mt-12 w-full max-w-3xl" style={{ animationDelay: '300ms' }}>
-          <div className="rounded-[28px] border border-black/[0.06] dark:border-white/10 bg-white/90 dark:bg-[#0f1729]/90 p-3 text-left shadow-[0_24px_60px_-30px_rgba(0,0,0,0.25)] backdrop-blur-xl transition-shadow focus-within:shadow-[0_24px_60px_-24px_rgba(0,90,220,0.35)]">
+        <form onSubmit={send} className="hero-rise mt-8 md:mt-10 w-full max-w-3xl" style={{ animationDelay: '300ms' }}>
+          <div className="rounded-[28px] border border-black/[0.06] dark:border-white/10 bg-white/90 dark:bg-[#111B33]/90 p-3 text-left shadow-[0_24px_60px_-30px_rgba(0,0,0,0.25)] backdrop-blur-xl transition-shadow focus-within:shadow-[0_24px_60px_-24px_rgba(51,85,255,0.35)]">
             <label htmlFor="hero-prompt" className="sr-only">{t('hero.promptLabel')}</label>
             <textarea
               id="hero-prompt"
@@ -116,13 +114,13 @@ export function Hero() {
               onBlur={() => setFocused(false)}
               onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) send(e); }}
               placeholder={reduced || focused ? examples[0] : typed}
-              className="block w-full resize-none bg-transparent px-3 pt-2 text-[16px] md:text-[17px] leading-relaxed text-[#1d1d1f] dark:text-white placeholder:text-black/40 dark:placeholder:text-white/40 outline-none"
+              className="block w-full resize-none bg-transparent px-3 pt-2 text-[16px] md:text-[17px] leading-relaxed text-[#182848] dark:text-white placeholder:text-black/40 dark:placeholder:text-white/40 outline-none"
             />
             <div className="mt-2 flex items-center justify-end gap-3 px-1">
               <button
                 type="submit"
                 aria-label={t('hero.send')}
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#007AFF] text-white shadow-[0_8px_20px_-8px_rgba(0,122,255,0.8)] transition-transform hover:scale-105 active:scale-95"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#3355FF] text-white shadow-[0_8px_20px_-8px_rgba(51,85,255,0.8)] transition-transform hover:scale-105 active:scale-95"
               >
                 <ArrowUp className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
               </button>
@@ -130,13 +128,13 @@ export function Hero() {
           </div>
 
           <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-            <span className="mr-1 text-[11px] font-semibold uppercase tracking-widest text-black/40 dark:text-white/40">{t('hero.orTry')}</span>
+            <span className="mr-1 text-[11px] font-semibold uppercase tracking-widest text-[#182848]/68 dark:text-white/62">{t('hero.orTry')}</span>
             {chips.map(chip => (
               <button
                 key={chip}
                 type="button"
                 onClick={() => { setValue(chip); inputRef.current?.focus(); }}
-                className="rounded-full bg-black/[0.05] dark:bg-white/[0.07] px-4 py-2 text-[14px] text-black/70 dark:text-white/75 transition-colors hover:bg-black/[0.09] dark:hover:bg-white/[0.12]"
+                className="rounded-full bg-[#182848]/[0.05] dark:bg-white/[0.07] px-4 py-2 text-[14px] text-[#182848]/76 dark:text-white/75 transition-colors hover:bg-[#182848]/[0.09] dark:hover:bg-white/[0.12]"
               >
                 {chip}
               </button>

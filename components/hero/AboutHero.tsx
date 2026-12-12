@@ -30,7 +30,7 @@ export function AboutHero() {
         <HeroCopy
           align="center"
           label={c.label}
-          title={<>{c.title[0]}<br /><span className="text-black/45 dark:text-white/45">{c.title[1]}</span></>}
+          title={<>{c.title[0]}<br /><span className="text-[#182848]/68 dark:text-white/62">{c.title[1]}</span></>}
           lead={c.lead}
           secondary={{ href: '#equipa', label: c.secondary }}
           titleSize="text-[clamp(2.75rem,7vw,5.5rem)]"
