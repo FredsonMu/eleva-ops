@@ -42,7 +42,7 @@ export const dict = {
   'sticky.cta': { pt: 'Pedir diagnóstico gratuito', en: 'Request a free diagnosis' },
   'footer.points': { pt: 'Sem compromisso|Preço fechado|Resposta em 24 h úteis', en: 'No commitment|Fixed price|Reply within 1 working day' },
   'hero.send': { pt: 'Enviar à equipa', en: 'Send to the team' },
-  'hero.desc1': { pt: 'Somos uma equipa de engenharia. Construímos o software, as automações e os agentes de IA que tratam do trabalho repetitivo, ', en: 'We are an engineering team. We build the software, automations and AI agents that take over repetitive work, ' },
+  'hero.desc1': { pt: 'Criamos o software, as automações e os agentes de IA que tratam do trabalho repetitivo, ', en: 'We create the software, automations and AI agents that take over repetitive work, ' },
   'hero.desc2': { pt: 'ligados às ferramentas que já usa.', en: 'connected to the tools you already use.' },
 
   // About

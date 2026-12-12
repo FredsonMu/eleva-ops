@@ -6,7 +6,7 @@ import { useLanguage } from '@/lib/i18n';
 import { Reveal } from './Reveal';
 import { DemoVideo } from './waitlist/DemoVideo';
 
-// Proof of engineering: LegalOps, software we designed and built ourselves, with its demo.
+// Proof of work: LegalOps, software we designed and built ourselves, with its demo.
 const COPY = {
   pt: {
     label: 'Software que já construímos',
@@ -56,7 +56,9 @@ export function ProofSection() {
             </div>
           </Reveal>
           <Reveal y={30} delay={0.1} className="lg:col-span-7">
-            <DemoVideo />
+            <div className="rounded-3xl bg-[#3355FF] p-3 md:p-5">
+              <DemoVideo />
+            </div>
           </Reveal>
         </div>
       </div>

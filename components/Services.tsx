@@ -35,7 +35,7 @@ export function Services({ header = true, more = false }: { header?: boolean; mo
         <div className="grid grid-cols-1 md:grid-cols-3 gap-x-6 lg:gap-x-8 gap-y-12 md:gap-y-16">
 
           {/* 02 · Steps that run by themselves */}
-          <Tile id="automation" title={title('serv.2.title')} desc={t('serv.2.desc')} delay={0.1}>
+          <Tile tone="yellow" id="automation" title={title('serv.2.title')} desc={t('serv.2.desc')} delay={0.1}>
             <div className={`${win} mb-auto mt-auto w-[78%] max-w-[320px] px-4 py-3`}>
               {(['serv.v2.s1', 'serv.v2.s2', 'serv.v2.s3', 'serv.v2.s4'] as const).map((k, i) => (
                 <div key={k} className="svc-step relative flex items-center gap-3 py-2" style={{ animationDelay: `${i * 0.6}s` }}>
@@ -51,7 +51,7 @@ export function Services({ header = true, more = false }: { header?: boolean; mo
           </Tile>
 
           {/* 03 · Scattered files land in one place */}
-          <Tile id="platforms" title={title('serv.3.title')} desc={t('serv.3.desc')} delay={0}>
+          <Tile tone="blue" id="platforms" title={title('serv.3.title')} desc={t('serv.3.desc')} delay={0}>
             <div className="absolute inset-x-0 top-6 flex justify-center gap-2">
               {['clients.xlsx', 'notes.pdf', 'orders.csv'].map((f, i) => (
                 <span key={f} className="svc-file rounded-lg border border-black/[0.08] dark:border-white/10 bg-white dark:bg-[#16203F] px-2.5 py-1 text-[10px] font-semibold text-[#182848]/68 dark:text-white/60 shadow-sm" style={{ animationDelay: `${i * 0.2}s` }}>{f}</span>
@@ -80,7 +80,7 @@ export function Services({ header = true, more = false }: { header?: boolean; mo
           </Tile>
 
           {/* 04 · An assistant that answers and books */}
-          <Tile id="ai-agents" title={title('serv.4.title')} desc={t('serv.4.desc')} delay={0.1}>
+          <Tile tone="sky" id="ai-agents" title={title('serv.4.title')} desc={t('serv.4.desc')} delay={0.1}>
             <div className="mb-auto mt-auto flex w-[80%] max-w-[330px] flex-col gap-2.5">
               <span className="svc-msg self-start rounded-2xl rounded-bl-md border border-black/[0.06] dark:border-white/10 bg-white dark:bg-[#16203F] px-3.5 py-2 text-[12px] text-[#182848] dark:text-white shadow-sm">
                 {t('serv.v4.q')}

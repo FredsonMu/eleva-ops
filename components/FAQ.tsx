@@ -7,7 +7,7 @@ import { Reveal } from './Reveal';
 const FAQItem = memo(function FAQItem({ question, answer, isOpen, onClick }: { question: string, answer: string, isOpen: boolean, onClick: () => void }) {
   const answerId = useId();
   return (
-    <div className={`rounded-2xl transition-colors duration-300 ${isOpen ? 'bg-white dark:bg-white/[0.07]' : 'bg-white dark:bg-white/[0.04] hover:bg-[#182848]/[0.04] dark:hover:bg-white/[0.05]'}`}>
+    <div className={`rounded-2xl transition-colors duration-300 ${isOpen ? 'bg-white dark:bg-white/[0.07] border-l-4 border-[#FFD23F]' : 'bg-white dark:bg-white/[0.04] hover:bg-[#182848]/[0.04] dark:hover:bg-white/[0.05]'}`}>
       <button
         type="button"
         onClick={onClick}
