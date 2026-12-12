@@ -38,7 +38,7 @@ function Card({ m, index }: { m: Member; index: number }) {
         viewport={{ once: true, amount: 0.4 }}
         className="relative overflow-hidden rounded-3xl bg-[#FFD23F]"
       >
-        <Image src={m.img} alt={`${m.name}, ${m.role}`} width={1122} height={1402} quality={85} sizes="(max-width: 768px) 74vw, 380px" className="block h-auto w-full" />
+        <Image src={m.img} alt={`${m.name}, ${m.role}`} width={1122} height={1402} sizes="(max-width: 768px) 74vw, 380px" className="block h-auto w-full" />
         {!reduced && (
           <span className="pointer-events-none absolute inset-0 grid" style={{ gridTemplateColumns: `repeat(${COLS}, 1fr)`, gridTemplateRows: `repeat(${ROWS}, 1fr)` }} aria-hidden="true">
             {PIXELS.map((p, i) => (

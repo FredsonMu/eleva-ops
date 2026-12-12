@@ -54,3 +54,29 @@ export function PixelField({ tone = 'blue', corner = 'tr', className = '', style
     </svg>
   );
 }
+
+// Second, even quieter decoration: a fine blueprint grid that fades out from one side.
+// Used on coloured panels so the pages don't all wear the same pixel corner.
+export function GridLines({ tone = 'white', fade = 'right', className = '', cell = 28 }: {
+  tone?: 'white' | 'navy' | 'blue';
+  fade?: 'right' | 'left' | 'bottom' | 'top' | 'center';
+  className?: string;
+  cell?: number;
+}) {
+  const line = { white: 'rgba(255,255,255,0.16)', navy: 'rgba(24,40,72,0.10)', blue: 'rgba(51,85,255,0.14)' }[tone];
+  const mask = fade === 'center'
+    ? 'radial-gradient(ellipse at center, black 20%, transparent 72%)'
+    : `linear-gradient(to ${fade}, transparent, black 70%)`;
+  return (
+    <span
+      aria-hidden="true"
+      className={`pointer-events-none absolute inset-0 ${className}`}
+      style={{
+        backgroundImage: `linear-gradient(${line} 1px, transparent 1px), linear-gradient(90deg, ${line} 1px, transparent 1px)`,
+        backgroundSize: `${cell}px ${cell}px`,
+        maskImage: mask,
+        WebkitMaskImage: mask,
+      }}
+    />
+  );
+}

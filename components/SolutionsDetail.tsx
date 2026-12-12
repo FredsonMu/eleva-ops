@@ -7,6 +7,7 @@ import { tileBar, tileWindow } from './FeatureTile';
 import { ExcelIcon, GmailIcon, SheetsIcon, WhatsAppIcon } from './BrandIcons';
 import { PREFILL_KEY } from '@/lib/contact';
 import { ToolLogos } from './ToolLogos';
+import { HowItWorks } from './HowItWorks';
 
 // /solutions: one row per service — why it exists, what we build, when it fits — next to a
 // larger looping product moment. Loops reuse the CSS in globals.css (`.loop`, `.svc-*`,
@@ -17,11 +18,11 @@ type Lang = 'en' | 'pt';
 const COPY = {
   en: {
     how: 'How it works',
-    stages: ['Input', 'Process', 'Result'],
+    stages: ['Before', 'The system', 'After'],
     steps: [
-      ['Something happens (a form, an email, a payment)', 'The workflow runs the agreed steps', 'People only approve what needs a decision'],
-      ['We map the information you use today', 'One shared place replaces scattered files', 'Each person sees what they need, up to date'],
-      ['A client asks a question', 'The agent answers from your own information', 'It books or hands over to your team'],
+      ['A request, an email or a payment comes in', 'The system handles the repetitive steps on its own', 'Your team only approves what needs a decision'],
+      ['Information sits in sheets, emails and folders', 'It moves into one shared system', 'Each person sees what they need, up to date'],
+      ['A client writes at any hour', 'The agent answers from your own information', 'It books the meeting or hands the case to your team'],
     ],
     why: 'Why it exists',
     build: 'What we build',
@@ -61,11 +62,11 @@ const COPY = {
   },
   pt: {
     how: 'Como funciona',
-    stages: ['Entrada', 'Processo', 'Resultado'],
+    stages: ['Antes', 'O sistema', 'Depois'],
     steps: [
-      ['Algo acontece (um formulário, um email, um pagamento)', 'O fluxo corre os passos acordados', 'As pessoas só aprovam o que exige decisão'],
-      ['Mapeamos a informação que usa hoje', 'Um lugar partilhado substitui ficheiros soltos', 'Cada pessoa vê o que precisa, sempre atualizado'],
-      ['Um cliente faz uma pergunta', 'O agente responde com a informação da sua empresa', 'Marca ou passa à sua equipa'],
+      ['Chega um pedido, um email ou um pagamento', 'O sistema trata dos passos repetitivos sozinho', 'A equipa só aprova o que precisa de decisão'],
+      ['A informação está em folhas, emails e pastas', 'Passa a viver num único sistema partilhado', 'Cada pessoa vê o que precisa, sempre atualizado'],
+      ['Um cliente escreve a qualquer hora', 'O agente responde com a informação da sua empresa', 'Marca a reunião ou passa o caso à equipa'],
     ],
     why: 'Porque existe',
     build: 'O que construímos',
@@ -234,24 +235,8 @@ export function SolutionsDetail() {
                   </Link>
                 </div>
               </Reveal>
-              {/* how it works: one quiet card, input → process → result, split by hairlines */}
               <Reveal y={20} className="mt-8 md:mt-10">
-                <div className="overflow-hidden rounded-2xl bg-white/70 dark:bg-white/[0.03] ring-1 ring-black/[0.07] dark:ring-white/10">
-                  <p className="border-b border-black/[0.06] dark:border-white/10 px-5 py-3 text-[13px] font-semibold text-[#182848] dark:text-white">{c.how}</p>
-                  <ol className="grid grid-cols-1 divide-y divide-black/[0.06] dark:divide-white/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-                    {c.steps[i].map((st, k) => (
-                      <li key={st} className="relative px-5 py-4 sm:py-5">
-                        <span className="text-[12px] font-medium text-[#182848]/68 dark:text-white/62">{c.stages[k]}</span>
-                        <p className="mt-1 text-[15px] leading-snug text-[#182848] dark:text-white/90">{st}</p>
-                        {k < 2 && (
-                          <span className="absolute -bottom-3 left-5 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-white dark:bg-[#111B33] ring-1 ring-black/[0.08] dark:ring-white/15 sm:-right-3 sm:bottom-auto sm:left-auto sm:top-1/2 sm:-translate-y-1/2" aria-hidden="true">
-                            <ArrowRight className="h-3 w-3 rotate-90 text-[#182848]/68 dark:text-white/62 sm:rotate-0" />
-                          </span>
-                        )}
-                      </li>
-                    ))}
-                  </ol>
-                </div>
+                <HowItWorks title={c.how} stages={c.stages} steps={c.steps[i]} />
               </Reveal>
             </section>
           );
