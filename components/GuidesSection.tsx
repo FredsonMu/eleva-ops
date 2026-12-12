@@ -5,6 +5,7 @@ import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 import { CATALOG, type GuideId } from '@/lib/guide';
 import { Reveal } from './Reveal';
+import { PixelField } from './Deco';
 
 // Free guides available in the current language, newest first. Used on the homepage and on
 // /guides. Each card leads to the guide's own landing page.
@@ -75,7 +76,8 @@ export function GuidesSection({ heading = true, layout = 'cards' }: { heading?: 
           {guides.map(({ id, edition }, i) => (
             <Reveal key={id} y={28} delay={i * 0.08} className="h-full">
               <Link href={edition.path} className="group flex h-full flex-col overflow-hidden rounded-3xl bg-white dark:bg-white/[0.05] transition-colors hover:bg-[#182848]/[0.05] dark:hover:bg-white/[0.07]">
-                <div className="relative flex h-64 md:h-72 items-end justify-center overflow-hidden px-10 pt-10">
+                <div className={`relative flex h-64 md:h-72 items-end justify-center overflow-hidden px-10 pt-10 ${i % 2 ? 'bg-[#FFD23F]' : 'bg-[#3355FF]'}`}>
+                  <PixelField tone={i % 2 ? 'navy' : 'white'} corner="tr" className="right-0 top-0 h-24 w-40 opacity-40" />
                   <Image
                     src={edition.cover}
                     alt=""

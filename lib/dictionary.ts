@@ -123,9 +123,9 @@ export const dict = {
   'team.m1.skills': { pt: 'Estratégia de produto|Roadmap|Diagnóstico|Arquitetura', en: 'Product strategy|Roadmap|Diagnosis|Architecture' },
   'team.m2.skills': { pt: 'Direção criativa|Identidade de marca|Design de interfaces|Design de produto', en: 'Creative direction|Brand identity|Interface design|Product design' },
   'team.m3.skills': { pt: 'Garantia de qualidade|Melhoria de processos|Testes|Acompanhamento', en: 'Quality assurance|Process improvement|Testing|Ongoing support' },
-  'team.m1.focus': { pt: 'Estratégia de produto e roadmap: decide o que construímos primeiro e porquê.', en: 'Product strategy and roadmap: decides what we build first, and why.' },
-  'team.m2.focus': { pt: 'Direção criativa e identidade de marca: faz com que cada sistema seja claro e agradável de usar.', en: 'Creative direction and brand identity: makes every system clear and pleasant to use.' },
-  'team.m3.focus': { pt: 'Garantia de qualidade e melhoria de processos: nada vai para produção sem estar sólido.', en: 'Quality assurance and process improvement: nothing goes live until it is solid.' },
+  'team.m1.focus': { pt: 'Decide o que construímos primeiro e porquê.', en: 'Decides what we build first, and why.' },
+  'team.m2.focus': { pt: 'Cuida do desenho para que cada sistema seja claro de usar.', en: 'Looks after the design so every system is clear to use.' },
+  'team.m3.focus': { pt: 'Garante que nada vai para produção sem estar testado.', en: 'Makes sure nothing goes live untested.' },
   'team.m2.role': { pt: 'Creative Lead', en: 'Creative Lead' },
   'team.m3.role': { pt: 'Quality Lead', en: 'Quality Lead' },
 
