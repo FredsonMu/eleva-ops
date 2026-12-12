@@ -1,5 +1,4 @@
 'use client';
-import Image from 'next/image';
 import Link from 'next/link';
 import type { CSSProperties, ReactNode } from 'react';
 import { ArrowRight } from 'lucide-react';
@@ -13,9 +12,10 @@ type CtaLink = { href: string; label: string };
 
 const rise = (ms: number): CSSProperties => ({ animationDelay: `${ms}ms` });
 
-export function HeroSection({ children, className = '' }: { children: ReactNode; className?: string }) {
+export function HeroSection({ children, className = '', deco }: { children: ReactNode; className?: string; deco?: ReactNode }) {
   return (
-    <section className="relative bg-transparent pt-28 pb-16 md:pt-36 md:pb-24">
+    <section className="relative overflow-x-clip bg-transparent pt-28 pb-16 md:pt-36 md:pb-24">
+      {deco}
       <div className={`relative z-10 mx-auto w-full max-w-6xl px-5 md:px-6 ${className}`}>{children}</div>
     </section>
   );
@@ -47,52 +47,27 @@ export function HeroCopy({ label, title, lead, primary, secondary, align = 'left
   );
 }
 
-const TEAM = ['eduardo', 'fredson', 'miguel'];
-
-export function Avatars({ size = 26, ring = 'ring-[#3355FF]' }: { size?: number; ring?: string }) {
-  return (
-    <span className="flex -space-x-2" aria-hidden="true">
-      {TEAM.map(n => (
-        <Image key={n} src={`/team/${n}.webp`} alt="" width={size} height={size} className={`rounded-full object-cover object-top bg-[#FFD23F] ring-2 ${ring}`} style={{ width: size, height: size }} />
-      ))}
-    </span>
-  );
-}
-
 // Primary: the free diagnosis, with the faces of the people who answer (or a page-specific
 // primary, e.g. the guide). Secondary: a page-specific link.
 export function HeroCtas({ primary, secondary, align = 'left' }: { primary?: CtaLink; secondary?: CtaLink; align?: 'left' | 'center' }) {
-  const { t, language } = useLanguage();
-  const note = primary
-    ? (language === 'pt' ? 'PDF gratuito · Enviado para o seu email · Sem newsletter' : 'Free PDF · Sent to your inbox · No newsletter')
-    : (language === 'pt' ? 'Resposta em 24h · Preço fechado · Sem compromisso' : 'Reply within 24h · Fixed price · No commitment');
+  const { t } = useLanguage();
   const center = align === 'center';
   return (
-    <div className={`flex flex-col gap-4 ${center ? 'items-center' : 'items-start'}`}>
-      <div className={`flex flex-wrap items-center gap-3 ${center ? 'justify-center' : ''}`}>
-        {primary ? (
-          <Link href={primary.href} className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-[#3355FF] px-6 text-[15px] font-semibold text-white transition-colors hover:bg-[#2443E6]">
-            {primary.label}
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-          </Link>
-        ) : (
-          <Link href="/contact" className="inline-flex min-h-12 items-center gap-3 rounded-full bg-[#3355FF] py-1.5 pl-6 pr-1.5 text-[15px] font-semibold text-white transition-colors hover:bg-[#2443E6]">
-            {t('contact.submit')}
-            <Avatars />
-          </Link>
-        )}
-        {secondary && (
-          <Link href={secondary.href} className="group inline-flex min-h-12 items-center gap-2 rounded-full px-5 text-[15px] font-semibold text-[#182848] dark:text-white ring-1 ring-black/10 dark:ring-white/15 transition-colors hover:bg-[#182848]/[0.04] dark:hover:bg-white/[0.06]">
-            {secondary.label}
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-          </Link>
-        )}
-      </div>
-      <span className="text-[13px] text-[#182848]/68 dark:text-white/62">{note}</span>
+    <div className={`flex flex-wrap items-center gap-x-6 gap-y-3 ${center ? 'justify-center' : ''}`}>
+      <Link href={primary?.href ?? '/contact'} className="group inline-flex min-h-[52px] items-center gap-2 rounded-full bg-[#3355FF] px-7 text-[16px] font-semibold tracking-[-0.24px] text-white transition-colors hover:bg-[#2443E6]">
+        {primary?.label ?? t('contact.submit')}
+        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+      </Link>
+      {secondary && (
+        <Link href={secondary.href} className="group inline-flex min-h-12 items-center gap-1.5 text-[16px] font-semibold text-[#182848] underline decoration-[#FFD23F] decoration-[3px] underline-offset-[6px] dark:text-white">
+          {secondary.label}
+          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+        </Link>
+      )}
     </div>
   );
 }
 
 // The soft panel the homepage uses for its product moments (services tiles, method rows).
-export const stagePanel = 'rounded-3xl bg-[#DDE3FF] dark:bg-white/[0.05]';
+export const stagePanel = 'rounded-3xl bg-[#FFE69A] dark:bg-white/[0.05]';
 export { rise };

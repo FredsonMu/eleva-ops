@@ -1,7 +1,8 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '@/lib/i18n';
-import { HeroCtas, HeroSection, heroLead, heroTitle, rise, stagePanel } from './HeroKit';
+import { HeroCtas, HeroSection, heroLead, heroTitle, rise } from './HeroKit';
+import { Mark, Sparkle, ZigZag } from '../Deco';
 
 // /method, editorial: a large two-tone title on the left, the lead and actions aligned to its
 // baseline on the right, then a project moving through the four stages across the full width.
@@ -40,12 +41,15 @@ export function MethodHero() {
   const shown = reduced ? 3 : active;
 
   return (
-    <HeroSection>
+    <HeroSection deco={<>
+      <ZigZag tone="blue" className="right-[5%] top-28 hidden h-5 w-24 md:block" />
+      <Sparkle tone="yellow" className="left-[48%] top-24 hidden h-9 w-9 md:block" />
+    </>}>
       <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-7">
           <span className="hero-rise block text-[13px] font-semibold text-[#182848]/68 dark:text-white/62">{c.label}</span>
           <h1 className={`hero-rise mt-4 text-[clamp(2.6rem,6.2vw,5.2rem)] ${heroTitle}`} style={rise(80)}>
-            {c.title[0]} <span className="text-[#182848]/68 dark:text-white/62">{c.title[1]}</span>
+            {c.title[0]} <Mark tone="coral">{c.title[1]}</Mark>
           </h1>
         </div>
         <div className="lg:col-span-5 lg:pb-2">
@@ -56,7 +60,7 @@ export function MethodHero() {
         </div>
       </div>
 
-      <div ref={ref} className={`hero-rise mt-14 md:mt-20 ${stagePanel} p-5 sm:p-8 md:p-10`} style={rise(320)}>
+      <div ref={ref} className={`hero-rise mt-14 md:mt-20 rounded-3xl bg-[#DDE3FF] dark:bg-white/[0.05] p-5 sm:p-8 md:p-10`} style={rise(320)}>
         <div className="flex items-center justify-between gap-4">
           <span className="text-[13px] font-semibold text-[#182848] dark:text-white">{c.project}</span>
           <span className="flex items-center gap-2 rounded-full bg-white dark:bg-white/[0.08] px-3 py-1 text-[12px] font-semibold text-[#182848]/76 dark:text-white/75 shadow-[0_2px_8px_-4px_rgba(0,0,0,0.2)]">

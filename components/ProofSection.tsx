@@ -42,7 +42,7 @@ export function ProofSection() {
             <ul className="mt-6 flex flex-col gap-2.5">
               {c.points.map(p => (
                 <li key={p} className="flex gap-3 text-[16px] leading-[24px] text-[#182848] dark:text-white">
-                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#FFD23F] ring-1 ring-[#182848]/20 dark:ring-0" aria-hidden="true"></span>{p}
+                  <span className="mt-2 h-2 w-2 shrink-0 rounded-[3px] bg-[#FFD23F] ring-1 ring-[#182848]/20 dark:ring-0" aria-hidden="true"></span>{p}
                 </li>
               ))}
             </ul>

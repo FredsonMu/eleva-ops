@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { BrandText } from './Brand';
 import { Wordmark } from './Wordmark';
 import { Reveal } from './Reveal';
+import { Plus, Sparkle, ZigZag } from './Deco';
 import { openConsentSettings } from '@/lib/consent';
 
 // Closing call to action on an electric-blue panel (the page's last chance to convert), then a
@@ -28,6 +29,9 @@ export function Footer({ cta = true }: { cta?: boolean } = {}) {
       {cta && (
         <div className="mx-auto max-w-6xl px-3 sm:px-5 md:px-6">
           <Reveal y={30} duration={0.8} className="relative overflow-hidden rounded-3xl bg-[#3355FF] px-6 py-14 text-center text-white sm:px-10 md:py-24">
+            <Sparkle tone="yellow" className="left-6 top-6 h-8 w-8 md:left-14 md:top-12 md:h-12 md:w-12" />
+            <Plus tone="white" className="right-8 top-10 h-4 w-4 md:right-20" />
+            <ZigZag tone="coral" className="bottom-6 right-6 hidden h-4 w-20 md:block" />
             <div id="fecho-cta">
               <span className="text-[14px] font-medium uppercase tracking-[0.02em] text-white/80">{t('footer.label')}</span>
               <h2 className="mx-auto mt-3 max-w-3xl text-balance text-[32px] font-semibold leading-[36px] tracking-[-0.96px] md:text-[48px] md:leading-[52px] md:tracking-[-1.44px]">

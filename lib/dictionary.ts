@@ -170,7 +170,7 @@ export const dict = {
 
   // Methodology
   'meth.title1': { pt: 'Do diagnóstico ao sistema em produção.', en: 'From diagnosis to a system in production.' },
-  'meth.subtitle': { pt: 'Quatro fases. Em cada uma sabe o que vai receber, quanto custa e o que acontece a seguir.', en: 'Four stages. At each one you know what you get, what it costs and what happens next.' },
+  'meth.subtitle': { pt: 'Quatro fases. Em cada uma sabe o que recebe e o que vem a seguir.', en: 'Four stages. At each one you know what you get and what comes next.' },
   'meth.cta': { pt: 'Começar pelo diagnóstico', en: 'Start with a diagnosis' },
   'meth.s1.t': { pt: 'Diagnóstico', en: 'Diagnosis' },
   'meth.s1.d': { pt: 'Mapeamos a forma como a sua empresa funciona hoje: onde se perde tempo, que ferramentas não comunicam e o que vale a pena resolver primeiro. Gratuito e sem compromisso.', en: 'We map how your business runs today: where time is lost, which tools don’t talk to each other and what is worth fixing first. Free, with no commitment.' },

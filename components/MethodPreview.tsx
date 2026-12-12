@@ -24,8 +24,8 @@ export function MethodPreview() {
           </div>
           <ol className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {([1, 2, 3, 4] as const).map(n => (
-              <li key={n} className="border-t-2 border-[#3355FF] pt-5">
-                <span className="inline-flex h-8 min-w-8 items-center justify-center rounded-full bg-[#FFD23F] px-2 text-[13px] font-bold text-[#182848]">0{n}</span>
+              <li key={n} className="border-t-2 border-[#182848] dark:border-white/40 pt-5">
+                <span className={`inline-flex h-8 min-w-8 items-center justify-center rounded-lg px-2 text-[13px] font-bold ${['bg-[#FFD23F] text-[#182848]', 'bg-[#FF7A5C] text-[#182848]', 'bg-[#3355FF] text-white', 'bg-[#BBD0FF] text-[#182848]'][n - 1]}`}>0{n}</span>
                 <p className="mt-2 text-lg font-semibold tracking-tight text-[#182848] dark:text-white">{t(`meth.s${n}.t` as const)}</p>
                 <p className="mt-2 text-[15px] leading-relaxed text-[#182848]/68 dark:text-white/60">{t(`meth.s${n}.g` as const)}</p>
               </li>

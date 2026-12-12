@@ -1,3 +1,4 @@
+import { Plus, Sparkle, Squiggle } from '../Deco';
 import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -39,9 +40,11 @@ export function GuideSection({ id, title, children, className = '' }: { id?: str
 function CoverPanel({ guide }: { guide: GuidePageData }) {
   const ed = guideEdition(guide.id);
   return (
-    <div className="flex items-center gap-5 rounded-3xl bg-[#182848] p-5 ring-1 ring-white/0 dark:ring-white/10 lg:flex-col lg:items-start lg:gap-8 lg:p-10">
+    <div className="relative flex items-center gap-5 overflow-hidden rounded-3xl bg-[#3355FF] p-5 lg:flex-col lg:items-start lg:gap-8 lg:p-10">
+      <Sparkle tone="yellow" className="right-4 top-4 h-7 w-7 lg:right-8 lg:top-8 lg:h-10 lg:w-10" />
+      <Plus tone="white" className="bottom-5 left-5 hidden h-4 w-4 lg:block" />
       <p className={'flex-1 text-white lg:max-w-sm lg:flex-none ' + type.h3}>
-        <span className={'mb-2 block text-[#88B8F0] ' + type.eyebrow}>Guia · PDF</span>
+        <span className={'mb-2 block text-[#FFD23F] ' + type.eyebrow}>Guia · PDF</span>
         {guide.promise}
       </p>
       <div className="w-[118px] shrink-0 sm:w-[140px] lg:mx-auto lg:w-[250px]">
@@ -66,7 +69,7 @@ export function GuidePage({ guide, children }: { guide: GuidePageData; children?
   return (
     <PageShell footerCta={false} after={<GuideStickyBar heroCtaId={HERO_CTA_ID} formId={FORM_ID} />}>
       {/* ── Breadcrumb, tags and hero ── */}
-      <section className="pt-[88px] pb-12 md:pt-32 md:pb-16">
+      <section className="relative overflow-x-clip pt-[88px] pb-12 md:pt-32 md:pb-16">
         <div className={wrap}>
           <nav aria-label="Navegação" className={'flex flex-wrap items-center gap-x-2 gap-y-2 md:gap-x-3 ' + type.small}>
             <Link href="/guides" className="inline-flex min-h-11 items-center gap-1 font-medium text-[#3355FF] dark:text-[#88B8F0] md:hidden">
@@ -84,6 +87,7 @@ export function GuidePage({ guide, children }: { guide: GuidePageData; children?
             </ul>
           </nav>
 
+          <Squiggle tone="coral" className="right-[8%] top-24 hidden h-5 w-24 md:block" />
           <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-6 lg:mt-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-x-16 lg:gap-y-0">
             <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
               <p className={'text-[#3355FF] dark:text-[#88B8F0] ' + type.eyebrow}>{guide.eyebrow}</p>
@@ -101,7 +105,7 @@ export function GuidePage({ guide, children }: { guide: GuidePageData; children?
               <a
                 id={HERO_CTA_ID}
                 href={'#' + FORM_ID}
-                className="inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#182848] px-8 text-[16px] font-semibold tracking-[-0.24px] text-white transition-colors hover:bg-[#101d36] dark:bg-white dark:text-[#182848] dark:hover:bg-white/90 sm:w-auto"
+                className="inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#3355FF] px-8 text-[16px] font-semibold tracking-[-0.24px] text-white transition-colors hover:bg-[#2443E6]"
               >
                 Receber o guia gratuito
               </a>
@@ -175,15 +179,15 @@ export function GuidePage({ guide, children }: { guide: GuidePageData; children?
       {/* ── LegalOps bridge ── */}
       <section className="pb-16 md:pb-24">
         <div className={wrap}>
-          <div className="rounded-3xl bg-[#182848] p-6 text-white ring-1 ring-white/0 dark:ring-white/10 sm:p-10 md:flex md:items-end md:justify-between md:gap-10">
+          <div className="relative overflow-hidden rounded-3xl bg-[#0B0D14] p-6 text-white ring-1 ring-white/0 dark:ring-white/10 sm:p-10 md:flex md:items-end md:justify-between md:gap-10">
             <div className="max-w-2xl">
-              <p className={'text-[#88B8F0] ' + type.eyebrow}>LegalOps</p>
+              <p className={'text-[#FFD23F] ' + type.eyebrow}>LegalOps</p>
               <p className={'mt-3 text-balance ' + type.h2}>{guide.bridge.title}</p>
               <p className={'mt-3 text-white/75 ' + type.lead}>{guide.bridge.text}</p>
             </div>
             <Link
               href="/legalops"
-              className="mt-6 inline-flex min-h-[52px] w-full shrink-0 items-center justify-center gap-2 rounded-full bg-white px-7 text-[16px] font-semibold tracking-[-0.24px] text-[#182848] transition-colors hover:bg-white/90 md:mt-0 md:w-auto"
+              className="mt-6 inline-flex min-h-[52px] w-full shrink-0 items-center justify-center gap-2 rounded-full bg-[#FFD23F] px-7 text-[16px] font-semibold tracking-[-0.24px] text-[#182848] transition-colors hover:bg-white/90 md:mt-0 md:w-auto"
             >
               Conhecer o LegalOps<ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>

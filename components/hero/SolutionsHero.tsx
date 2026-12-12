@@ -4,6 +4,7 @@ import { ArrowDown } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 import { SOLUTIONS_COPY, SOLUTION_SCENES } from '../SolutionsDetail';
 import { HeroCopy, HeroSection, rise, stagePanel } from './HeroKit';
+import { Mark, Plus, Sparkle } from '../Deco';
 
 // /solutions, split: the copy and a numbered list of the four solutions on the left; the live
 // product moment of the selected one on the right (the same scenes as the rows below). The
@@ -12,8 +13,8 @@ import { HeroCopy, HeroSection, rise, stagePanel } from './HeroKit';
 const CYCLE_MS = 6000;
 
 const COPY = {
-  pt: { label: 'Soluções', title: 'Software à medida, automação e agentes de IA.', lead: 'Cada solução é desenhada à volta do seu processo e ligada às ferramentas que já usa. Muitas vezes, as três trabalham no mesmo sistema.', secondary: 'Ver o método', more: 'Ver em detalhe' },
-  en: { label: 'Solutions', title: 'Custom software, automation and AI agents.', lead: 'Each solution is designed around your process and connected to the tools you already use. Often all three run in the same system.', secondary: 'See the method', more: 'See in detail' },
+  pt: { label: 'Soluções', title: 'Software à medida, automação e agentes de IA.', lead: 'Desenhado à volta do seu processo e ligado às ferramentas que já usa.', secondary: 'Ver o método', more: 'Ver em detalhe' },
+  en: { label: 'Solutions', title: 'Custom software, automation and AI agents.', lead: 'Designed around your process and connected to the tools you already use.', secondary: 'See the method', more: 'See in detail' },
 } as const;
 
 export function SolutionsHero() {
@@ -43,11 +44,18 @@ export function SolutionsHero() {
     return () => window.clearTimeout(id);
   }, [playing, active, s.services.length]);
 
+  const titleNode = lang === 'pt'
+    ? <>Software à medida, <Mark>automação</Mark> e agentes de IA.</>
+    : <>Custom software, <Mark>automation</Mark> and AI agents.</>;
   const Scene = SOLUTION_SCENES[active];
   const sv = s.services[active];
 
   return (
-    <HeroSection>
+    <HeroSection deco={<>
+      <Sparkle tone="blue" className="right-[6%] top-24 h-10 w-10 md:h-14 md:w-14" />
+      <Plus tone="coral" className="left-[3%] top-[58%] hidden h-5 w-5 md:block" />
+      <Sparkle tone="yellow" className="left-[44%] bottom-8 hidden h-8 w-8 md:block" />
+    </>}>
       <div
         ref={rootRef}
         onPointerEnter={e => e.pointerType === 'mouse' && setPaused(true)}
@@ -55,7 +63,7 @@ export function SolutionsHero() {
         className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14"
       >
         <div>
-          <HeroCopy label={c.label} title={c.title} lead={c.lead} secondary={{ href: '/method', label: c.secondary }} />
+          <HeroCopy label={c.label} title={titleNode} lead={c.lead} secondary={{ href: '/method', label: c.secondary }} />
 
           {/* the four solutions, as the control for the preview */}
           <ol role="tablist" aria-label={c.label} className="hero-rise mt-10 grid grid-cols-1 gap-x-6 border-t border-black/[0.08] dark:border-white/10 sm:grid-cols-3 lg:grid-cols-1" style={rise(320)}>

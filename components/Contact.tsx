@@ -6,6 +6,7 @@ import { ArrowRight, Check, ChevronDown } from 'lucide-react';
 import { COUNTRIES } from '@/lib/countries';
 import { CONTACT_EVENT, PREFILL_KEY } from '@/lib/contact';
 import { revealStyle, useInView } from './Reveal';
+import { Plus, Sparkle } from './Deco';
 
 const TEAM = ['eduardo', 'fredson', 'miguel'];
 
@@ -73,7 +74,9 @@ export function Contact() {
   return (
     <section ref={sectionRef} id="contact" className={`py-16 md:py-24 relative z-10 bg-transparent ${inView ? 'in-view' : ''}`}>
       <div className="max-w-6xl mx-auto px-5 md:px-6">
-        <div style={reveal(0)} className="reveal grid grid-cols-1 lg:grid-cols-2 items-start gap-8 lg:gap-16 rounded-3xl bg-[#DDE3FF] dark:bg-white/[0.05] p-5 sm:p-10 md:p-14">
+        <div style={reveal(0)} className="reveal grid grid-cols-1 lg:grid-cols-2 relative items-start gap-8 lg:gap-16 rounded-3xl bg-[#DDE3FF] dark:bg-white/[0.05] p-5 sm:p-10 md:p-14">
+          <Sparkle tone="yellow" className="right-5 top-5 h-8 w-8 md:right-10 md:top-10 md:h-12 md:w-12" />
+          <Plus tone="blue" className="left-[46%] bottom-8 hidden h-4 w-4 lg:block" />
 
           {/* pitch */}
           <div>
