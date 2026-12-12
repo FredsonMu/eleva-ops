@@ -34,8 +34,6 @@ export function FeatureTile({
   return (
     <Reveal y={28} duration={0.8} delay={delay} rootMargin="0px 0px -60px 0px" className="flex flex-col">
       <figure id={id} className={`scroll-mt-28 relative flex h-60 md:h-72 items-end justify-center overflow-hidden rounded-2xl ${TONES[tone]}`} aria-hidden="true">
-        <span className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-white/25"></span>
-        <span className="absolute -left-4 bottom-10 h-10 w-10 rotate-12 rounded-lg bg-[#182848]/10"></span>
         {children}
       </figure>
       {eyebrow && <span className="mt-6 text-[11px] font-semibold uppercase tracking-widest text-[#182848]/68 dark:text-white/62">{eyebrow}</span>}

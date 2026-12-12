@@ -54,7 +54,7 @@ const COPY = {
 } as const;
 
 const BUTTON_BASE = 'inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full px-5 sm:px-8 whitespace-nowrap transition-[background-color,transform,opacity] duration-200 active:scale-[0.98]';
-const BRAND_BUTTON = 'bg-[#007AFF] text-[13px] font-bold uppercase tracking-[0.1em] sm:tracking-[0.14em] text-white shadow-[0_14px_34px_-10px_rgba(0,122,255,0.65)] hover:bg-[#0066dd]';
+const BRAND_BUTTON = 'bg-[#3355FF] text-[13px] font-bold uppercase tracking-[0.1em] sm:tracking-[0.14em] text-white shadow-[0_14px_34px_-10px_rgba(51,85,255,0.65)] hover:bg-[#2443E6]';
 
 export function GuideLeadForm({ guideId = 'ai-lawyers', forceLang, companyLabel, companyPlaceholder, copy }: { guideId?: GuideId; forceLang?: GuideLang; companyLabel?: string; companyPlaceholder?: string; copy?: LeadFormCopy } = {}) {
   const { language } = useLanguage();
@@ -164,24 +164,24 @@ export function GuideLeadForm({ guideId = 'ai-lawyers', forceLang, companyLabel,
     return (
       <div className="guide-pop flex flex-col items-center text-center py-6 md:py-10" role="status">
         <div className="relative mb-7">
-          <span className="absolute inset-0 rounded-full bg-[#007AFF]/20 animate-ping [animation-iteration-count:2]" aria-hidden="true"></span>
-          <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-[#007AFF] text-white shadow-[0_12px_32px_-8px_rgba(0,122,255,0.6)]">
+          <span className="absolute inset-0 rounded-full bg-[#3355FF]/20 animate-ping [animation-iteration-count:2]" aria-hidden="true"></span>
+          <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-[#3355FF] text-white shadow-[0_12px_32px_-8px_rgba(51,85,255,0.6)]">
             {emailed ? <Mail className="h-7 w-7" strokeWidth={2.2} aria-hidden="true" /> : <Check className="h-8 w-8" strokeWidth={2.5} aria-hidden="true" />}
           </span>
         </div>
-        <h3 ref={successHeading} tabIndex={-1} className="font-sans text-3xl md:text-4xl font-semibold tracking-tight text-[#1d1d1f] dark:text-white outline-none">
+        <h3 ref={successHeading} tabIndex={-1} className="font-sans text-3xl md:text-4xl font-semibold tracking-tight text-[#182848] dark:text-white outline-none">
           {emailed ? c.ready : copy?.fallbackTitle ?? c.fallbackTitle}
         </h3>
         {emailed ? (
           <>
-            <p className="mt-3 text-base md:text-lg text-black/60 dark:text-white/60 font-medium">
-              {copy?.sentTo ?? c.sentTo} <span className="font-semibold text-[#1d1d1f] dark:text-white break-all">{sentTo}</span>.
+            <p className="mt-3 text-base md:text-lg text-[#182848]/68 dark:text-white/60 font-medium">
+              {copy?.sentTo ?? c.sentTo} <span className="font-semibold text-[#182848] dark:text-white break-all">{sentTo}</span>.
             </p>
-            <p className="mt-2 max-w-sm text-sm leading-relaxed text-black/50 dark:text-white/50">{c.spam}</p>
+            <p className="mt-2 max-w-sm text-sm leading-relaxed text-[#182848]/68 dark:text-white/62">{c.spam}</p>
           </>
         ) : (
           <>
-        <p className="mt-3 text-base md:text-lg text-black/60 dark:text-white/60 font-medium">
+        <p className="mt-3 text-base md:text-lg text-[#182848]/68 dark:text-white/60 font-medium">
           {copy?.thanks ?? c.thanks}
         </p>
         <a
@@ -192,7 +192,7 @@ export function GuideLeadForm({ guideId = 'ai-lawyers', forceLang, companyLabel,
           <Download className="h-5 w-5" aria-hidden="true" />
           {copy?.download ?? c.download}
         </a>
-        <p className="mt-4 text-xs font-medium text-black/55 dark:text-white/55">{guide.pdfInfo}</p>
+        <p className="mt-4 text-xs font-medium text-[#182848]/68 dark:text-white/62">{guide.pdfInfo}</p>
         {other && (
           <a href={other.pdf} download={other.pdfFileName} className="mt-2 text-xs font-semibold text-brand underline underline-offset-2 hover:no-underline">
             {c.other}
@@ -205,12 +205,12 @@ export function GuideLeadForm({ guideId = 'ai-lawyers', forceLang, companyLabel,
 
         {/* next step */}
         <div className="mt-10 w-full border-t border-black/[0.08] dark:border-white/10 pt-8">
-          <p className="font-sans text-lg font-semibold tracking-tight text-[#1d1d1f] dark:text-white">{copy?.helpTitle ?? c.helpTitle}</p>
-          <p className="mt-2 text-sm leading-relaxed text-black/60 dark:text-white/60">{copy?.helpBody ?? c.helpBody}</p>
+          <p className="font-sans text-lg font-semibold tracking-tight text-[#182848] dark:text-white">{copy?.helpTitle ?? c.helpTitle}</p>
+          <p className="mt-2 text-sm leading-relaxed text-[#182848]/68 dark:text-white/60">{copy?.helpBody ?? c.helpBody}</p>
           {copy?.helpCta !== null && (
           <Link
             href={copy?.helpCta?.href ?? '/contact'}
-            className="group mt-5 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#1d1d1f] dark:bg-white px-6 text-[14px] font-semibold text-white dark:text-[#020617] transition-colors hover:bg-black dark:hover:bg-white/90"
+            className="group mt-5 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#3355FF] px-6 text-[14px] font-semibold text-white transition-colors hover:bg-[#2443E6]"
           >
             {copy?.helpCta?.label ?? c.book}
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
@@ -222,13 +222,13 @@ export function GuideLeadForm({ guideId = 'ai-lawyers', forceLang, companyLabel,
   }
 
   const inputClass =
-    'peer w-full h-14 rounded-2xl border bg-white/90 dark:bg-white/[0.04] px-4 text-base text-[#1d1d1f] dark:text-white placeholder:text-black/40 dark:placeholder:text-white/40 outline-none transition-[border-color,box-shadow] duration-200 focus:border-[#007AFF] focus:ring-4 focus:ring-[#007AFF]/15 aria-[invalid=true]:border-red-500 aria-[invalid=true]:focus:ring-red-500/15';
+    'peer w-full h-14 rounded-2xl border bg-white/90 dark:bg-white/[0.04] px-4 text-base text-[#182848] dark:text-white placeholder:text-black/40 dark:placeholder:text-white/40 outline-none transition-[border-color,box-shadow] duration-200 focus:border-[#3355FF] focus:ring-4 focus:ring-[#3355FF]/15 aria-[invalid=true]:border-red-500 aria-[invalid=true]:focus:ring-red-500/15';
 
   return (
     <form onSubmit={handleSubmit} noValidate aria-describedby={error ? ids.error : undefined} className="flex flex-col gap-5">
       <div className="flex flex-col gap-2">
-        <label htmlFor={ids.company} className="text-sm font-semibold text-[#1d1d1f] dark:text-white">
-          {companyLabel ?? c.company} <span className="font-normal text-black/45 dark:text-white/45">{c.optional}</span>
+        <label htmlFor={ids.company} className="text-sm font-semibold text-[#182848] dark:text-white">
+          {companyLabel ?? c.company} <span className="font-normal text-[#182848]/68 dark:text-white/62">{c.optional}</span>
         </label>
         <input
           id={ids.company}
@@ -242,7 +242,7 @@ export function GuideLeadForm({ guideId = 'ai-lawyers', forceLang, companyLabel,
       </div>
 
       <div className="flex flex-col gap-2">
-        <label htmlFor={ids.name} className="text-sm font-semibold text-[#1d1d1f] dark:text-white">
+        <label htmlFor={ids.name} className="text-sm font-semibold text-[#182848] dark:text-white">
           {c.name}
         </label>
         <input
@@ -264,7 +264,7 @@ export function GuideLeadForm({ guideId = 'ai-lawyers', forceLang, companyLabel,
       </div>
 
       <div className="flex flex-col gap-2">
-        <label htmlFor={ids.email} className="text-sm font-semibold text-[#1d1d1f] dark:text-white">
+        <label htmlFor={ids.email} className="text-sm font-semibold text-[#182848] dark:text-white">
           {c.email}
         </label>
         <input
@@ -289,14 +289,14 @@ export function GuideLeadForm({ guideId = 'ai-lawyers', forceLang, companyLabel,
       </div>
 
       <div className="flex flex-col gap-2">
-        <label htmlFor={ids.phone} className="text-sm font-semibold text-[#1d1d1f] dark:text-white">
-          {c.phone} <span className="font-normal text-black/45 dark:text-white/45">{c.optional}</span>
+        <label htmlFor={ids.phone} className="text-sm font-semibold text-[#182848] dark:text-white">
+          {c.phone} <span className="font-normal text-[#182848]/68 dark:text-white/62">{c.optional}</span>
         </label>
         <PhoneInput
           id={ids.phone}
           countryLabel={c.country}
-          className="h-14 rounded-2xl border border-black/10 dark:border-white/15 bg-white/90 dark:bg-white/[0.04] transition-[border-color,box-shadow] duration-200 focus-within:border-[#007AFF] focus-within:ring-4 focus-within:ring-[#007AFF]/15"
-          inputClassName="px-4 text-base text-[#1d1d1f] dark:text-white placeholder:text-black/40 dark:placeholder:text-white/40"
+          className="h-14 rounded-2xl border border-black/10 dark:border-white/15 bg-white/90 dark:bg-white/[0.04] transition-[border-color,box-shadow] duration-200 focus-within:border-[#3355FF] focus-within:ring-4 focus-within:ring-[#3355FF]/15"
+          inputClassName="px-4 text-base text-[#182848] dark:text-white placeholder:text-black/40 dark:placeholder:text-white/40"
         />
       </div>
 
@@ -311,9 +311,9 @@ export function GuideLeadForm({ guideId = 'ai-lawyers', forceLang, companyLabel,
           id={ids.consent}
           name="marketingConsent"
           type="checkbox"
-          className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded accent-[#007AFF]"
+          className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded accent-[#3355FF]"
         />
-        <span className="text-sm leading-relaxed text-black/60 dark:text-white/60">
+        <span className="text-sm leading-relaxed text-[#182848]/68 dark:text-white/60">
           {copy?.consent ?? <>{c.consent[0]}<Brand>Eleva Ops</Brand>{c.consent[1]}</>}
         </span>
       </label>
@@ -342,7 +342,7 @@ export function GuideLeadForm({ guideId = 'ai-lawyers', forceLang, companyLabel,
         )}
       </button>
 
-      <p className="text-xs leading-relaxed text-black/55 dark:text-white/55 text-center">
+      <p className="text-xs leading-relaxed text-[#182848]/68 dark:text-white/62 text-center">
         {copy?.privacyIntro ?? c.privacyA}{' '}
         <Link href="/privacy-policy" className="font-semibold text-brand underline underline-offset-2 hover:no-underline">
           {c.privacy}

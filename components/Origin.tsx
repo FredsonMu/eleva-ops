@@ -52,7 +52,7 @@ export function Origin() {
   return (
     <section id="tese" className="relative bg-transparent py-16 md:py-24">
       <div className="max-w-6xl mx-auto px-5 md:px-6">
-        <Reveal y={30} duration={0.8} className="overflow-hidden rounded-3xl bg-white dark:bg-white/[0.05] px-5 pt-14 md:px-12 md:pt-20">
+        <Reveal y={30} duration={0.8} className="overflow-hidden rounded-3xl bg-[#DDE3FF] dark:bg-[#3355FF]/25 px-5 pt-14 md:px-12 md:pt-20">
           {/* heading */}
           <div className="mx-auto max-w-2xl text-center">
             <span className="text-[13px] font-semibold text-[#182848]/68 dark:text-white/62">{t('origin.label')}</span>

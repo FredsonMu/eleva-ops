@@ -66,12 +66,6 @@ export function Hero() {
   return (
     <section className="relative bg-transparent pt-28 pb-14 md:pt-40 md:pb-24 flex items-center">
 
-      {/* decorative shapes in the brand colours (static, no texture) */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <span className="absolute -right-20 -top-16 h-44 w-44 rounded-full bg-[#3355FF] md:-right-28 md:top-24 md:h-80 md:w-80"></span>
-        <span className="absolute -left-12 bottom-6 h-14 w-36 rotate-[-18deg] rounded-full bg-[#FFD23F] md:-left-16 md:bottom-16 md:h-24 md:w-64"></span>
-        <span className="absolute right-[12%] bottom-10 hidden h-20 w-20 rotate-12 rounded-2xl bg-[#182848] dark:bg-[#88B8F0] md:block"></span>
-      </div>
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center px-5 text-center md:px-6">
         {/* Promise first (what changes for the client), typed line completes it with how we do it. */}
         <h1 className="hero-rise text-balance text-[40px] font-semibold leading-[44px] tracking-[-1.2px] text-[#182848] dark:text-white md:text-[56px] md:leading-[60px] md:tracking-[-1.68px]">

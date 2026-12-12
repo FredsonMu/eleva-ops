@@ -126,7 +126,7 @@ export function WaitlistLanding() {
               <details key={q} className="group">
                 <summary className={`flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 [&::-webkit-details-marker]:hidden ${ink} ${type.h3}`}>
                   {q}
-                  <ChevronDown className="h-5 w-5 shrink-0 text-[#182848]/50 transition-transform duration-200 group-open:rotate-180 dark:text-white/50" aria-hidden="true" />
+                  <ChevronDown className="h-5 w-5 shrink-0 text-[#182848]/50 transition-transform duration-200 group-open:rotate-180 dark:text-white/62" aria-hidden="true" />
                 </summary>
                 <p className={`pb-5 pr-9 ${muted} ${type.body}`}>{a}</p>
               </details>

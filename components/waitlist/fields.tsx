@@ -8,7 +8,7 @@ import { PhoneInput } from '../PhoneInput';
 // blue #3355FF, DM Sans sizes, 48px fields, 16px text so iOS does not zoom).
 
 export const formCard =
-  'scroll-mt-24 rounded-2xl border border-[#182848]/10 bg-white p-5 dark:border-white/10 dark:bg-[#0f1729] sm:p-7';
+  'scroll-mt-24 rounded-2xl border border-[#182848]/10 bg-white p-5 dark:border-white/10 dark:bg-[#111B33] sm:p-7';
 
 export const control =
   'h-12 w-full rounded-xl border border-[#182848]/15 dark:border-white/15 bg-white dark:bg-white/[0.04] px-4 text-[16px] text-[#182848] dark:text-white placeholder:text-[#182848]/40 dark:placeholder:text-white/40 outline-none transition-[border-color,box-shadow] duration-150 focus:border-[#3355FF] focus:ring-4 focus:ring-[#3355FF]/15 aria-[invalid=true]:border-red-600 [&>option]:text-[#182848]';

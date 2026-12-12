@@ -138,7 +138,7 @@ export function GuideForm({ guideId, id, pdfFileName }: { guideId: GuideId; id?:
 
   if (status === 'done') {
     return (
-      <div id={id} className="scroll-mt-24 rounded-2xl border border-[#182848]/10 bg-white p-6 text-center dark:border-white/10 dark:bg-[#0f1729] sm:p-8" role="status">
+      <div id={id} className="scroll-mt-24 rounded-2xl border border-[#182848]/10 bg-white p-6 text-center dark:border-white/10 dark:bg-[#111B33] sm:p-8" role="status">
         <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#182848] text-white dark:bg-white dark:text-[#182848]">
           <Check className="h-6 w-6" strokeWidth={2.5} aria-hidden="true" />
         </span>
@@ -164,7 +164,7 @@ export function GuideForm({ guideId, id, pdfFileName }: { guideId: GuideId; id?:
   }
 
   return (
-    <form id={id} onSubmit={submit} noValidate className="scroll-mt-24 rounded-2xl border border-[#182848]/10 bg-white p-5 dark:border-white/10 dark:bg-[#0f1729] sm:p-7">
+    <form id={id} onSubmit={submit} noValidate className="scroll-mt-24 rounded-2xl border border-[#182848]/10 bg-white p-5 dark:border-white/10 dark:bg-[#111B33] sm:p-7">
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2">
         <div className="sm:col-span-2">
           <Field id={ids.firstName} label="Nome" error={errors.firstName}>

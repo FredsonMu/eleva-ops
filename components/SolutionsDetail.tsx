@@ -209,7 +209,7 @@ export function SolutionsDetail() {
           return (
             <section key={sv.id} id={sv.id} className="scroll-mt-28">
               <Reveal y={32} duration={0.8} className="grid grid-cols-1 lg:grid-cols-2 items-center gap-8 lg:gap-16">
-                <figure className={`relative flex h-72 sm:h-80 md:h-[24rem] items-end justify-center overflow-hidden rounded-3xl bg-white dark:bg-white/[0.05] ${i % 2 ? 'lg:order-2' : ''}`} aria-hidden="true">
+                <figure className={`relative flex h-72 sm:h-80 md:h-[24rem] items-end justify-center overflow-hidden rounded-3xl ${i % 2 ? 'bg-[#FFD23F]' : 'bg-[#DDE3FF] dark:bg-[#3355FF]/25'} ${i % 2 ? 'lg:order-2' : ''}`} aria-hidden="true">
                   <Scene s={c.scene} />
                 </figure>
                 <div className={`max-w-xl ${i % 2 ? 'lg:order-1' : ''}`}>
@@ -261,7 +261,7 @@ export function SolutionsDetail() {
       {/* tools we connect */}
       <section className="pb-16 md:pb-24">
         <div className="max-w-6xl mx-auto px-5 md:px-6">
-          <Reveal y={28} className="rounded-3xl bg-white dark:bg-white/[0.05] px-6 py-12 md:px-14 md:py-16 text-center">
+          <Reveal y={28} className="rounded-3xl bg-[#DDE3FF] dark:bg-[#3355FF]/25 px-6 py-12 md:px-14 md:py-16 text-center">
             <h2 className="mx-auto max-w-2xl font-sans text-[clamp(1.6rem,3vw,2.2rem)] leading-[1.2] tracking-tight font-semibold text-[#182848] dark:text-white text-balance">{c.toolsTitle}</h2>
             <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#182848]/68 dark:text-white/62">{c.toolsLead}</p>
             <ToolLogos label={c.tools} className="mt-10" />

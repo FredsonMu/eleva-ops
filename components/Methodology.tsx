@@ -121,7 +121,7 @@ export function Methodology({ header = true }: { header?: boolean } = {}) {
             <li key={i}>
               <Reveal y={36} duration={0.8} className="grid grid-cols-1 lg:grid-cols-2 items-center gap-8 lg:gap-20">
                 <figure
-                  className={`relative flex h-72 md:h-[24rem] items-end justify-center overflow-hidden rounded-2xl [&>*]:origin-bottom md:[&>*]:scale-[1.18] bg-white dark:bg-white/[0.05] ${i % 2 ? 'lg:order-2' : ''}`}
+                  className={`relative flex h-72 md:h-[24rem] items-end justify-center overflow-hidden rounded-2xl [&>*]:origin-bottom md:[&>*]:scale-[1.18] ${i % 2 ? 'bg-[#FFD23F]' : 'bg-[#DDE3FF] dark:bg-[#3355FF]/25'} ${i % 2 ? 'lg:order-2' : ''}`}
                   aria-hidden="true"
                 >
                   {scenes[i]}

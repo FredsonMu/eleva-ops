@@ -49,11 +49,11 @@ export function HeroCopy({ label, title, lead, primary, secondary, align = 'left
 
 const TEAM = ['eduardo', 'fredson', 'miguel'];
 
-export function Avatars({ size = 26, ring = 'ring-[#182848] dark:ring-white' }: { size?: number; ring?: string }) {
+export function Avatars({ size = 26, ring = 'ring-[#3355FF]' }: { size?: number; ring?: string }) {
   return (
     <span className="flex -space-x-2" aria-hidden="true">
       {TEAM.map(n => (
-        <Image key={n} src={`/team/${n}.webp`} alt="" width={size} height={size} className={`rounded-full object-cover object-top bg-[#bfe3fb] ring-2 ${ring}`} style={{ width: size, height: size }} />
+        <Image key={n} src={`/team/${n}.webp`} alt="" width={size} height={size} className={`rounded-full object-cover object-top bg-[#FFD23F] ring-2 ${ring}`} style={{ width: size, height: size }} />
       ))}
     </span>
   );

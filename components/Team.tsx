@@ -43,7 +43,7 @@ export function Team({ part = 'all' }: { part?: 'all' | 'commitment' | 'people' 
       <div className="max-w-6xl mx-auto px-5 md:px-6">
 
         {/* Our commitment: one soft panel, the promise and three plain facts */}
-        {part !== 'people' && <Reveal y={28} duration={0.8} className="rounded-2xl bg-white dark:bg-white/[0.05] px-6 py-12 md:px-16 md:py-20 text-center">
+        {part !== 'people' && <Reveal y={28} duration={0.8} className="rounded-2xl bg-[#DDE3FF] dark:bg-[#3355FF]/25 px-6 py-12 md:px-16 md:py-20 text-center">
           <span className="text-[11px] font-semibold uppercase tracking-widest text-[#182848]/68 dark:text-white/62">{t('team.label')}</span>
           <h3 className="mx-auto mt-4 max-w-3xl font-sans text-[clamp(1.75rem,3.4vw,2.6rem)] font-semibold leading-[1.15] tracking-tight text-[#182848] dark:text-white text-balance">
             {t('team.quote')}
@@ -113,7 +113,7 @@ export function Team({ part = 'all' }: { part?: 'all' | 'commitment' | 'people' 
             </div>
 
             {/* stage: the active portrait rises from the bottom of a soft panel */}
-            <div className="relative mx-auto w-full max-w-[460px] overflow-hidden rounded-3xl bg-white dark:bg-white/[0.05] px-8 pt-10 sm:px-12 sm:pt-12 order-first">
+            <div className="relative mx-auto w-full max-w-[460px] overflow-hidden rounded-3xl bg-[#FFD23F] px-8 pt-10 sm:px-12 sm:pt-12 order-first">
               <div className="grid">
                 {members.map((m, i) => (
                   <figure
