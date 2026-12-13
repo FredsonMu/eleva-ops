@@ -8,8 +8,8 @@ import { PREFILL_KEY } from '@/lib/contact';
 import { ToolLogos } from './ToolLogos';
 import { PixelField } from './Deco';
 
-// Hero: the brand line with the typed word, what we do in one line, then a prompt box where visitors describe the task to solve,
-// with quick suggestions, and the tools we integrate with. Sending the prompt opens the
+// Hero, kept to the essentials: a two-line title whose second line types how we do it, one
+// sentence, a single-line prompt and the tools we integrate with. Sending the prompt opens the
 // contact form with the text filled in.
 
 const TYPE_MS = 38;
@@ -17,7 +17,6 @@ const TYPE_MS = 38;
 export function Hero() {
   const { t, language } = useLanguage();
   const examples = t('hero.examples').split('|');
-  const chips = t('hero.chips').split('|');
 
   const [value, setValue] = useState('');
   const [typed, setTyped] = useState('');
@@ -62,8 +61,6 @@ export function Hero() {
     window.setTimeout(() => (document.getElementById(text ? 'name' : 'message') as HTMLElement | null)?.focus({ preventScroll: true }), reduced ? 0 : 700);
   };
 
-  const trust = [t('hero.trust1'), t('hero.trust2'), t('hero.trust3')];
-
   return (
     <section className="relative overflow-x-clip bg-transparent pt-28 pb-14 md:pt-40 md:pb-24 flex items-center">
 
@@ -72,17 +69,15 @@ export function Hero() {
       <PixelField tone="yellow" corner="bl" className="bottom-24 left-0 hidden h-28 w-44 md:block md:h-40 md:w-64" />
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center px-5 text-center md:px-6">
         {/* Promise first (what changes for the client), typed line completes it with how we do it. */}
-        <h1 className="hero-rise text-balance text-[34px] font-semibold leading-[40px] tracking-[-1px] sm:text-[40px] sm:leading-[44px] sm:tracking-[-1.2px] text-[#182848] dark:text-white md:text-[56px] md:leading-[60px] md:tracking-[-1.68px]">
+        <h1 className="hero-rise text-balance text-[38px] font-semibold leading-[42px] tracking-[-1.2px] sm:text-[48px] sm:leading-[52px] sm:tracking-[-1.44px] text-[#182848] dark:text-white md:text-[64px] md:leading-[68px] md:tracking-[-1.92px]">
           {t('hero.h1a')}
-          <span className="mt-1 block min-h-[3.3em] text-[#3355FF] dark:text-[#88B8F0] md:min-h-[2.2em]">
+          <span className="mt-1 block min-h-[2.4em] text-[#3355FF] dark:text-[#88B8F0] sm:min-h-[1.2em]">
             <TypeAnimation
               key={language}
               sequence={[
                 t('hero.typing1'), 3000,
                 t('hero.typing2'), 3000,
                 t('hero.typing3'), 3000,
-                t('hero.typing4'), 3000,
-                t('hero.typing5'), 3000,
               ]}
               wrapper="span"
               cursor={true}
@@ -92,57 +87,34 @@ export function Hero() {
           </span>
         </h1>
 
-        <p className="hero-rise mt-6 max-w-2xl text-pretty text-[18px] leading-[28px] tracking-[-0.36px] text-[#182848]/80 dark:text-white/75" style={{ animationDelay: '160ms' }}>
-          {t('hero.desc1')}{t('hero.desc2')}
+        <p className="hero-rise mt-5 max-w-xl text-pretty text-[18px] leading-[28px] tracking-[-0.36px] text-[#182848]/80 dark:text-white/75" style={{ animationDelay: '160ms' }}>
+          {t('hero.desc1')}
         </p>
 
-        <ul className="hero-rise mt-5 flex flex-wrap items-center justify-center flex-col sm:flex-row gap-x-2 gap-y-1 text-[14px] leading-[18px] font-medium text-[#182848]/68 dark:text-white/60" style={{ animationDelay: '220ms' }}>
-          {trust.map((text, i) => (
-            <li key={text} className="flex items-center gap-2">
-              {i > 0 && <span className="hidden sm:inline text-[#182848]/25 dark:text-white/25" aria-hidden="true">·</span>}{text}
-            </li>
-          ))}
-        </ul>
-
         {/* prompt */}
-        <form onSubmit={send} className="hero-rise mt-8 md:mt-10 w-full max-w-3xl" style={{ animationDelay: '300ms' }}>
-          <div className="rounded-[28px] border border-black/[0.06] dark:border-white/10 bg-white/90 dark:bg-[#111B33]/90 p-3 text-left shadow-[0_24px_60px_-30px_rgba(0,0,0,0.25)] backdrop-blur-xl transition-shadow focus-within:shadow-[0_24px_60px_-24px_rgba(51,85,255,0.35)]">
+        <form onSubmit={send} className="hero-rise mt-8 md:mt-10 w-full max-w-xl" style={{ animationDelay: '300ms' }}>
+          <div className="flex items-center gap-2 rounded-full border border-black/[0.06] bg-white p-2 pl-5 text-left shadow-[0_24px_60px_-30px_rgba(0,0,0,0.25)] transition-shadow focus-within:shadow-[0_24px_60px_-24px_rgba(51,85,255,0.35)] dark:border-white/10 dark:bg-[#111B33]">
             <label htmlFor="hero-prompt" className="sr-only">{t('hero.promptLabel')}</label>
             <textarea
               id="hero-prompt"
               ref={inputRef}
-              rows={2}
+              rows={1}
               value={value}
               onChange={e => setValue(e.target.value)}
               onFocus={() => setFocused(true)}
               onBlur={() => setFocused(false)}
               onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) send(e); }}
-              placeholder={reduced || focused ? examples[0] : typed}
-              className="block w-full resize-none bg-transparent px-3 pt-2 text-[16px] md:text-[17px] leading-relaxed text-[#182848] dark:text-white placeholder:text-black/40 dark:placeholder:text-white/40 outline-none"
+              placeholder={reduced || focused ? t('hero.promptLabel') : typed || t('hero.promptLabel')}
+              className="block h-11 min-w-0 flex-1 resize-none overflow-hidden whitespace-nowrap bg-transparent py-2.5 text-[16px] leading-6 text-[#182848] outline-none placeholder:text-black/40 dark:text-white dark:placeholder:text-white/40"
             />
-            <div className="mt-2 flex items-center justify-end gap-3 px-1">
-              <button
-                type="submit"
-                aria-label={t('hero.send')}
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#3355FF] text-white shadow-[0_8px_20px_-8px_rgba(51,85,255,0.8)] transition-transform hover:scale-105 active:scale-95"
-              >
-                <ArrowUp className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-            <span className="mr-1 text-[11px] font-semibold uppercase tracking-widest text-[#182848]/68 dark:text-white/62">{t('hero.orTry')}</span>
-            {chips.map(chip => (
-              <button
-                key={chip}
-                type="button"
-                onClick={() => { setValue(chip); inputRef.current?.focus(); }}
-                className="rounded-full bg-[#182848]/[0.05] dark:bg-white/[0.07] px-4 py-2 text-[14px] text-[#182848]/76 dark:text-white/75 transition-colors hover:bg-[#182848]/[0.09] dark:hover:bg-white/[0.12]"
-              >
-                {chip}
-              </button>
-            ))}
+            <button
+              type="submit"
+              aria-label={t('hero.send')}
+              className="flex h-11 shrink-0 items-center gap-2 rounded-full bg-[#3355FF] px-4 text-[15px] font-semibold text-white transition-colors hover:bg-[#2443E6] sm:px-5"
+            >
+              <span className="hidden sm:inline">{t('hero.send')}</span>
+              <ArrowUp className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
+            </button>
           </div>
         </form>
 
