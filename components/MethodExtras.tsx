@@ -6,15 +6,15 @@ import { Reveal } from './Reveal';
 const COPY = {
   en: {
     needT: 'What we need from you',
-    need: ['One person who knows the process and can decide', 'Access to the tools involved, with the permissions you choose', 'About an hour a week to test and give feedback'],
+    need: ['One person who knows the process and can decide', 'Access to the tools involved, with the permissions you choose', 'Some time during the build to test and tell us what is missing'],
     priceT: 'How pricing works',
-    price: ['The diagnosis is free and there’s no commitment', 'You get a fixed scope and price before anything starts', 'Ongoing support is optional, agreed separately'],
+    price: ['The price depends on the tools to connect, the people who will use the system and the data to transfer', 'You get a fixed scope and price before anything starts', 'Ongoing support is optional, agreed separately'],
   },
   pt: {
     needT: 'O que precisamos de si',
-    need: ['Uma pessoa que conheça o processo e possa decidir', 'Acesso às ferramentas envolvidas, com as permissões que escolher', 'Cerca de uma hora por semana para testar e dar feedback'],
+    need: ['Uma pessoa que conheça o processo e possa decidir', 'Acesso às ferramentas envolvidas, com as permissões que escolher', 'Algum tempo durante a construção para testar e dizer o que falta'],
     priceT: 'Como funciona o preço',
-    price: ['O diagnóstico é gratuito e sem compromisso', 'Recebe um âmbito e um preço fechados antes de começarmos', 'O acompanhamento contínuo é opcional, acordado à parte'],
+    price: ['O preço depende das ferramentas a ligar, das pessoas que vão usar o sistema e dos dados a transferir', 'Recebe um âmbito e um preço fechados antes de começarmos', 'O acompanhamento contínuo é opcional, acordado à parte'],
   },
 } as const;
 
