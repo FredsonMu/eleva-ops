@@ -88,7 +88,7 @@ export function WaitlistLanding() {
             </p>
             <div className={`grid gap-4 ${type.lead}`}>
               <p>Num escritório, a informação vive em e-mails, folhas de Excel, agendas pessoais e conversas de corredor. Quem coordena passa o dia a perguntar em que ponto estão as coisas.</p>
-              <p>O LegalOps põe toda a equipa a trabalhar sobre a mesma informação, e dá ao sócio a visão de conjunto. Estamos a construí-lo com escritórios reais.</p>
+              <p>O LegalOps põe toda a equipa a trabalhar sobre a mesma informação, e dá ao sócio a visão de conjunto. Está em desenvolvimento, e quem entra na waitlist é o primeiro a saber quando abrir.</p>
             </div>
           </Reveal>
         </div>

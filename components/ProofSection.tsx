@@ -6,21 +6,21 @@ import { useLanguage } from '@/lib/i18n';
 import { Reveal } from './Reveal';
 import { DemoVideo } from './waitlist/DemoVideo';
 
-// Proof of work: LegalOps, software we designed and built ourselves, with its demo.
+// Proof of work: LegalOps, our own product (in development, not in use yet), with its demo.
 const COPY = {
   pt: {
-    label: 'Software que já construímos',
+    label: 'Um produto nosso, em desenvolvimento',
     title: 'LegalOps: a gestão de um escritório de advogados num só sistema.',
-    lead: 'Fomos nós que o desenhámos, programámos e lançámos. É o mesmo método que usamos para os sistemas dos nossos clientes.',
+    lead: 'Estamos a desenhar e a programar o LegalOps de raiz, com o mesmo método que usamos nos projetos à medida. Veja no vídeo como funciona.',
     points: ['Processos, prazos e documentos num só sítio', 'Automação dos passos repetidos', 'Tarefas com responsável e estado à vista'],
     cta: 'Conhecer o LegalOps',
     talk: 'Quer algo parecido para a sua empresa?',
     talkCta: 'Falar connosco',
   },
   en: {
-    label: 'Software we have built',
+    label: 'Our own product, in development',
     title: 'LegalOps: running a law firm from one system.',
-    lead: 'We designed, built and launched it ourselves. It is the same method we use for our clients’ systems.',
+    lead: 'We are designing and building LegalOps from scratch, with the same method we use in custom projects. Watch the video to see how it works.',
     points: ['Cases, deadlines and documents in one place', 'Repeated steps automated', 'Tasks with an owner and a visible status'],
     cta: 'Meet LegalOps',
     talk: 'Want something similar for your company?',
