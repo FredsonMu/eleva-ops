@@ -49,7 +49,7 @@ export function GuideStickyBar({ heroCtaId, formId, label = 'Receber o guia grat
 
   return (
     <div
-      className={`fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#182848] pb-[env(safe-area-inset-bottom)] transition-[transform,opacity] duration-200 md:hidden ${show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-full opacity-0'}`}
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#3355FF] pb-[env(safe-area-inset-bottom)] transition-[transform,opacity] duration-200 md:hidden ${show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-full opacity-0'}`}
       aria-hidden={!show}
     >
       <a

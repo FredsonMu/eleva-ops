@@ -8,7 +8,7 @@ import { PhoneInput } from '../PhoneInput';
 // blue #3355FF, DM Sans sizes, 48px fields, 16px text so iOS does not zoom).
 
 export const formCard =
-  'scroll-mt-24 rounded-2xl border border-[#182848]/10 bg-white p-5 dark:border-white/10 dark:bg-[#111B33] sm:p-7';
+  'scroll-mt-24 rounded-2xl bg-white p-5 dark:bg-[#111B33] sm:p-7';
 
 export const control =
   'h-12 w-full rounded-xl border border-[#182848]/15 dark:border-white/15 bg-white dark:bg-white/[0.04] px-4 text-[16px] text-[#182848] dark:text-white placeholder:text-[#182848]/40 dark:placeholder:text-white/40 outline-none transition-[border-color,box-shadow] duration-150 focus:border-[#3355FF] focus:ring-4 focus:ring-[#3355FF]/15 aria-[invalid=true]:border-red-600 [&>option]:text-[#182848]';
@@ -72,7 +72,7 @@ export function SubmitButton({ sending, children }: { sending: boolean; children
     <button
       type="submit"
       disabled={sending}
-      className="mt-5 inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[#182848] px-8 text-[16px] font-semibold tracking-[-0.24px] text-white transition-colors hover:bg-[#101d36] disabled:cursor-wait disabled:opacity-80 dark:bg-white dark:text-[#182848] dark:hover:bg-white/90"
+      className="mt-5 inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[#3355FF] px-8 text-[16px] font-semibold tracking-[-0.24px] text-white transition-colors hover:bg-[#2443E6] disabled:cursor-wait disabled:opacity-80"
     >
       {sending ? <><Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />A enviar…</> : children}
     </button>
@@ -91,7 +91,7 @@ export function PrivacyNote() {
 export function Done({ id, title, children, headingRef }: { id?: string; title: string; children?: ReactNode; headingRef: React.Ref<HTMLHeadingElement> }) {
   return (
     <div id={id} className={formCard + ' guide-pop text-center sm:p-10'} role="status">
-      <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#182848] text-white dark:bg-white dark:text-[#182848]">
+      <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#FFD23F] text-[#182848]">
         <Check className="h-6 w-6" strokeWidth={3} aria-hidden="true" />
       </span>
       <h3 ref={headingRef} tabIndex={-1} className="mt-4 text-[24px] font-semibold leading-[32px] tracking-[-0.6px] text-[#182848] outline-none dark:text-white">{title}</h3>
